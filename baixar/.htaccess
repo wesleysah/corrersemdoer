@@ -1,5 +1,0 @@
-<FilesMatch "\.mp4$">
-  Header set Content-Disposition "attachment"
-  Header set X-Robots-Tag "noindex"
-</FilesMatch>
-Options -Indexes
