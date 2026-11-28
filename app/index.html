@@ -768,7 +768,7 @@ T.forcaFim = function(){
 /* ---------- Moldura dos Stories ---------- */
 T.moldura = function(){
   let h='<div class="scr full center">'+topo(true)+'<p class="eyebrow">Moldura pros Stories</p><h1 class="h1">Mostra que nem doeu</h1><p class="sub">Tire uma selfie ou escolha uma foto.<br>A moldura entra com os dados do treino.</p>';
-  if(P.img) h+='<img class="preview mt20" src="'+P.img+'" alt="Sua foto com a moldura do Correr Sem Doer"><button class="btn mt24" data-act="compartilha">Compartilhar</button><button class="btn sec" data-act="baixa">Salvar imagem</button>'+(MD && MD.cands.length>1?'<button class="link" data-act="trocaBalao">Mudar o balão de lugar</button>':'')+'<label class="link" for="foto">Trocar foto</label>';
+  if(P.img) h+='<img class="preview mt20" src="'+P.img+'" alt="Sua foto com a moldura do Correr Sem Doer"><button class="btn mt24" data-act="compartilha">Compartilhar</button><button class="btn sec" data-act="baixa">Salvar imagem</button>'+(MD && MD.cands.length>1?'<button class="link" data-act="trocaBalao">Mudar o balão de lugar</button>':'')+'<button class="link" data-act="trocaFundo">Trocar a cor do fundo</button><label class="link" for="foto">Trocar foto</label>';
   else h+=(P.erro?'<p class="small mt16" style="color:#C42B0A;font-weight:700">Não consegui abrir essa foto. Tenta outra?</p>':'')+'<label class="btn mt32" for="foto" style="cursor:pointer">Tirar foto ou escolher</label>';
   h+='<input type="file" id="foto" accept="image/*"><button class="link" data-act="tab" data-t="hoje">Voltar ao início</button></div>';
   return h;
@@ -832,15 +832,17 @@ async function preparaMoldura(file, dados){
   cands=cands.filter((c,i)=>cands.findIndex(d=>Math.abs(d.x-c.x)<20 && Math.abs(d.y-c.y)<20)===i);
   return {foto, jo, url, dados, ox, oy, esc, dw, dh, bw, bh, cands, idx:0, rosto:!!rosto};
 }
+const FUNDOS=[{bg:'#E24A15',l1:'#FBF8F0',l2:'#FFE14A'},{bg:'#F6DD2B',l1:'#E24A15',l2:'#2547B5'},{bg:'#2F6BEA',l1:'#FBF8F0',l2:'#FFE14A'}];
 async function desenhaMoldura(M){
   const {foto, jo, dados}=M;
   const cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; const c=cv.getContext('2d');
   const AZ='#2547B5', LA='#E24A15', CR='#FBF8F0', BR='#FFFDF8';
   const ls=(px)=>{ try{ c.letterSpacing=px+'px'; }catch(e){} };
-  c.fillStyle=LA; c.fillRect(0,0,1080,1920);
+  const FD=FUNDOS[(M.fundo||0)%FUNDOS.length];
+  c.fillStyle=FD.bg; c.fillRect(0,0,1080,1920);
   c.textAlign='center'; c.textBaseline='alphabetic';
-  ls(-3.7); c.fillStyle=CR; c.font='800 82px Sora, Arial, sans-serif'; c.fillText('correr',540,318);
-  ls(-2.4); c.fillStyle='#FFE14A'; c.font='800 54px Sora, Arial, sans-serif'; c.fillText('sem doer',540,368); ls(0);
+  ls(-5.3); c.fillStyle=FD.l1; c.font='800 82px Sora, Arial, sans-serif'; c.fillText('correr',540,318);
+  ls(-3.5); c.fillStyle=FD.l2; c.font='800 54px Sora, Arial, sans-serif'; c.fillText('sem doer',540,362); ls(0);
   // foto
   c.save(); c.translate(FC.cx,FC.cy); c.rotate(FC.rot);
   c.fillStyle=AZ; rr(c,-FC.w/2+14,-FC.h/2+14,FC.w,FC.h,56); c.fill();
@@ -925,6 +927,7 @@ A.ckEsf=el=>{
 };
 A.moldura=()=>{ const r=P.r, out=P.out; go('moldura',{dados:{dur:r.dur, runSec:r.runSec, cor:out.cor, semana:Math.min(TOTAL_SEM, r.week+1), nTreinos:S.hist.filter(x=>x.tipo==='corrida'&&x.completo).length}}); };
 A.compartilha=async()=>{ if(!ultimaMoldura) return; const f=new File([ultimaMoldura],'correr-sem-doer.png',{type:'image/png'}); try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Correr Sem Doer'}); return; } }catch(e){ if(e && e.name==='AbortError') return; } A.baixa(); };
+A.trocaFundo=async()=>{ if(!MD) return; MD.fundo=((MD.fundo||0)+1)%FUNDOS.length; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); render(); };
 A.trocaBalao=async()=>{ if(!MD) return; MD.idx=(MD.idx+1)%MD.cands.length; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); render(); };
 A.baixa=()=>{ if(!ultimaMoldura) return; const a=document.createElement('a'); a.href=URL.createObjectURL(ultimaMoldura); a.download='correr-sem-doer.png'; document.body.appendChild(a); a.click(); a.remove(); };
 A.voltaPausa=()=>{
