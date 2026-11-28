@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^corrersemdoer\.dablioagencia\.com$ [NC]
+RewriteRule ^(.*)$ https://corrersemdoer.com.br/$1 [R=301,L]
+RewriteRule ^api/_base\.php$ - [F,L]
+RewriteRule ^gen_comecar\.py$ - [F,L]

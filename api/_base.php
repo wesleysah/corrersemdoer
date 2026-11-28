@@ -1,0 +1,41 @@
+<?php
+// Base do acesso: dados ficam fora da pasta pública.
+define('CSD_DADOS', dirname(__DIR__, 2) . '/csd-dados');
+define('CSD_PRODUTO', '3bb3e75a-755e-4db8-80bb-3b6059a90e47');
+define('CSD_WEBHOOK_HASH', '9772e202b36ce444e343f09c51022faede2f3ced7ce8738b0ee65826dce2789e');
+if (!is_dir(CSD_DADOS)) { @mkdir(CSD_DADOS, 0700, true); }
+function csd_segredo() {
+  $f = CSD_DADOS . '/segredo.txt';
+  if (!is_file($f)) { file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX); @chmod($f, 0600); }
+  return trim(file_get_contents($f));
+}
+function csd_norm($e) { return strtolower(trim((string)$e)); }
+function csd_lista() {
+  $f = CSD_DADOS . '/compradores.json';
+  if (!is_file($f)) return [];
+  $d = json_decode(file_get_contents($f), true);
+  return is_array($d) ? $d : [];
+}
+function csd_salva($l) {
+  $f = CSD_DADOS . '/compradores.json';
+  file_put_contents($f, json_encode($l, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+  @chmod($f, 0600);
+}
+function csd_tem($email) {
+  $l = csd_lista(); $k = hash('sha256', csd_norm($email));
+  return isset($l[$k]) && !empty($l[$k]['ativo']);
+}
+function csd_cookie_valor($email) {
+  $exp = time() + 365 * 86400; $k = hash('sha256', csd_norm($email));
+  return $k . '.' . $exp . '.' . hash_hmac('sha256', $k . '.' . $exp, csd_segredo());
+}
+function csd_cookie_ok() {
+  $c = $_COOKIE['csd'] ?? '';
+  $p = explode('.', $c);
+  if (count($p) !== 3) return false;
+  [$k, $exp, $sig] = $p;
+  if ((int)$exp < time()) return false;
+  if (!hash_equals(hash_hmac('sha256', $k . '.' . $exp, csd_segredo()), $sig)) return false;
+  $l = csd_lista();
+  return isset($l[$k]) && !empty($l[$k]['ativo']);
+}

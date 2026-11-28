@@ -79,10 +79,11 @@ li b{{font-weight:800}}
   <details id="iphone">
     <summary>iPhone <span class="seta">&#9662;</span></summary>
     <ol>
-      <li>Toque em <b>Abrir o app</b>, aqui em cima. Ele precisa abrir no <b>Safari</b>.</li>
+      <li>Toque em <b>Abrir o app</b>, aqui em cima, e entre com o e-mail da compra. Ele precisa abrir no <b>Safari</b>.</li>
       <li>Na barra do Safari, toque em <b>Compartilhar</b> {compartilhar} (o quadrado com a seta para cima). Se não aparecer, toque nos três pontinhos {pontos_h} e depois em Compartilhar.</li>
       <li>Role a lista e toque em <b>Adicionar à Tela de Início</b> {mais}.</li>
       <li>Toque em <b>Adicionar</b>, no canto de cima. Pronto: o ícone laranja do correr sem doer aparece na sua tela.</li>
+      <li>Abra pelo ícone e digite o e-mail da compra. O app do ícone não lembra o que você fez no Safari, então ele pede o e-mail mais uma vez.</li>
     </ol>
     <p class="obs">Abriu dentro do Gmail ou do Instagram? Toque no ícone do Safari ou em “Abrir no navegador” antes de seguir os passos.</p>
   </details>
@@ -90,10 +91,11 @@ li b{{font-weight:800}}
   <details id="android">
     <summary>Android <span class="seta">&#9662;</span></summary>
     <ol>
-      <li>Toque em <b>Abrir o app</b>, aqui em cima. Ele precisa abrir no <b>Chrome</b>.</li>
+      <li>Toque em <b>Abrir o app</b>, aqui em cima, e entre com o e-mail da compra. Ele precisa abrir no <b>Chrome</b>.</li>
       <li>Toque nos três pontinhos {pontos_v} no canto de cima, à direita.</li>
       <li>Toque em <b>Adicionar à tela inicial</b> ou em <b>Instalar app</b>.</li>
       <li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>. Pronto: o ícone laranja do correr sem doer aparece na sua tela.</li>
+      <li>Abra pelo ícone e, se ele pedir, digite o e-mail da compra.</li>
     </ol>
     <p class="obs">Abriu dentro do Gmail ou do Instagram? Toque nos três pontinhos e em “Abrir no Chrome” antes de seguir os passos.</p>
   </details>
