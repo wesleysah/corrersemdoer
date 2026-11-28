@@ -12,5 +12,7 @@ echo json_encode([
   'arquivo_existe' => is_file($f), 'tamanho' => is_file($f) ? filesize($f) : 0, 'modificado' => is_file($f) ? date('c', filemtime($f)) : null,
   'total' => count($l), 'ativos' => count(array_filter($l, fn($x) => !empty($x['ativo']))),
   'email_normalizado_len' => strlen($e), 'email_na_lista' => isset($l[$k]), 'email_ativo' => !empty($l[$k]['ativo'] ?? false), 'registro' => $l[$k] ?? null,
+  'hashes' => array_map(fn($h) => substr($h, 0, 12), array_keys($l)),
+  'falhas' => is_file(CSD_DADOS . '/tentativas.log') ? array_slice(file(CSD_DADOS . '/tentativas.log', FILE_IGNORE_NEW_LINES), -8) : [],
   'segredo_existe' => is_file(CSD_DADOS . '/segredo.txt'), 'php' => PHP_VERSION, 'dir_script' => __DIR__,
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);

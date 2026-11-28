@@ -1,7 +1,9 @@
 <?php
 // Porta do app: só entrega o app para quem comprou.
 require dirname(__DIR__) . '/api/_base.php';
-header('Cache-Control: no-store');
+header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
+header('CDN-Cache-Control: no-store');
+header('Vary: Cookie');
 $erro = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $email = csd_norm($_POST['email'] ?? '');
@@ -9,6 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     setcookie('csd', csd_cookie_valor($email), ['expires' => time() + 365 * 86400, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
     header('Location: /app/'); exit;
   }
+  $bruto = (string)($_POST['email'] ?? '');
+  csd_log(['em' => date('c'), 'len_bruto' => strlen($bruto), 'len' => strlen($email), 'hash' => substr(hash('sha256', $email), 0, 12), 'nao_ascii' => preg_match('/[^\x20-\x7E]/', $bruto) ? bin2hex(preg_replace('/[\x20-\x7E]/', '', $bruto)) : '', 'ua' => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 120)]);
   $erro = $email ? 'Não achei esse e-mail. Use o mesmo da compra. Comprou agora? Espere 1 minuto e tente de novo.' : 'Digite o seu e-mail.';
 }
 if (csd_cookie_ok()) { readfile(__DIR__ . '/index.html'); exit; }

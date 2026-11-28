@@ -9,7 +9,8 @@ function csd_segredo() {
   if (!is_file($f)) { file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX); @chmod($f, 0600); }
   return trim(file_get_contents($f));
 }
-function csd_norm($e) { return strtolower(trim((string)$e)); }
+function csd_norm($e) { $e = preg_replace('/[\s\x{00A0}\x{200B}-\x{200D}\x{2060}\x{FEFF}]+/u', '', (string)$e); return mb_strtolower($e ?? '', 'UTF-8'); }
+function csd_log($o) { @file_put_contents(CSD_DADOS . '/tentativas.log', json_encode($o, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX); }
 function csd_lista() {
   $f = CSD_DADOS . '/compradores.json';
   if (!is_file($f)) return [];
