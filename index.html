@@ -124,6 +124,79 @@ h2{font-size:clamp(30px,8.6vw,38px);line-height:1.02;margin:0 0 16px}
 .timer{text-align:center;font-size:72px;line-height:1;font-weight:800;letter-spacing:-0.04em;color:var(--creme);font-variant-numeric:tabular-nums}
 .lamp{width:84px;height:84px;border-radius:50%;background:var(--amarelo);border:4px solid var(--azul);display:flex;align-items:center;justify-content:center;align-self:center;font-size:50px;font-weight:800}
 
+/* Telas do app nos celulares (iguais ao app, em tamanho de leitura) */
+.screen.ms{padding:16px 12px 12px;gap:0}
+.m-h{font-size:17px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.m-h2{font-size:15px;font-weight:800;margin-top:9px}
+.m-sub{font-size:12px;line-height:1.35;color:var(--azul-txt);margin-top:6px;text-align:center}
+.m-sub.l{text-align:left}
+.m-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.m-chips span{border:2.5px solid var(--azul);border-radius:10px;background:var(--branco);font-size:12px;font-weight:800;text-align:center;padding:4px 2px}
+.m-chips span.on{background:var(--laranja);color:var(--creme)}
+.m-opts{display:grid;gap:6px;margin-top:8px}
+.m-opt{display:flex;align-items:center;gap:8px;border:2.5px solid var(--azul);border-radius:12px;background:var(--branco);padding:5px 8px;box-shadow:2px 2px 0 var(--azul);font-size:10px;line-height:1.25;color:var(--azul-txt)}
+.m-opt b{display:block;font-size:12.5px;color:var(--azul);font-weight:800}
+.m-opt i{flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--azul);background:var(--branco)}
+.m-opt.on{background:#FFF1C2}
+.m-opt.on i{background:var(--laranja);box-shadow:inset 0 0 0 2px var(--branco)}
+.m-btn{margin-top:auto;flex:none;font-size:13px;font-weight:800;text-align:center;background:var(--laranja);color:var(--creme);border:2.5px solid var(--azul);border-radius:999px;padding:8px;box-shadow:2px 2px 0 var(--azul)}
+.m-prog{display:flex;gap:4px;margin-bottom:12px}
+.m-prog i{flex:1;height:5px;border-radius:9px;background:rgba(37,71,181,.15)}
+.m-prog i.on{background:var(--laranja)}
+.m-res{background:#FFF4B8;text-align:center}
+.m-luz{display:flex;justify-content:center}
+.m-luz svg{width:22px;height:auto}
+.m-res .m-art{width:100px;margin:4px auto 0}
+.m-art svg{display:block;width:100%;height:auto}
+.m-t{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.m-li{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;text-align:left}
+.m-li li{display:flex;gap:6px;font-size:11px;line-height:1.35}
+.m-li li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--azul);margin-top:5px}
+.m-top{display:flex;justify-content:space-between;align-items:center}
+.m-logo{display:inline-flex;flex-direction:column;font-weight:800;letter-spacing:-.045em;line-height:.84;font-size:10px}
+.m-logo b{font-size:1.527em;color:var(--laranja)}
+.m-logo span{color:var(--azul)}
+.m-ola{font-size:11px;font-weight:700;color:var(--azul-txt)}
+.m-bub{display:flex;gap:6px;align-items:flex-end;margin-top:10px}
+.m-who{flex:none;width:36px}
+.m-bub p{flex:1;background:var(--branco);border:2.5px solid var(--azul);border-radius:12px 12px 12px 4px;padding:6px 8px;font-size:11px;line-height:1.3;font-weight:600;box-shadow:2px 2px 0 var(--azul);margin-bottom:10px}
+.m-sem{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;margin-top:8px}
+.m-sem i{flex:1;height:8px;border-radius:9px;border:2px solid var(--azul);background:var(--branco);overflow:hidden}
+.m-sem i b{display:block;height:100%;background:var(--verde)}
+.m-dots{display:flex;align-items:center;gap:5px;margin-top:8px}
+.m-dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--azul);background:var(--branco);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:9px}
+.m-dots i.now{background:var(--amarelo)}
+.m-dots span{font-size:10px;color:var(--azul-txt);margin-left:3px}
+.m-card{margin-top:12px;background:var(--branco);border:2.5px solid var(--azul);border-radius:14px;box-shadow:3px 3px 0 var(--azul);padding:10px;display:flex;flex-direction:column;align-items:flex-start}
+.m-tag{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:var(--azul);color:var(--creme)}
+.m-ct{font-size:14px;font-weight:800;letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+.m-meta{font-size:11px;line-height:1.3;color:var(--azul-txt);margin-top:3px}
+.m-card .m-btn{margin-top:10px;align-self:stretch}
+.m-run{background:var(--laranja);color:var(--creme);text-align:center}
+.m-ptop{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:700}
+.m-ptop b{border:2px solid currentColor;border-radius:999px;padding:2px 8px;font-size:9.5px}
+.m-segs{display:flex;gap:2px;margin-top:8px}
+.m-segs i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+.m-segs i.d{background:currentColor;opacity:.9}
+.m-segs i.c{background:currentColor}
+.m-fase{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:14px}
+.m-fdesc{font-size:11px;font-weight:600;margin-top:5px}
+.m-clock{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.m-run .m-art{width:84px;margin:4px auto 0}
+.m-tot{font-size:9.5px;font-weight:700;opacity:.9;margin-top:3px}
+.m-metro{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.m-metro span{border:2px solid currentColor;border-radius:999px;font-size:8.5px;font-weight:800;padding:2px 6px}
+.m-metro span.on{background:var(--branco);color:var(--azul);border-color:var(--branco)}
+.m-dica{font-size:8.5px;line-height:1.3;color:var(--azul-txt);text-align:center;margin-top:6px;align-self:stretch}
+.m-nav{margin:auto -12px -12px;border-top:2.5px solid var(--azul);background:var(--branco);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 2px 8px}
+.m-nav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;font-weight:700;color:var(--azul-txt)}
+.m-nav span svg{width:17px;height:17px}
+.m-nav span.on{color:var(--laranja)}
+.m-nav span.on svg *{stroke:var(--laranja)}
+.m-next{font-size:10.5px;font-weight:700;opacity:.9;margin-top:auto}
+.m-ctl{display:flex;gap:6px;margin-top:6px}
+.m-ctl span{flex:1;background:var(--branco);color:var(--azul);border:2.5px solid var(--azul);border-radius:999px;font-size:11.5px;font-weight:800;padding:7px 2px;box-shadow:2px 2px 0 var(--azul);white-space:nowrap}
+
 /* 5. Personalizado */
 .map{position:relative;margin:32px auto 0;display:grid;gap:26px;padding-left:66px;max-width:30em;text-align:left}
 .map::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;border-left:5px dashed var(--azul)}
@@ -305,20 +378,20 @@ section.estreita .wrap{padding:0 44px}
 <div class="sem-row"><span class="lamp-s g" aria-hidden="true"></span><div><h3>Verde:<br>segue o jogo.</h3><p>Sem dor.</p><p class="act">O plano continua<br>no próximo treino.</p></div></div>
 </div>
 <div class="phones">
-<div class="phone-col"><div class="phone"><div class="screen">
-<p class="ui-label">Treino concluído!</p>
-<p class="ui-q">Doeu alguma coisa?</p>
-<div class="opts"><p class="opt">Nada</p><p class="opt">Joelho</p><p class="opt on">Canela</p><p class="opt">Tornozelo</p><p class="opt">Pé</p></div>
-<p class="ui-label">Quanto doeu? 5 de 10</p>
-<div class="bar"><i style="width:50%"></i></div>
-<p class="ui-btn">Salvar</p>
+<div class="phone-col"><div class="phone"><div class="screen ms">
+<p class="m-h">Onde doeu?</p>
+<div class="m-chips"><span>Joelho</span><span class="on">Canela</span><span>Tornozelo</span><span>Pé</span><span>Quadril</span><span>Outro lugar</span></div>
+<p class="m-h2">Quanto?</p>
+<div class="m-opts"><p class="m-opt"><i></i><span><b>Leve</b>Incomoda, mas some logo</span></p><p class="m-opt on"><i></i><span><b>Média</b>Chata, mudou meu jeito de correr</span></p><p class="m-opt"><i></i><span><b>Forte</b>Tive que parar ou tô mancando</span></p></div>
+<p class="m-btn" style="margin-top:9px">Continuar</p>
 </div></div><p class="cap"><b>Check-in</b> em 10 segundos</p></div>
-<div class="phone-col"><div class="phone"><div class="screen">
-<div class="lamp">!</div>
-<p class="ui-title">Pé no freio</p>
-<p class="blk">Dor moderada na canela.</p>
-<p class="blk hot"><b>Amanhã:</b> caminhada leve de 30 min. A semana 2 se repete.</p>
-<p class="ui-label">Doeu de novo? O app pausa e indica um profissional.</p>
+<div class="phone-col"><div class="phone"><div class="screen ms m-res">
+<div class="m-luz"><svg viewBox="0 0 64 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label=""><rect x="4" y="4" width="56" height="142" rx="20" fill="#2547B5"/><circle cx="32" cy="34" r="15" fill="#3B5296" stroke="#2547B5" stroke-width="3"/><circle cx="32" cy="75" r="15" fill="#F6DD2B" stroke="#FBF8F0" stroke-width="3"/><circle cx="32" cy="116" r="15" fill="#3B5296" stroke="#2547B5" stroke-width="3"/></svg></div>
+<div class="m-art"><svg viewBox="0 0 260 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label="O Sonhador caminhando com calma"><g transform="translate(130 320) scale(1.0 1.0)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -15.0 -96 L -39.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -15.0 -96 L -39.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.0 -96 L 36.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.0 -96 L 36.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -25.0 -22 Q -25.0 -8 -41.0 -8 L -61.0 -8 Q -65.0 -20 -47.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -27.0 -12 L -61.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 22.0 -22 Q 22.0 -8 38.0 -8 L 58.0 -8 Q 62.0 -20 44.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 24.0 -12 L 58.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 56.0 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="66.0" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 75.0 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -180 L -94.5 -142 L -77.0 -112" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -180 L -94.5 -142 L -77.0 -112" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-77.0" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -180 L 91.0 -140 L 108.5 -114" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -180 L 91.0 -140 L 108.5 -114" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108.5" cy="-114" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><ellipse cx="-15" cy="-240" rx="5.4" ry="7" fill="#2547B5"/><circle cx="-13.2" cy="-242.5" r="2" fill="#fff"/><ellipse cx="15" cy="-240" rx="5.4" ry="7" fill="#2547B5"/><circle cx="16.8" cy="-242.5" r="2" fill="#fff"/><path d="M -9 -220 L 9 -220" stroke="#2547B5" stroke-width="4.5" stroke-linecap="round"/></g></g></g></g></svg></div>
+<p class="m-t">Pé no freio</p>
+<p class="m-sub">Dor média é sinal pra ir com&nbsp;calma.</p>
+<ul class="m-li"><li>O próximo treino vai ser mais leve, de&nbsp;propósito.</li><li>Se a dor não passar, procure um&nbsp;fisioterapeuta.</li></ul>
+<p class="m-btn">Postar nos Stories</p>
 </div></div><p class="cap"><b>Semáforo</b> ajusta o plano</p></div>
 </div>
 </div>
@@ -340,30 +413,33 @@ section.estreita .wrap{padding:0 44px}
 </div>
 <div>
 <div class="phones">
-<div class="phone-col"><div class="phone"><div class="screen">
-<p class="ui-label">Passo 2 de 5</p>
-<p class="ui-q">Hoje você corre quanto tempo sem parar?</p>
-<p class="opt on">Correr? Eu ainda não corro</p>
-<p class="opt">Até 5 minutos</p>
-<p class="opt">Mais de 5 minutos</p>
-<p class="ui-btn">Continuar</p>
+<div class="phone-col"><div class="phone"><div class="screen ms">
+<div class="m-prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="m-h">Hoje, quanto tempo você corre sem&nbsp;parar?</p>
+<p class="m-sub l">Sem pressão. É só pra eu acertar o&nbsp;começo.</p>
+<div class="m-opts"><p class="m-opt on"><i></i><span><b>Menos de 1 minuto</b>Ou nunca tentei</span></p><p class="m-opt"><i></i><span><b>Uns 2 minutos</b>Depois preciso caminhar</span></p><p class="m-opt"><i></i><span><b>Uns 5 minutos</b>Sem parar</span></p><p class="m-opt"><i></i><span><b>10 minutos ou mais</b>Sem parar</span></p></div>
+<p class="m-btn">Continuar</p>
 </div></div><p class="cap"><b>Cadastro</b> sem enrolação</p></div>
-<div class="phone-col"><div class="phone"><div class="screen">
-<p class="ui-label">Semana 2 · Treino 1</p>
-<p class="ui-title">Hoje</p>
-<p class="blk">5 min caminhando</p>
-<p class="blk hot"><b>6x</b> 1 min correndo + 2 caminhando</p>
-<p class="blk">5 min caminhando</p>
-<p class="ui-btn">Começar treino</p>
+<div class="phone-col"><div class="phone"><div class="screen ms">
+<div class="m-top"><span class="m-logo"><b>correr</b><span>sem doer</span></span><span class="m-ola">Oi, Ana</span></div>
+<div class="m-bub"><div class="m-who"><svg style="display:block;width:120.000%;margin:0 -10.000%;max-width:none" viewBox="-22 0 264 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label="O Joelho sorrindo"><g transform="translate(110 320) scale(1.0)"><g class="balanca"><ellipse cx="0" cy="0" rx="60" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -42 -262 L 22 -262 L 32 -170 L -30 -162 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -48 -272 L 28 -272 L 26 -236 L -46 -236 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -24 -140 L 28 -146 L 22 -40 L -18 -40 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -18 -44 L 22 -44 L 22 -30 L -18 -30 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -30 -30 Q -32 0 -10 0 L 56 0 Q 70 -4 64 -18 Q 54 -30 26 -34 L -22 -34 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -28 -8 L 62 -8" stroke="#FF6B2C" stroke-width="5"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-98" cy="-216" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="-220" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><circle cx="2" cy="-152" r="56" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><ellipse cx="2" cy="-184" rx="22" ry="10" fill="#FFD9BD"/><g transform="translate(2 -146) scale(0.92) translate(0 232)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></svg></div><p>Oi, Ana! Bora no primeiro treino? É leve, prometo.</p></div>
+<p class="m-sem">Semana 2 de 14<i><b style="width:10%"></b></i></p>
+<div class="m-dots"><i class="now">1</i><i>2</i><i>3</i><span>treinos da semana</span></div>
+<div class="m-card"><span class="m-tag">Próximo treino</span><p class="m-ct">Treino 1 da semana 2</p><p class="m-meta">8× 1&nbsp;min correndo + 2&nbsp;min caminhando</p><p class="m-btn">Começar treino</p><p class="m-dica">Tire do silencioso pra ouvir o&nbsp;Joelho.</p></div>
+<div class="m-nav"><span class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z"/></svg>Hoje</span><span class=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10 H21 M8 3 V7 M16 3 V7"/></svg>Plano</span><span class=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2"/><path d="M8 21 L11 15 L14 17 L15 22 M11 15 L12 9 L16 11 L19 10 M12 9 L8 10 L6 13"/></svg>Técnica</span><span class=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 3 L12 8 L15 3"/><path d="M12 11 V14 L14 15"/></svg>Evolução</span></div>
 </div></div><p class="cap"><b>Hoje:</b> só o treino do dia</p></div>
-<div class="phone-col"><div class="phone"><div class="screen run">
-<p class="ui-label">Bloco 3 de 6</p>
-<p class="go">CORRA!</p>
-<p class="timer">0:42</p>
-<div class="bar"><i style="width:62%;background:#2547B5"></i></div>
-<p class="ui-label">Depois: caminhar 2 min</p>
-<p class="ui-btn">Pausar</p>
-</div></div><p class="cap"><b>Cronômetro</b> com voz</p></div>
+<div class="phone-col"><div class="phone"><div class="screen ms m-run">
+<div class="m-ptop"><span>Treino 1 da semana 2</span><b>Encerrar</b></div>
+<div class="m-segs"><i class="d" style="flex:5"></i><i class="c"></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i style="flex:5"></i></div>
+<p class="m-fase">Corre!</p>
+<p class="m-fdesc">Leve! Se dá pra conversar, tá&nbsp;certo.</p>
+<p class="m-clock">0:42</p>
+<p class="m-tot">Tempo total 5:18</p>
+<div class="m-art"><svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label="Bonequinho correndo"><g transform="translate(160 320) scale(1.0 1.0)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -52 Q -50 -38 -66 -38 L -86 -38 Q -90 -50 -72 -54 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -52 -42 L -86 -42" stroke="#FF6B2C" stroke-width="4"/><path d="M 14 -22 Q 14 -8 30 -8 L 50 -8 Q 54 -20 36 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 16 -12 L 50 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-124" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="-184" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g><path d="M 40 140 l -30 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 40 162 l -22 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 40 184 l -14 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="m-metro"><span class="on">Sem batida</span><span>150</span><span>160</span><span>170</span></div>
+<p class="m-next">A seguir: Caminha · 2:00</p>
+<div class="m-ctl"><span>Pausar</span><span>Pular trecho</span></div>
+</div></div><p class="cap"><b>Cronômetro</b> com a voz do Joelho</p></div>
 </div>
 </div>
 </div>
