@@ -193,6 +193,9 @@ nav.bot button.on svg *{stroke:var(--laranja)}
 /* Moldura */
 .preview{width:72%;margin:0 auto;border:3px solid var(--azul);border-radius:18px;box-shadow:5px 5px 0 var(--azul);display:block}
 input[type=file]{display:none}
+.ouvir{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--azul-txt);background:transparent;color:var(--azul-txt);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.ouvir svg{width:18px;height:18px}
+.dica{font-size:13px;line-height:1.5;color:var(--azul-txt);text-align:center;margin:12px auto 0;white-space:nowrap}
 .vers{font-size:12px;color:var(--azul-txt);text-align:center;margin-top:26px;line-height:1.5}
 </style>
 </head>
@@ -218,7 +221,7 @@ const AQ = 300, DQ = 300;
 
 function mmss(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function minTxt(s){ const m=s/60; return (Number.isInteger(m)? m : m.toFixed(1).replace('.',','))+' min'; }
-function minCurto(s){ const m=s/60; return Number.isInteger(m)? m+' min' : Math.floor(m)+' min '+(s%60)+'s'; }
+function minCurto(s){ const m=s/60; return Number.isInteger(m)? m+'\u00a0min' : Math.floor(m)+'\u00a0min\u00a0'+(s%60)+'s'; }
 
 function semanaDesc(w){
   const p=PLANO[w];
@@ -327,7 +330,40 @@ function bip(f, d, quando){ if(!AC) return; const t=(quando||AC.currentTime); co
 function vib(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 function pegaVoz(){ try{ const vs=speechSynthesis.getVoices(); vozPt = vs.find(v=>/pt[-_]BR/i.test(v.lang)) || vs.find(v=>/^pt/i.test(v.lang)) || null; }catch(e){} }
 if('speechSynthesis' in window){ pegaVoz(); speechSynthesis.onvoiceschanged=pegaVoz; }
-function fala(t){ try{ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; if(vozPt) u.voice=vozPt; u.rate=1.05; speechSynthesis.speak(u); }catch(e){} }
+function falaTxt(t){ try{ if(!t || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; if(vozPt) u.voice=vozPt; u.rate=1.05; speechSynthesis.speak(u); }catch(e){} }
+/* Voz do Joelho: falas gravadas (ElevenLabs, voz Luciano) em audio/<id>.mp3. A voz do celular fica só de reserva. */
+const VOZ_TXT={
+  boas:'Oi! Eu sou o Joelho. Vou te levar até os cinco quilômetros sem dor.',
+  aq:'Bora! Aquecimento: caminha leve por cinco minutos.', c1:'Corre! Leve, no ritmo de conversa.', c2:'Corre!', c3:'Bora, corre de novo!', c4:'Hora de correr. Passada curtinha.',
+  cmeio:'Passou da metade. Corre leve.', cult:'Última corrida! Vai com calma.', c5k:'Agora são os cinco quilômetros. No seu ritmo. Você treinou pra isso.',
+  w1:'Caminha. Respira.', w2:'Caminhando. Recupera o fôlego.', w3:'Pode caminhar. Tá indo muito bem.', wf:'Caminhada firme agora, braço balançando.',
+  dq:'Desaquecimento. Caminha devagar por cinco minutos.', pausado:'Pausado.', continua:'Continuando.',
+  fim:'Acabou! Agora me conta: doeu alguma coisa?', fiminc:'Treino encerrado. Me conta: doeu alguma coisa?',
+  verde:'Segue o jogo!', amarelo:'Pé no freio. O próximo treino fica mais leve.', vermelho:'Hora de parar. Descansa.',
+  fprep:'Fortalecimento. Separa um espacinho e vamos lá.', desc1:'Descanso.', desc2:'Respira. Já vem o próximo.',
+  ffim:'Fortalecimento feito! Eu agradeço.', finc:'Tudo bem. Amanhã tem mais.'
+};
+const VOZ_IDS=Object.keys(VOZ_TXT).concat(['agachamento','ponte','afundo','panturrilha','prancha','panturrilha1','pontapes','equilibrio','ostra','pontacalc'].map(x=>'ex_'+x), ['primeiro','forca1','ouviu','semana1','cinco','metade','vinte','trinta','cincok'].map(x=>'cq_'+x));
+const vozBuf={}; let vozFonte=null, vozFim=0;
+function preVoz(ids){ audio(); if(!AC) return; (ids||VOZ_IDS).forEach(id=>{ if(vozBuf[id]) return;
+  vozBuf[id]=fetch('audio/'+id+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(b=>new Promise((ok,er)=>AC.decodeAudioData(b,ok,er))).then(buf=>{ vozBuf[id]=buf; return buf; })
+    .catch(()=>{ delete vozBuf[id]; return null; }); }); }
+function vozTxt(id){ if(VOZ_TXT[id]) return VOZ_TXT[id]; if(id.startsWith('ex_')){ const e=Object.values(FORCA).flatMap(f=>f.ex||f).find(x=>x.id===id.slice(3)); return e?e.n+'.':''; } if(id.startsWith('cq_')){ const c=CONQ.find(x=>x.id===id.slice(3)); return c?c.msg:''; } return ''; }
+/* fala(id): toca a fala gravada. fila=true espera a fala atual terminar (usado nas conquistas). */
+function fala(id, fila){
+  audio(); const b=vozBuf[id];
+  if(b && b.then){ const t0=Date.now(); b.then(buf=>{ if(buf && Date.now()-t0<1800) fala(id, fila); else if(!buf) falaTxt(vozTxt(id)); }); return; }
+  if(!b || !AC){ preVoz([id]); if(!fila) falaTxt(vozTxt(id)); return; }
+  try{
+    try{ speechSynthesis.cancel(); }catch(e){}
+    const agora=AC.currentTime; let ini=agora+0.02;
+    if(fila && vozFim>agora) ini=vozFim+0.35;
+    else if(vozFonte){ try{ vozFonte.stop(); }catch(e){} }
+    const s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); s.start(ini);
+    vozFonte=s; vozFim=ini+b.duration;
+  }catch(e){ falaTxt(vozTxt(id)); }
+}
 function metro(bpm){ clearInterval(metroT); metroBpm=bpm; if(!bpm) return; audio(); const iv=60000/bpm; metroT=setInterval(()=>bip(1400,0.04), iv); }
 let wake=null;
 async function acorda(){ try{ if('wakeLock' in navigator){ wake=await navigator.wakeLock.request('screen'); } }catch(e){} }
@@ -336,8 +372,9 @@ function dorme(){ try{ wake && wake.release(); }catch(e){} wake=null; }
 /* ---------- Modal ---------- */
 function modal(html){ modalEl.innerHTML='<div class="modal" data-act="fechaFora"><div class="sheet">'+html+'</div></div>'; }
 function fecha(){ modalEl.innerHTML=''; }
-function joelhoDiz(texto, titulo){ modal(art('joelho')+'<h2 class="h2 mt12">'+(titulo||'O Joelho diz')+'</h2><p class="sub">'+texto+'</p><button class="btn mt20" data-act="fecha">Valeu, Joelho</button>'); }
+function joelhoDiz(texto, titulo, som){ if(som) fala(som, true); modal(art('joelho')+'<h2 class="h2 mt12">'+(titulo||'O Joelho diz')+'</h2><p class="sub">'+texto+'</p><button class="btn mt20" data-act="fecha">Valeu, Joelho</button>'); }
 
+const ICO_SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path d="M16.5 8.5 C18 10 18 14 16.5 15.5 M19 6 C22 9 22 15 19 18"/></svg>';
 /* ---------- Navegação inferior ---------- */
 const ICON = {
   hoje:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z"/></svg>',
@@ -358,7 +395,7 @@ const T = {};
 T.ob = function(){
   const p=OB.passo, N=8;
   const barra='<div class="prog">'+Array.from({length:N},(_,i)=>'<i class="'+(i<=p-1?'on':'')+'"></i>').join('')+'</div>';
-  if(p===0) return '<div class="scr full center">'+art('joelho')+'<div class="logo c mt20" style="font-size:24px"><span class="a">Correr</span><span class="b">sem doer</span></div><h1 class="h1 mt20">Oi! Eu sou o Joelho.</h1><p class="sub">Vou te levar até os 5K sem dor. Antes, preciso te conhecer. São 2 minutinhos.</p><button class="btn mt32" data-act="obNext">Bora começar</button><p class="vers">Versão de teste. Os treinos estão em revisão por profissional de Educação Física.<br>Este app não substitui avaliação médica.</p></div>';
+  if(p===0) return '<div class="scr full center">'+art('joelho')+'<div class="logo c mt20" style="font-size:24px"><span class="a">Correr</span><span class="b">sem doer</span></div><h1 class="h1 mt20">Oi! Eu sou o Joelho.</h1><p class="sub">Vou te levar até os 5K sem dor. Antes, preciso te conhecer. São 2 minutinhos.</p><button class="ouvir mt16" data-act="ouveJoelho">'+ICO_SOM+'Ouvir o Joelho</button><button class="btn mt24" data-act="obNext">Bora começar</button><p class="vers">Versão de teste. Os treinos estão em revisão por profissional de Educação Física.<br>Este app não substitui avaliação médica.</p></div>';
   if(p===1) return '<div class="scr full">'+barra+'<h1 class="h1">Como posso te chamar?</h1><p class="sub">Só o primeiro nome já tá ótimo.</p><input class="inp mt20" id="nome" maxlength="24" autocomplete="given-name" placeholder="Seu nome" value="'+esc(OB.nome)+'"><button class="btn mt24" data-act="obNome">Continuar</button></div>';
   if(p===2){
     const o=[['A','Nunca corri','Quero começar do zero'],['B','Já corri e parei por dor','Canela, joelho, tornozelo ou pé'],['C','Corro sozinho, no chute','E tenho medo de me machucar']];
@@ -430,7 +467,7 @@ T.hoje = function(){
   const pct=Math.round(((S.week*3+S.sess)/(TOTAL_SEM*3))*100);
   h+='<div class="weekbar"><b style="white-space:nowrap">Semana '+(S.week+1)+' de '+TOTAL_SEM+'</b><div class="track"><i style="width:'+pct+'%"></i></div></div>';
   h+='<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<S.sess?'ok':(i===S.sess?'now':''))+'">'+(i<S.sess?'✓':i+1)+'</i>').join('')+'<span class="small" style="align-self:center;margin-left:6px">treinos da semana</span></div>';
-  h+='<div class="card next mt20">'+(t.leve?'<span class="tag lev">Treino leve</span>':'<span class="tag">Próximo treino</span>')+'<h3>'+t.titulo+'</h3><p class="meta">'+t.desc+'</p><p class="meta mt8"><b>'+(t.aberto?'Uns 50 min':'≈ '+Math.round(t.dur/60)+' min')+'</b> com aquecimento e desaquecimento</p><button class="btn mt16" data-act="iniciarCorrida">Começar treino</button></div>';
+  h+='<div class="card next mt20">'+(t.leve?'<span class="tag lev">Treino leve</span>':'<span class="tag">Próximo treino</span>')+'<h3>'+t.titulo+'</h3><p class="meta">'+t.desc+'</p><p class="meta mt8"><b>'+(t.aberto?'Uns 50 min':'≈ '+Math.round(t.dur/60)+' min')+'</b> com aquecimento e desaquecimento</p><button class="btn mt16" data-act="iniciarCorrida">Começar treino</button><p class="dica">Tire do silencioso pra ouvir o Joelho.<br>Sua música continua tocando.</p></div>';
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
   h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><div><p class="small">Hoje, '+DIAS_L[hoje]+', é dia de</p><h3 class="h3">'+tipoTxt[0]+'</h3></div></div>';
   const letra=S.forcaN%2===0?'A':'B';
@@ -444,7 +481,7 @@ T.forcaLista = function(){
   const letra=S.forcaN%2===0?'A':'B', r=FORCA[letra];
   let h='<div class="scr full">'+topo()+'<p class="eyebrow">Fortalecimento '+letra+'</p><h1 class="h1">'+r.nome+'</h1><p class="sub">2 voltas de 5 exercícios. 40 segundos cada, com 20 de descanso. O app fala a hora de trocar.</p><div class="exlist mt20">';
   r.ex.forEach((e,i)=>{ h+='<div class="card ex"><div class="ef">'+ART['ex_'+e.id]+'</div><div><b>'+(i+1)+'. '+e.n+'</b><p>'+e.d+'</p></div></div>'; });
-  return h+'</div><button class="btn azul mt24" data-act="iniciarForca">Começar fortalecimento</button><button class="link" data-act="tab" data-t="hoje">Voltar</button></div>';
+  return h+'</div><button class="btn azul mt24" data-act="iniciarForca">Começar fortalecimento</button><p class="dica">Tire do silencioso pra ouvir o Joelho.</p><button class="link" data-act="tab" data-t="hoje">Voltar</button></div>';
 };
 
 /* ---------- Plano ---------- */
@@ -504,7 +541,7 @@ function decorrido(){ const now=PL.pausado||Date.now(); return (now-PL.t0-PL.pau
 function iniciaPlayer(tr, tipo){
   audio(); acorda();
   PL={tr, tipo, segs:tr.segs, i:0, segIni:0, t0:Date.now(), pausado:0, pausaTot:0, ultBip:-1, runSec:0, fim:false};
-  fala(tipo==='forca' ? 'Fortalecimento. Prepare-se.' : 'Bora! Aquecimento: caminhe em ritmo leve por 5 minutos.');
+  preVoz(); fala(tipo==='forca' ? 'fprep' : 'aq');
   vib(80);
   tela='player'; render(); window.scrollTo(0,0);
   clearInterval(tick); tick=setInterval(passo, 250);
@@ -513,16 +550,16 @@ function anuncia(sg){
   const pl=PL; let t='';
   if(sg.t==='corre'){
     const corridas=pl.segs.filter(x=>x.t==='corre'); const k=corridas.indexOf(sg)+1, n=corridas.length;
-    if(sg.open) t='Agora são os 5 quilômetros. No seu ritmo. Você treinou pra isso.';
-    else if(n>1 && k===n) t='Última corrida! Vai com calma.';
-    else if(n>=4 && k===Math.floor(n/2)+1) t='Passou da metade. Corre leve.';
-    else t=(k===1?'Corre! Leve, no ritmo de conversa.':'Corre!');
+    if(sg.open) t='c5k';
+    else if(n>1 && k===n) t='cult';
+    else if(n>=4 && k===Math.floor(n/2)+1) t='cmeio';
+    else t=(k===1?'c1':['c2','c3','c4'][(k-2)%3]);
   }
-  else if(sg.t==='caminha') t=sg.firme?'Caminhada firme agora.':'Caminha. Respira.';
-  else if(sg.t==='desaquece') t='Desaquecimento. Caminhe devagar por 5 minutos.';
-  else if(sg.t==='ex') t=sg.ex.n+'.';
-  else if(sg.t==='pausa') t='Descanso.';
-  fala(t); vib([120,60,120]); bip(sg.t==='corre'||sg.t==='ex'?1046:660,0.25);
+  else if(sg.t==='caminha'){ const ws=pl.segs.filter(x=>x.t==='caminha'); t=sg.firme?'wf':['w1','w2','w3'][ws.indexOf(sg)%3]; }
+  else if(sg.t==='desaquece') t='dq';
+  else if(sg.t==='ex') t='ex_'+sg.ex.id;
+  else if(sg.t==='pausa'){ const ps=pl.segs.filter(x=>x.t==='pausa'); t=ps.indexOf(sg)%2?'desc2':'desc1'; }
+  if(t) fala(t); vib([120,60,120]); bip(sg.t==='corre'||sg.t==='ex'?1046:660,0.25);
 }
 function passo(){
   if(!PL || PL.pausado || PL.fim) return;
@@ -561,10 +598,11 @@ function terminaPlayer(completo){
     S.forcaN+= completo?1:0;
     S.hist.push({ts:Date.now(), tipo:'forca', titulo:r.titulo, dur:r.dur, cor:'forca'}); S.aviso='';
     const novas=ganha(['forca1'].filter(()=>completo)); save();
-    fala(completo?'Fortalecimento feito! Seu joelho agradece.':'Tudo bem. Amanhã tem mais.');
+    fala(completo?'ffim':'finc');
     go('forcaFim',{r, novas});
+    if(novas.length){ const c=CONQ.find(x=>x.id===novas[novas.length-1]); setTimeout(()=>joelhoDiz(c.msg, 'Conquista: '+c.n, 'cq_'+c.id), 900); }
   } else {
-    fala(completo?'Acabou! Agora me conta: doeu alguma coisa?':'Treino encerrado. Me conta: doeu alguma coisa?');
+    fala(completo?'fim':'fiminc');
     go('checkin',{r, passo:1});
   }
 }
@@ -780,6 +818,7 @@ const A = {};
 A.fecha=()=>fecha();
 A.fechaFora=(el,ev)=>{ if(ev.target===el) fecha(); };
 A.tab=el=>{ if(PL) return; metro(0); go(el.dataset.t); };
+A.ouveJoelho=()=>{ audio(); preVoz(['boas']); fala('boas'); };
 A.obNext=()=>{ audio(); OB.passo++; render(); window.scrollTo(0,0); };
 A.obBack=()=>{ OB.passo=Math.max(0,OB.passo-1); render(); };
 A.obNome=()=>{ const v=document.getElementById('nome').value.trim(); if(!v){ document.getElementById('nome').focus(); return; } OB.nome=v.slice(0,24); OB.passo=2; render(); };
@@ -804,7 +843,7 @@ A.iniciarCorrida=()=>{
 A.correMesmo=()=>{ fecha(); S.aviso=''; save(); iniciaPlayer(treino(S.week,S.sess,S.leve),'corrida'); };
 A.verForca=()=>go('forcaLista');
 A.iniciarForca=()=>{ iniciaPlayer(treinoForca(S.forcaN%2===0?'A':'B'),'forca'); };
-A.pausa=()=>{ if(!PL) return; if(PL.pausado){ PL.pausaTot+=Date.now()-PL.pausado; PL.pausado=0; fala('Continuando.'); acorda(); } else { PL.pausado=Date.now(); fala('Pausado.'); } render(); };
+A.pausa=()=>{ if(!PL) return; if(PL.pausado){ PL.pausaTot+=Date.now()-PL.pausado; PL.pausado=0; fala('continua'); acorda(); } else { PL.pausado=Date.now(); fala('pausado'); } render(); };
 A.pular=()=>{ if(!PL) return; const sg=PL.segs[PL.i]; const el=decorrido(); if(sg.t==='corre') PL.runSec+=Math.min(sg.s, el-PL.segIni); PL.segIni=el; PL.i++; PL.ultBip=-1; if(PL.i>=PL.segs.length){ terminaPlayer(true); return; } anuncia(PL.segs[PL.i]); render(); };
 A.cheguei=()=>{ if(!PL) return; const el=decorrido(); PL.runSec+=el-PL.segIni; PL.segIni=el; PL.i++; anuncia(PL.segs[PL.i]); render(); };
 A.sair=()=>{ modal('<h2 class="h2">Encerrar o treino?</h2><p class="sub">Tudo bem parar. Você ainda me conta se doeu.</p><button class="btn mt20" data-act="fecha">Continuar treinando</button><button class="btn sec" data-act="encerra">Encerrar agora</button>'); };
@@ -820,9 +859,9 @@ A.ckDorOk=()=>{ go('checkin',{r:P.r, passo:3, dor:{onde:P.onde, nivel:P.nivel}})
 A.ckEsf=el=>{
   const r=P.r, dor=P.dor, esf=el.dataset.v;
   const out=aplicaCheckin(r, dor, esf);
-  fala(out.cor==='verde'?'Segue o jogo!':(out.cor==='amarelo'?'Pé no freio. O próximo treino fica mais leve.':'Hora de parar. Descanse.'));
+  fala(out.cor);
   go('resultado',{r, out, dor, esf});
-  if(out.novas && out.novas.length){ const c=CONQ.find(x=>x.id===out.novas[out.novas.length-1]); setTimeout(()=>joelhoDiz(c.msg, 'Conquista: '+c.n), 700); }
+  if(out.novas && out.novas.length){ const c=CONQ.find(x=>x.id===out.novas[out.novas.length-1]); setTimeout(()=>joelhoDiz(c.msg, 'Conquista: '+c.n, 'cq_'+c.id), 700); }
 };
 A.moldura=()=>{ const r=P.r, out=P.out; go('moldura',{dados:{dur:r.dur, runSec:r.runSec, cor:out.cor, semana:Math.min(TOTAL_SEM, r.week+1), nTreinos:S.hist.filter(x=>x.tipo==='corrida'&&x.completo).length}}); };
 A.compartilha=async()=>{ if(!ultimaMoldura) return; const f=new File([ultimaMoldura],'correr-sem-doer.png',{type:'image/png'}); try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Correr Sem Doer'}); return; } }catch(e){ if(e && e.name==='AbortError') return; } A.baixa(); };
