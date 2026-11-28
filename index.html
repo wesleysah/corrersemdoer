@@ -63,7 +63,13 @@ h2{font-size:clamp(30px,8.6vw,38px);line-height:1.02;margin:0 0 16px}
 
 /* 2. Vídeo */
 .video-frame{width:min(100%,340px);margin:28px auto 0;border:4px solid var(--azul);border-radius:30px;overflow:hidden;box-shadow:8px 8px 0 var(--azul);aspect-ratio:9/16;background:var(--laranja-viva)}
-.video-frame svg{width:100%;height:100%}
+.video-frame{position:relative}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block;background:var(--amarelo)}
+.vsom{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:inherit;font-weight:800;font-size:17px;color:var(--azul);background:var(--amarelo-claro);border:4px solid var(--azul);border-radius:999px;padding:12px 20px;box-shadow:4px 4px 0 var(--azul);cursor:pointer;animation:vsom 1.6s ease-in-out infinite}
+.vsom svg{width:24px;height:24px}
+.vsom[hidden]{display:none}
+@keyframes vsom{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.vsom{animation:none}}
 
 /* 3. Problema */
 .cards{display:grid;gap:40px;margin-top:32px}
@@ -354,7 +360,7 @@ section.estreita .wrap{padding:0 44px}
 <section class="bg-amarelo center">
 <div class="wrap">
 <h2>Aperta o play. <span class="k">O Joelho&nbsp;explica.</span></h2>
-<div class="video-frame"><svg class="video-art" viewBox="0 0 360 640" role="img" aria-label="Moldura do vídeo: o Joelho acenando ao lado de um botão de play" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="640" fill="#FF6B2C"/><g transform="translate(180 610) scale(0.95)"><g class="balanca"><ellipse cx="0" cy="0" rx="60" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -42 -262 L 22 -262 L 32 -170 L -30 -162 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -48 -272 L 28 -272 L 26 -236 L -46 -236 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -24 -140 L 28 -146 L 22 -40 L -18 -40 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -18 -44 L 22 -44 L 22 -30 L -18 -30 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -30 -30 Q -32 0 -10 0 L 56 0 Q 70 -4 64 -18 Q 54 -30 26 -34 L -22 -34 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -28 -8 L 62 -8" stroke="#FF6B2C" stroke-width="5"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-98" cy="-216" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="-220" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><circle cx="2" cy="-152" r="56" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><ellipse cx="2" cy="-184" rx="22" ry="10" fill="#FFD9BD"/><g transform="translate(2 -146) scale(0.92) translate(0 232)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g><g class="pulsa"><circle cx="180" cy="150" r="56" fill="#FFFDF8" stroke="#2547B5" stroke-width="6"/><path d="M 162 120 L 206 150 L 162 180 Z" fill="#2547B5"/></g><text x="180" y="250" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFDF8">vídeo em breve</text></svg></div>
+<div class="video-frame"><video id="vj" src="video/joelho-explica.mp4" poster="video/joelho-explica-capa.jpg" playsinline muted preload="metadata" aria-label="Vídeo: o Joelho mostra como o app funciona por dentro"></video><button class="vsom" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Toque pra ouvir</button></div>
 </div>
 </section>
 
@@ -540,6 +546,29 @@ section.estreita .wrap{padding:0 44px}
 <nav aria-label="Links legais"><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade</a><a href="/reembolso/">Reembolso</a></nav>
 </div>
 </footer>
+<script>
+(function(){
+  var v=document.getElementById('vj'); if(!v) return;
+  var bt=document.querySelector('.vsom'), comSom=false, visivel=false;
+  function tocar(){
+    if(comSom){ v.play().catch(function(){}); return; }
+    v.muted=false;
+    v.play().then(function(){ comSom=true; bt.hidden=true; v.controls=true; })
+      .catch(function(){ v.muted=true; bt.hidden=false; v.play().catch(function(){}); });
+  }
+  function ligarSom(e){
+    if(e) e.preventDefault();
+    comSom=true; bt.hidden=true; v.muted=false; v.currentTime=0; v.controls=true; v.play().catch(function(){});
+  }
+  bt.addEventListener('click',ligarSom);
+  v.addEventListener('click',function(e){ if(!comSom) ligarSom(e); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(x){ visivel=x.isIntersecting; if(visivel) tocar(); else if(!v.paused) v.pause(); });
+    },{threshold:0.55}).observe(v);
+  } else { v.controls=true; }
+})();
+</script>
 <script>
 (function(){
   var pista=document.querySelector('.pista'); if(!pista) return;
