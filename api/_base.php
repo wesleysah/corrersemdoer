@@ -25,9 +25,14 @@ function csd_salva($l) {
   file_put_contents($f, json_encode($l, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
   @chmod($f, 0600);
 }
+// Testadores liberados à mão (só o hash do e-mail, nunca o e-mail). Para tirar alguém, apague a linha.
+const CSD_TESTADORES = [
+  'b8bcf31ef42a40393c9ccc5c0684c47e60b6e3a0e810fc39f8a45f158b55aa15', // amigo 1 (29/11/2026)
+];
+function csd_ativo($l, $k) { return in_array($k, CSD_TESTADORES, true) || (isset($l[$k]) && !empty($l[$k]['ativo'])); }
 function csd_tem($email) {
   $l = csd_lista(); $k = hash('sha256', csd_norm($email));
-  return isset($l[$k]) && !empty($l[$k]['ativo']);
+  return csd_ativo($l, $k);
 }
 function csd_cookie_valor($email) {
   $exp = time() + 365 * 86400; $k = hash('sha256', csd_norm($email));
@@ -40,6 +45,5 @@ function csd_cookie_ok() {
   [$k, $exp, $sig] = $p;
   if ((int)$exp < time()) return false;
   if (!hash_equals(hash_hmac('sha256', $k . '.' . $exp, csd_segredo()), $sig)) return false;
-  $l = csd_lista();
-  return isset($l[$k]) && !empty($l[$k]['ativo']);
+  return csd_ativo(csd_lista(), $k);
 }
