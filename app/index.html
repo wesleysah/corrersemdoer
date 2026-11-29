@@ -175,6 +175,31 @@ nav.bot button.on svg *{stroke:var(--laranja)}
 .tec .ti{flex:none;width:74px;height:74px;border-radius:18px;border:3px solid var(--azul);background:#FFF1C2;overflow:hidden;display:grid;place-items:end center}
 .tec .ti svg{height:100%;width:auto;max-width:none}
 .tec b{display:block;font-size:17px}
+.tec.bonus .ti{background:#FFE14A}
+.so{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;background:var(--branco);border:3px solid var(--azul);border-radius:999px;padding:5px}
+.so button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 0;background:none;color:var(--azul);cursor:pointer}
+.so button.on{background:var(--laranja);color:var(--creme)}
+.ps{display:grid;gap:14px;margin-top:20px}
+.pp{display:flex;gap:12px;align-items:center;background:var(--branco);border:3px solid var(--azul);border-radius:20px;box-shadow:4px 4px 0 var(--azul);padding:14px}
+.pp .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--laranja);color:var(--creme);display:grid;place-items:center;font-weight:800;font-size:17px}
+.pp .tx{flex:1;min-width:0}
+.pp b{display:block;font-size:16px;line-height:1.25}
+.pp b em{font-style:normal;color:var(--laranja)}
+.pp p{font-size:13.5px;line-height:1.35;color:var(--azul-txt);margin-top:4px}
+.pp .ic{flex:none;min-width:48px;display:grid;place-items:center}
+.pp .ic svg{width:42px;height:42px}
+.pp .ic img{width:46px;height:46px;border-radius:11px;display:block}
+.pp .pill{font-size:12.5px;font-weight:800;color:#0A7AFF;border:2.5px solid #0A7AFF;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.pp.ok{background:#E3F6EA}
+.inst-link{display:flex;gap:10px;align-items:center;width:100%;margin-top:18px;background:var(--branco);border:2.5px dashed var(--azul);border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--azul);cursor:pointer;text-align:left}
+.inst-link svg{flex:none;width:38px;height:38px}
+.pv-ul{margin:12px 0 0;padding-left:20px;display:grid;gap:10px}
+.ckl{display:grid;gap:8px;margin-top:12px}
+.ckl button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--branco);border:2.5px solid var(--azul);border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.3;color:var(--azul);cursor:pointer}
+.ckl button i{flex:none;width:24px;height:24px;border-radius:7px;border:2.5px solid var(--azul);background:var(--branco);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:var(--creme)}
+.ckl button.ok{background:#E3F6EA}
+.ckl button.ok i{background:var(--verde)}
+.ckl button.ok span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
 .tec span{font-size:14px;color:var(--azul-txt)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .stat{background:var(--branco);border:3px solid var(--azul);border-radius:18px;padding:14px;box-shadow:4px 4px 0 var(--azul)}
@@ -293,6 +318,31 @@ const TEC = [
   {id:'ritmo', t:'Ritmo dos passos', s:'Uma batida pra seguir', b:['Passos um pouco mais rápidos deixam a passada mais curta sem você pensar nisso.','Ligue a batida no treino e encaixe os passos nela.','Comece com 160 e ajuste até ficar confortável.'], metro:true},
   {id:'fala', t:'Teste da fala', s:'O jeito mais fácil de acertar o ritmo', b:['Se dá pra conversar correndo, o ritmo está certo.','Se só sai uma palavra por vez, diminua.','No começo, quase todo treino deve ser leve assim.']}
 ];
+
+/* ---------- Bônus: primeira prova de 5K ---------- */
+const PROVA = {
+  escolher:['Inscreva-se depois de correr 30 minutos sem parar pela primeira vez. Aí a prova vira festa, não sufoco.','Procure provas de 5 km da sua cidade nos sites de inscrição de corrida, em lojas de corrida e em grupos de corredores.','Prefira percurso plano e largada cedo, antes do calor.','Leia o regulamento: dia e local da retirada do kit, horário da largada, tempo limite e pontos de água.','Chamar alguém pra correr junto deixa tudo mais leve.'],
+  semana:['Siga o plano normalmente. Nada de tirar o atraso: treino extra agora só cansa.','Nada de novo: tênis, roupa, meia e comida que você já usa nos treinos.','Na véspera, descanse ou faça só uma caminhada leve.','Retire o kit no dia marcado e confira o número de peito e o chip.','Separe tudo na noite anterior e veja quanto tempo leva pra chegar ao local.','Dormir mal na véspera é normal. Valem as noites antes dela.'],
+  dia:['Número de peito preso na frente, com 4 alfinetes','Chip no lugar que o regulamento pede','Tênis e roupa dos treinos','Café da manhã leve, que você já conhece','Água antes de sair de casa','Chegar uns 40 minutos antes da largada','Banheiro antes de entrar na largada','5 minutos de caminhada pra aquecer, igual no treino','Largar no fundo do pelotão, no teste da fala','Celular com o app pra foto na moldura']
+};
+
+/* ---------- Colocar na tela do celular ---------- */
+const AZ='#0A7AFF';
+const IC_INST={
+  safari:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fff" stroke="'+AZ+'" stroke-width="5"/><path d="M40 12 L48 40 L40 68 L32 40 Z" fill="'+AZ+'" transform="rotate(45 40 40)"/><circle cx="40" cy="40" r="5" fill="#fff"/></svg>',
+  comp:'<svg viewBox="0 0 70 80"><path d="M22 30 H12 V72 H58 V30 H48" fill="none" stroke="'+AZ+'" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 8 V50 M22 20 L35 7 L48 20" fill="none" stroke="'+AZ+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  mais:'<svg viewBox="0 0 76 76"><rect x="6" y="6" width="64" height="64" rx="16" fill="none" stroke="'+AZ+'" stroke-width="6"/><path d="M38 22 V54 M22 38 H54" stroke="'+AZ+'" stroke-width="6" stroke-linecap="round"/></svg>',
+  globo:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="#fff" stroke="'+AZ+'" stroke-width="5"/><ellipse cx="40" cy="40" rx="13" ry="32" fill="none" stroke="'+AZ+'" stroke-width="4"/><path d="M10 40 H70 M16 24 H64 M16 56 H64" stroke="'+AZ+'" stroke-width="4"/></svg>',
+  pontos:'<svg viewBox="0 0 80 80"><circle cx="40" cy="16" r="7" fill="'+AZ+'"/><circle cx="40" cy="40" r="7" fill="'+AZ+'"/><circle cx="40" cy="64" r="7" fill="'+AZ+'"/></svg>',
+  cel:'<svg viewBox="0 0 80 80"><rect x="18" y="6" width="44" height="68" rx="9" fill="none" stroke="'+AZ+'" stroke-width="5"/><path d="M40 28 V52 M28 40 H52" stroke="'+AZ+'" stroke-width="5" stroke-linecap="round"/></svg>'
+};
+const INST={
+  iphone:[['safari','Abra o app no <em>Safari</em>','Abriu no Instagram ou no WhatsApp? Toque em "Abrir no navegador".'],['comp','Toque em <em>Compartilhar</em>','Não achou? Toque nos três pontinhos ••• e depois em Compartilhar.'],['mais','Toque em <em>Adicionar à Tela de Início</em>','Role a lista pra baixo até achar.'],['pill:Adicionar','Toque em <em>Adicionar</em>','Fica no canto de cima da tela.']],
+  android:[['globo','Abra o app no <em>Chrome</em>','Abriu no Instagram ou no WhatsApp? Toque nos três pontinhos e em "Abrir no Chrome".'],['pontos','Toque nos <em>três pontinhos</em>','Ficam no canto de cima, à direita.'],['cel','Toque em <em>Adicionar à tela inicial</em>','Em alguns celulares aparece "Instalar app".'],['pill:Instalar','Confirme em <em>Instalar</em>','Ou em "Adicionar", depende do celular.']]
+};
+function noIcone(){ try{ return window.navigator.standalone===true || matchMedia('(display-mode: standalone)').matches; }catch(e){ return false; } }
+function soPadrao(){ const ua=navigator.userAgent||''; return /Android/i.test(ua)?'android':'iphone'; }
+const IC_CEL_LINK='<svg viewBox="0 0 80 80"><rect x="18" y="6" width="44" height="68" rx="9" fill="#FFE14A" stroke="#2547B5" stroke-width="5"/><path d="M40 28 V52 M28 40 H52" stroke="#2547B5" stroke-width="5" stroke-linecap="round"/></svg>';
 
 /* ---------- Conquistas ---------- */
 const CONQ = [
@@ -519,7 +569,7 @@ T.hoje = function(){
     return h+'</div>'+nav('hoje');
   }
   if(S.week>=TOTAL_SEM){
-    h+='<div class="card center">'+art('verde','sm')+'<h2 class="h2 mt12">Você chegou nos 5K!</h2><p class="sub">Plano completo. Quer manter o ritmo? Repita a última semana quando quiser.</p><button class="btn mt16" data-act="repetirUltima">Repetir a última semana</button></div>';
+    h+='<div class="card center">'+art('verde','sm')+'<h2 class="h2 mt12">Você chegou nos 5K!</h2><p class="sub">Plano completo. Quer manter o ritmo? Repita a última semana quando quiser.</p><button class="btn mt16" data-act="repetirUltima">Repetir a última semana</button><button class="link" data-act="abreProva">Ver o guia da primeira prova de 5K</button></div>';
     return h+'</div>'+nav('hoje');
   }
   const t=treino(S.week, S.sess, S.leve);
@@ -532,7 +582,9 @@ T.hoje = function(){
   const letra=S.forcaN%2===0?'A':'B';
   if(tipo==='forca') h+='<p class="small mt12">'+FORCA[letra].nome+'. 10 minutos, em casa, sem equipamento.</p><button class="btn azul mt16" data-act="verForca">Ver os exercícios</button>';
   else h+='<p class="small mt12">Fortalecimento '+letra+' ('+FORCA[letra].nome.toLowerCase()+') nos dias '+diasForca(S.dias).map(i=>DIAS_L[i]).join(' e ')+'.</p><button class="link" style="margin-left:0" data-act="verForca">Ver os exercícios e fazer agora</button>';
-  h+='</div></div>';
+  h+='</div>';
+  if(!noIcone()) h+='<button class="inst-link" data-act="abreInstalar">'+IC_CEL_LINK+'<span>Coloque o app na tela do celular. Leva 30&nbsp;segundos.</span></button>';
+  h+='</div>';
   return h+nav('hoje');
 };
 
@@ -553,6 +605,7 @@ T.plano = function(){
 /* ---------- Técnica ---------- */
 T.tecnica = function(){
   let h='<div class="scr">'+topo()+'<p class="eyebrow">Técnica em 1 minuto</p><h1 class="h1">Correr leve também se aprende</h1><p class="sub">Uma coisa por treino. Escolha uma e teste na próxima corrida.</p>';
+  h+='<div class="card" style="background:#FFF4B8"><button class="tec bonus" style="background:none;border:0;padding:0" data-act="abreProva"><div class="ti">'+ART.festa+'</div><div><span class="tag" style="background:var(--laranja);color:var(--creme)">Bônus</span><b class="mt8">Sua primeira prova de&nbsp;5K</b><span>Como escolher, a semana da prova e o checklist do dia</span></div></button></div>';
   TEC.forEach(t=>{ h+='<div class="card"><button class="tec" style="background:none;border:0;padding:0" data-act="abreTec" data-id="'+t.id+'"><div class="ti">'+ART['tec_'+t.id].replace('viewBox="0 0 300 330"','viewBox="40 4 220 326"')+'</div><div><b>'+t.t+'</b><span>'+t.s+'</span></div></button></div>'; });
   return h+'</div>'+nav('tecnica');
 };
@@ -561,6 +614,29 @@ T.tecItem = function(){
   let h='<div class="scr">'+topo(true)+art('tec_'+t.id)+'<h1 class="h1 mt16 center">'+t.t+'</h1><p class="sub center">'+t.s+'</p><div class="card mt20"><ul style="margin:0;padding-left:20px;display:grid;gap:10px">'+t.b.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
   if(t.metro) h+='<div class="card"><h3 class="h3">Ouça a batida</h3><p class="small mt8">Toque para ouvir. No treino, ligue a batida na tela do cronômetro.</p><div class="row mt16">'+[150,160,170].map(b=>'<button class="btn '+(metroBpm===b?'':'sec')+'" style="padding:12px 0;font-size:16px" data-act="metroDemo" data-v="'+b+'">'+b+'</button>').join('')+'</div></div>';
   return h+'<button class="btn sec mt24" data-act="tab" data-t="tecnica">Voltar</button></div>'+nav('tecnica');
+};
+
+T.prova = function(){
+  const ck=S.provaCk||[], n=ck.length, tot=PROVA.dia.length;
+  const lista=a=>'<ul class="pv-ul">'+a.map(b=>'<li>'+b+'</li>').join('')+'</ul>';
+  let h='<div class="scr">'+topo(true)+art('festa')+'<p class="center mt16"><span class="eyebrow" style="margin:0">Bônus</span></p><h1 class="h1 mt12 center">Sua primeira prova de&nbsp;5K</h1><p class="sub center">Do plano pra largada. Tudo o que você precisa saber, em 3 partes.</p>';
+  h+='<div class="card mt20"><h3 class="h3">1. Como escolher a prova</h3>'+lista(PROVA.escolher)+'</div>';
+  h+='<div class="card"><h3 class="h3">2. A semana da prova</h3>'+lista(PROVA.semana)+'</div>';
+  h+='<div class="card"><h3 class="h3">3. Checklist do dia</h3><p class="small mt8">Toque pra marcar. '+(n===tot?'Tudo pronto. Bora!':n+' de '+tot+' prontos.')+'</p><div class="ckl">'+PROVA.dia.map((t,i)=>{ const ok=ck.includes(i); return '<button class="'+(ok?'ok':'')+'" data-act="provaCk" data-i="'+i+'" aria-pressed="'+ok+'"><i>'+(ok?'✓':'')+'</i><span>'+t+'</span></button>'; }).join('')+'</div>'+(n?'<button class="link" style="margin-left:0" data-act="provaLimpa">Desmarcar tudo</button>':'')+'</div>';
+  h+='<div class="bubble mt24"><div class="who">'+ART.joelho+'</div><div class="msg">Na largada todo mundo sai correndo. Deixa. Você vai no seu ritmo e chega inteiro.</div></div>';
+  h+='<div class="card mt20" style="background:#FFE0DC"><h3 class="h3">Doeu durante a prova?</h3><p class="small mt8">Diminua e caminhe um pouco. Dor forte: pare e procure a equipe de apoio da prova. A medalha espera.</p></div>';
+  return h+'<button class="btn sec mt24" data-act="tab" data-t="tecnica">Voltar</button></div>'+nav('tecnica');
+};
+
+T.instalar = function(){
+  const so=P.so||soPadrao();
+  let h='<div class="scr">'+topo(true)+'<p class="eyebrow">Leva 30 segundos</p><h1 class="h1">Coloque o app na tela do&nbsp;celular</h1><p class="sub">Assim ele abre pelo ícone, como qualquer app, sem procurar o&nbsp;link.</p>';
+  if(noIcone()) h+='<div class="card mt20" style="background:#E3F6EA"><h3 class="h3">Tudo certo por aqui</h3><p class="small mt8">Você já está usando o app pelo ícone. Guarde esta tela pra ajudar um amigo.</p></div>';
+  h+='<div class="so" role="tablist">'+[['iphone','iPhone'],['android','Android']].map(([k,l])=>'<button role="tab" aria-selected="'+(so===k)+'" class="'+(so===k?'on':'')+'" data-act="instSo" data-v="'+k+'">'+l+'</button>').join('')+'</div><div class="ps">';
+  INST[so].forEach((p,i)=>{ const ic=p[0].startsWith('pill:')?'<span class="pill">'+p[0].slice(5)+'</span>':IC_INST[p[0]]; h+='<div class="pp"><div class="n">'+(i+1)+'</div><div class="tx"><b>'+p[1]+'</b><p>'+p[2]+'</p></div><div class="ic">'+ic+'</div></div>'; });
+  h+='<div class="pp ok"><div class="n">5</div><div class="tx"><b>Pronto! Abra pelo <em>ícone&nbsp;laranja</em></b><p>Se pedir, digite o e-mail da compra.</p></div><div class="ic"><img src="icones/icone-180.png" alt=""></div></div></div>';
+  h+='<p class="small center mt24">Dúvida? Chama no Instagram <b>@correrSemDoer</b></p>';
+  return h+'<button class="btn sec mt24" data-act="volta">Voltar</button></div>';
 };
 
 /* ---------- Evolução ---------- */
@@ -574,7 +650,7 @@ T.evolucao = function(){
   h+='<h2 class="h2 mt32">Histórico</h2><div class="mt8">';
   if(!S.hist.length) h+='<p class="small mt8">Seus treinos vão aparecer aqui, com a cor do semáforo de cada um.</p>';
   [...S.hist].reverse().slice(0,30).forEach(x=>{ const dt=new Date(x.ts); h+='<div class="hist"><i class="'+(x.tipo==='forca'?'forca':x.cor)+'"></i><div><b>'+esc(x.titulo)+'</b><span class="small">'+(x.tipo==='forca'?'Fortalecimento':(x.dor?'Doeu: '+esc(x.dor.onde)+', '+x.dor.nivel:'Sem dor'))+'</span></div><span class="when">'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'; });
-  h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer · versão de teste<br>Este app não substitui avaliação médica.</p></div>';
+  h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer · versão de teste<br>Este app não substitui avaliação médica.</p></div>';
   return h+nav('evolucao');
 };
 T.dias = function(){
@@ -937,6 +1013,11 @@ A.voltaPausa=()=>{
 A.voltaOk=()=>{ S.pausa=null; S.week=Math.max(0,S.week-1); S.sess=0; S.leve=true; S.aviso='Que bom te ver de volta! Treino leve hoje, pra testar.'; save(); fecha(); go('hoje'); };
 A.repetirUltima=()=>{ S.week=TOTAL_SEM-1; S.sess=0; save(); go('hoje'); };
 A.abreTec=el=>go('tecItem',{id:el.dataset.id});
+A.abreProva=()=>go('prova');
+A.abreInstalar=()=>go('instalar',{so:soPadrao()});
+A.instSo=el=>{ P.so=el.dataset.v; render(); };
+A.provaCk=el=>{ const i=+el.dataset.i, c=S.provaCk||[]; S.provaCk=c.includes(i)?c.filter(x=>x!==i):c.concat(i); save(); render(); };
+A.provaLimpa=()=>{ S.provaCk=[]; save(); render(); };
 A.mudarDias=()=>go('dias',{d:[...S.dias]});
 A.diaEdit=el=>{ const v=+el.dataset.v; let d=P.d; if(d.includes(v)) d=d.filter(x=>x!==v); else if(d.length<3) d=[...d,v].sort((a,b)=>a-b); P.d=d; render(); };
 A.salvaDias=()=>{ S.dias=P.d; save(); go('evolucao'); };
