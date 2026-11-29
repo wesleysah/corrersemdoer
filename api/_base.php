@@ -28,6 +28,7 @@ function csd_salva($l) {
 // Testadores liberados à mão (só o hash do e-mail, nunca o e-mail). Para tirar alguém, apague a linha.
 const CSD_TESTADORES = [
   'b8bcf31ef42a40393c9ccc5c0684c47e60b6e3a0e810fc39f8a45f158b55aa15', // amigo 1 (29/11/2026)
+  '919e4aae54ff9d9108a44c1be39a82310bb3eb16fe9678625c638d9c9a767602', // amigo 2 (29/11/2026)
 ];
 function csd_ativo($l, $k) { return in_array($k, CSD_TESTADORES, true) || (isset($l[$k]) && !empty($l[$k]['ativo'])); }
 function csd_tem($email) {
