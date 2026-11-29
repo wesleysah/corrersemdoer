@@ -3,6 +3,9 @@
 define('CSD_DADOS', dirname(__DIR__, 2) . '/csd-dados');
 define('CSD_PRODUTO', '3bb3e75a-755e-4db8-80bb-3b6059a90e47');
 define('CSD_WEBHOOK_HASH', '9772e202b36ce444e343f09c51022faede2f3ced7ce8738b0ee65826dce2789e');
+// Link de convite (app sem bloqueio para testes). Para cancelar todos os convites, troque este hash.
+define('CSD_CONVITE_HASH', '011f92d043a19d8ecd5e6536f3f28d7d69cc8a399d70c82fada8a347aa92ec81');
+function csd_convite_ok($c) { $c = (string)$c; return $c !== '' && strlen($c) < 80 && hash_equals(CSD_CONVITE_HASH, hash('sha256', $c)); }
 if (!is_dir(CSD_DADOS)) { @mkdir(CSD_DADOS, 0700, true); }
 function csd_segredo() {
   $f = CSD_DADOS . '/segredo.txt';

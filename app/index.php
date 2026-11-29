@@ -5,6 +5,14 @@ header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0')
 header('CDN-Cache-Control: no-store');
 header('Vary: Cookie');
 $erro = '';
+// Convite: /app/?convite=CODIGO libera sem e-mail (para testes). Guarda o código num cookie.
+$conv = (string)($_GET['convite'] ?? ($_COOKIE['csdc'] ?? ''));
+if (csd_convite_ok($conv)) {
+  if (isset($_GET['convite'])) setcookie('csdc', $conv, ['expires' => time() + 365 * 86400, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+  $h = file_get_contents(__DIR__ . '/index.html');
+  echo str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h);
+  exit;
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $email = csd_norm($_POST['email'] ?? '');
   if ($email && csd_tem($email)) {
