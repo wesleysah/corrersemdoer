@@ -621,6 +621,7 @@ T.hoje = function(){
   const pct=Math.round(((S.week*3+S.sess)/(TOTAL_SEM*3))*100);
   h+='<div class="weekbar"><b style="white-space:nowrap">'+(eh10()?'10K · ':'')+'Semana '+(S.week+1)+' de '+TOTAL_SEM+'</b><div class="track"><i style="width:'+pct+'%"></i></div></div>';
   h+='<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<S.sess?'ok':(i===S.sess?'now':''))+'">'+(i<S.sess?'✓':i+1)+'</i>').join('')+'<span class="small" style="align-self:center;margin-left:6px">treinos da semana</span></div>';
+  if(!noIcone()) h+='<button class="inst-link" data-act="abreInstalar">'+IC_CEL_LINK+'<span>Coloque o app na tela do celular. Leva 30&nbsp;segundos.</span></button>';
   h+='<div class="card next mt20">'+(t.leve?'<span class="tag lev">Treino leve</span>':'<span class="tag">Próximo treino</span>')+'<h3>'+t.titulo+'</h3><p class="meta">'+t.desc+'</p><p class="meta mt8"><b>'+(t.aberto?(eh10()?'Uns 80 min':'Uns 50 min'):'≈ '+Math.round(t.dur/60)+' min')+'</b> com aquecimento e desaquecimento</p><button class="btn mt16" data-act="iniciarCorrida">Começar treino</button><p class="dica">Tire do silencioso pra ouvir o Joelho.<br>Sua música continua tocando.</p></div>';
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
   h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><div><p class="small">Hoje, '+DIAS_L[hoje]+', é dia de</p><h3 class="h3">'+tipoTxt[0]+'</h3></div></div>';
@@ -628,7 +629,6 @@ T.hoje = function(){
   if(tipo==='forca') h+='<p class="small mt12">'+FORCA[letra].nome+'. 10 minutos, em casa, sem equipamento.</p><button class="btn azul mt16" data-act="verForca">Ver os exercícios</button>';
   else h+='<p class="small mt12">Fortalecimento '+letra+' ('+FORCA[letra].nome.toLowerCase()+') nos dias '+diasForca(S.dias).map(i=>DIAS_L[i]).join(' e ')+'.</p><button class="link" style="margin-left:0" data-act="verForca">Ver os exercícios e fazer agora</button>';
   h+='</div>';
-  if(!noIcone()) h+='<button class="inst-link" data-act="abreInstalar">'+IC_CEL_LINK+'<span>Coloque o app na tela do celular. Leva 30&nbsp;segundos.</span></button>';
   h+='</div>';
   return h+nav('hoje');
 };
