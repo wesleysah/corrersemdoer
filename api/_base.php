@@ -20,6 +20,9 @@ function csd_lista() {
   $d = json_decode(file_get_contents($f), true);
   return is_array($d) ? $d : [];
 }
+// Trava a lista enquanto um pedido lê e grava (evita um webhook apagar o que o outro gravou).
+function csd_trava() { $f = fopen(CSD_DADOS . '/lista.lock', 'c'); if ($f) flock($f, LOCK_EX); return $f; }
+function csd_solta($f) { if ($f) { flock($f, LOCK_UN); fclose($f); } }
 function csd_salva($l) {
   $f = CSD_DADOS . '/compradores.json';
   file_put_contents($f, json_encode($l, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
@@ -30,7 +33,25 @@ const CSD_TESTADORES = [
   'b8bcf31ef42a40393c9ccc5c0684c47e60b6e3a0e810fc39f8a45f158b55aa15', // amigo 1 (29/11/2026)
   '919e4aae54ff9d9108a44c1be39a82310bb3eb16fe9678625c638d9c9a767602', // amigo 2 (29/11/2026)
 ];
-function csd_ativo($l, $k) { return in_array($k, CSD_TESTADORES, true) || (isset($l[$k]) && !empty($l[$k]['ativo'])); }
+// Extras vendidos como order bump (ou avulsos, pela aba Extras do app). Cada um é um produto na Cakto.
+// Preencha com o ID do produto na Cakto. Vazio = extra ainda não está à venda.
+const CSD_EXTRAS_PROD = [
+  '10k'   => 'd4450aaf-63b6-4bb5-a111-aae2ef7a751b', // Do 5K aos 10K
+  'amigo' => 'cc0bbfa1-3056-4067-b3d6-45139a864a5d', // Acesso para um amigo
+];
+function csd_extra_do_produto($prod) { foreach (CSD_EXTRAS_PROD as $x => $id) { if ($id !== '' && $id === $prod) return $x; } return ''; }
+function csd_ativo($l, $k) {
+  if (in_array($k, CSD_TESTADORES, true)) return true;
+  if (!isset($l[$k]) || empty($l[$k]['ativo'])) return false;
+  // Acesso dado por um amigo: vale enquanto quem deu continua com o app e com o extra.
+  $por = $l[$k]['por'] ?? '';
+  if ($por !== '') return csd_tem_extra($l, $por, 'amigo') && csd_ativo($l, $por);
+  return true;
+}
+function csd_tem_extra($l, $k, $x) {
+  if (in_array($k, CSD_TESTADORES, true)) return true;
+  return !empty($l[$k]['extras'][$x]);
+}
 function csd_tem($email) {
   $l = csd_lista(); $k = hash('sha256', csd_norm($email));
   return csd_ativo($l, $k);
@@ -39,12 +60,39 @@ function csd_cookie_valor($email) {
   $exp = time() + 365 * 86400; $k = hash('sha256', csd_norm($email));
   return $k . '.' . $exp . '.' . hash_hmac('sha256', $k . '.' . $exp, csd_segredo());
 }
-function csd_cookie_ok() {
+// Chave (hash do e-mail) de quem entrou com e-mail, ou '' se o cookie não vale.
+function csd_cookie_chave() {
   $c = $_COOKIE['csd'] ?? '';
   $p = explode('.', $c);
-  if (count($p) !== 3) return false;
+  if (count($p) !== 3) return '';
   [$k, $exp, $sig] = $p;
-  if ((int)$exp < time()) return false;
-  if (!hash_equals(hash_hmac('sha256', $k . '.' . $exp, csd_segredo()), $sig)) return false;
-  return csd_ativo(csd_lista(), $k);
+  if ((int)$exp < time()) return '';
+  if (!hash_equals(hash_hmac('sha256', $k . '.' . $exp, csd_segredo()), $sig)) return '';
+  return $k;
+}
+function csd_cookie_ok() {
+  $k = csd_cookie_chave();
+  return $k !== '' && csd_ativo(csd_lista(), $k);
+}
+// O que o app recebe sobre os extras de quem está usando ($k vazio = entrou por convite de teste).
+function csd_extras_app($k) {
+  if ($k === '') return ['10k' => true, 'amigo' => false, 'amigoEmail' => '', 'podeConvidar' => false];
+  $l = csd_lista();
+  return [
+    '10k' => csd_tem_extra($l, $k, '10k'),
+    'amigo' => csd_tem_extra($l, $k, 'amigo'),
+    'amigoEmail' => (string)($l[$k]['amigo_m'] ?? ''),
+    'podeConvidar' => true,
+  ];
+}
+function csd_mascara($email) {
+  [$u, $d] = array_pad(explode('@', $email, 2), 2, '');
+  return mb_substr($u, 0, 2, 'UTF-8') . str_repeat('•', max(3, min(6, mb_strlen($u, 'UTF-8') - 2))) . '@' . $d;
+}
+// Entrega o app com os extras de quem está usando.
+function csd_entrega_app($k, $html = null) {
+  $h = $html ?? file_get_contents(dirname(__DIR__) . '/app/index.html');
+  $js = '<script>window.CSD_EXTRAS=' . json_encode(csd_extras_app($k), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
+  $i = strpos($h, '</head>');
+  echo $i === false ? $js . $h : substr_replace($h, $js, $i, 0);
 }

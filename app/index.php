@@ -10,7 +10,7 @@ $conv = (string)($_GET['convite'] ?? ($_COOKIE['csdc'] ?? ''));
 if (csd_convite_ok($conv)) {
   if (isset($_GET['convite'])) setcookie('csdc', $conv, ['expires' => time() + 365 * 86400, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
   $h = file_get_contents(__DIR__ . '/index.html');
-  echo str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h);
+  csd_entrega_app('', str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h));
   exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csd_log(['em' => date('c'), 'len_bruto' => strlen($bruto), 'len' => strlen($email), 'hash' => substr(hash('sha256', $email), 0, 12), 'nao_ascii' => preg_match('/[^\x20-\x7E]/', $bruto) ? bin2hex(preg_replace('/[\x20-\x7E]/', '', $bruto)) : '', 'ua' => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 120)]);
   $erro = $email ? 'Não achei esse e-mail. Use o mesmo da compra. Comprou agora? Espere 1 minuto e tente de novo.' : 'Digite o seu e-mail.';
 }
-if (csd_cookie_ok()) { readfile(__DIR__ . '/index.html'); exit; }
+if (csd_cookie_ok()) { csd_entrega_app(csd_cookie_chave()); exit; }
 $v = htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES);
 ?><!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">

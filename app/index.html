@@ -110,7 +110,7 @@ g.cab,g.balanca,g.pulsa{transform-box:fill-box}
 .row{display:flex;gap:12px}
 .row > *{flex:1}
 
-nav.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:var(--branco);border-top:3px solid var(--azul);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + var(--sb));z-index:5}
+nav.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:var(--branco);border-top:3px solid var(--azul);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + var(--sb));z-index:5}
 nav.bot button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--azul-txt);padding:6px 0;cursor:pointer}
 nav.bot button svg{width:26px;height:26px}
 nav.bot button.on{color:var(--laranja)}
@@ -228,6 +228,20 @@ input[type=file]{display:none}
 .ouvir svg{width:18px;height:18px}
 .dica{font-size:13px;line-height:1.5;color:var(--azul-txt);text-align:center;margin:12px auto 0;white-space:nowrap}
 .vers{font-size:12px;color:var(--azul-txt);text-align:center;margin-top:26px;line-height:1.5}
+/* Extras */
+.xt .xt-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xt .preco{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--azul);white-space:nowrap}
+.xt .preco small{font-size:13px;font-weight:700;letter-spacing:0}
+.xt ul{margin:12px 0 0;padding-left:20px;display:grid;gap:7px;font-size:15px;color:var(--azul-txt)}
+.xt .tag.ok{background:var(--verde);color:var(--creme)}
+.xt .btn{margin-top:16px}
+.xt .nota{font-size:13px;color:var(--azul-txt);margin-top:10px;text-align:center}
+.xt .inp{font-size:17px;margin-top:14px}
+.xt-amigo{margin-top:12px;background:#E3F6EA;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;color:var(--azul);overflow-wrap:anywhere}
+.xt-teaser{display:grid;gap:6px;width:100%;margin-top:18px;text-align:left;background:#FFF4B8;border:3px solid var(--azul);border-radius:22px;box-shadow:5px 5px 0 var(--azul);padding:16px 18px;font:inherit;color:var(--azul);cursor:pointer}
+.xt-teaser .tag{justify-self:start;color:var(--creme)}
+.xt-teaser b{font-size:19px}
+.xt-teaser span:last-child{font-size:14px;color:var(--azul-txt)}
 </style>
 </head>
 <body>
@@ -241,13 +255,27 @@ const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const DIAS_L = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 
 /* ---------- Plano: 14 semanas, sem paredão ---------- */
-const PLANO = [
+let PLANO = [
   {r:60,w:120,n:6},{r:60,w:120,n:8},{r:90,w:120,n:6},{r:120,w:120,n:6},
   {r:180,w:120,n:5},{r:240,w:120,n:4},{r:300,w:120,n:4},{r:420,w:120,n:3},
   {r:480,w:120,n:3},{r:720,w:120,n:2},{r:900,w:120,n:2},
   {cont:[1080,1200,1320]},{cont:[1500,1500,1680]},{cont:[1800,1800,'5k']}
 ];
-const TOTAL_SEM = PLANO.length;
+/* Extra: do 5K aos 10K em 10 semanas. 2 corridas médias e 1 longa por semana, com semana mais leve a cada 4. */
+const PLANO10 = [
+  {cont:[1800,1800,2100]},{cont:[1800,2100,2400]},{cont:[2100,2100,2700]},{cont:[1800,2100,2400]},
+  {cont:[2100,2400,3000]},{cont:[2400,2400,3300]},{cont:[2400,2700,3600]},{cont:[2100,2400,3000]},
+  {cont:[2400,2700,3900]},{cont:[2100,1800,'10k']}
+];
+const PLANO5 = PLANO;
+let TOTAL_SEM = PLANO.length;
+/* Extras comprados (order bump ou depois, na aba Extras). Vem do servidor em window.CSD_EXTRAS. */
+const EXTRAS = Object.assign({'10k':false, amigo:false, amigoEmail:'', podeConvidar:false}, window.CSD_EXTRAS||{});
+/* Links de compra avulsa dos extras na Cakto. Vazio = mostra "em breve". */
+const CHK = {'10k':'https://pay.cakto.com.br/6864tq8', amigo:'https://pay.cakto.com.br/ivo9xj4'};
+function eh10(){ return S && S.plano==='10k'; }
+function usaPlano(){ PLANO = eh10() ? PLANO10 : PLANO5; TOTAL_SEM = PLANO.length; }
+function metaTxt(){ return eh10() ? '10K' : '5K'; }
 const AQ = 300, DQ = 300;
 
 function mmss(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
@@ -256,14 +284,16 @@ function minCurto(s){ const m=s/60; return Number.isInteger(m)? m+'\u00a0min' : 
 
 function semanaDesc(w){
   const p=PLANO[w];
-  if(p.cont){ return p.cont.map(c=>c==='5k'?'5 km':minTxt(c)).join(' · ')+' sem parar'; }
+  if(p.cont){ return p.cont.map(c=>c==='5k'?'5 km':(c==='10k'?'10 km':minTxt(c))).join(' · ')+' sem parar'; }
   return p.n+'× '+minCurto(p.r)+' correndo + '+minCurto(p.w)+' caminhando';
 }
 function treino(w, s, leve){
   // retorna {titulo, desc, segs, leve}
   let segs=[{t:'aquece',s:AQ}], titulo, desc;
   if(leve){
-    if(w===0){
+    if(w===0 && eh10()){
+      segs.push({t:'corre',s:1200}); titulo='Treino leve'; desc='20 min correndo sem parar, bem leve';
+    } else if(w===0){
       segs.push({t:'caminha',s:900,firme:true});
       titulo='Caminhada leve'; desc='15 min de caminhada firme, sem correr';
     } else {
@@ -277,7 +307,8 @@ function treino(w, s, leve){
     if(p.cont){
       const c=p.cont[s];
       if(c==='5k'){ segs.push({t:'corre',s:Infinity,open:true}); titulo='O dia dos 5K'; desc='5 km no seu ritmo. Se precisar, caminhe 1 minuto e volte.'; }
-      else { segs.push({t:'corre',s:c}); titulo='Treino '+(s+1)+' da semana '+(w+1); desc=minTxt(c)+' correndo sem parar'; }
+      else if(c==='10k'){ segs.push({t:'corre',s:Infinity,open:true,dez:true}); titulo='O dia dos 10K'; desc='10 km no seu ritmo. Se precisar, caminhe 1 minuto e volte.'; }
+      else { segs.push({t:'corre',s:c}); titulo=(eh10()&&s===2?'Treino longo da semana ':'Treino '+(s+1)+' da semana ')+(w+1); desc=minTxt(c)+' correndo sem parar'+(eh10()&&s===2?'. Bem devagar: o longo é pra durar, não pra correr rápido.':''); }
     } else {
       for(let i=0;i<p.n;i++){ segs.push({t:'corre',s:p.r}); if(i<p.n-1) segs.push({t:'caminha',s:p.w}); }
       titulo='Treino '+(s+1)+' da semana '+(w+1); desc=semanaDesc(w);
@@ -354,13 +385,18 @@ const CONQ = [
   {id:'metade', n:'Metade do caminho', ic:'½', msg:'Metade do plano! A Maratonista mandou um joinha.'},
   {id:'vinte', n:'20 min sem parar', ic:'20′', msg:'Vinte minutos sem parar. Você já é corredor. Pode falar isso em voz alta.'},
   {id:'trinta', n:'30 min sem parar', ic:'30′', msg:'Trinta minutos! Os 5K estão logo ali.'},
-  {id:'cincok', n:'5K!', ic:'5K', msg:'CINCO QUILÔMETROS. E nem doeu. Tô chorando de alegria (e de suor).'}
+  {id:'cincok', n:'5K!', ic:'5K', msg:'CINCO QUILÔMETROS. E nem doeu. Tô chorando de alegria (e de suor).'},
+  {id:'hora', n:'1 hora sem parar', ic:'60′', msg:'Uma hora inteira correndo. Quem diria, hein? Os 10K estão chegando.', extra:'10k'},
+  {id:'dezk', n:'10K!', ic:'10K', msg:'DEZ QUILÔMETROS. Do sofá aos 10K, e nem doeu. Vou precisar de uma joelheira só pra guardar as medalhas.', extra:'10k'}
 ];
 
 /* ---------- Estado ---------- */
 function novo(){ return {v:1, ok:false, nome:'', perfil:'', nivel:0, dias:[1,3,5], week:0, sess:0, leve:false, pausa:null, hist:[], forcaN:0, conq:[], aviso:''}; }
 let S; try{ S = JSON.parse(localStorage.getItem(KEY)) || novo(); }catch(e){ S = novo(); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+usaPlano();
+/* Reembolsou o 10K? Volta para o fim do 5K. */
+if(eh10() && window.CSD_EXTRAS && !EXTRAS['10k']){ S.plano='5k'; S.week=PLANO5.length; S.sess=0; S.leve=false; usaPlano(); save(); }
 
 const app = document.getElementById('app'), modalEl = document.getElementById('modal');
 let tela = S.ok ? 'hoje' : 'ob', P = {}, OB = {passo:0, nome:'', perfil:'', nivel:null, dorAgora:null, dias:[1,3,5], parq:[null,null,null,null,null,null,null], liberado:false};
@@ -440,7 +476,7 @@ function falaTxt(t){ try{ if(!t || !('speechSynthesis' in window)) return; speec
 const VOZ_TXT={
   boas:'Oi! Eu sou o Joelho. Vou te levar até os cinco quilômetros sem dor.',
   aq:'Bora! Aquecimento: caminha leve por cinco minutos.', c1:'Corre! Leve, no ritmo de conversa.', c2:'Corre!', c3:'Bora, corre de novo!', c4:'Hora de correr. Passada curtinha.',
-  cmeio:'Passou da metade. Corre leve.', cult:'Última corrida! Vai com calma.', c5k:'Agora são os cinco quilômetros. No seu ritmo. Você treinou pra isso.',
+  cmeio:'Passou da metade. Corre leve.', cult:'Última corrida! Vai com calma.', c5k:'Agora são os cinco quilômetros. No seu ritmo. Você treinou pra isso.', c10k:'Agora são os dez quilômetros. Começa devagar e guarda perna pro final. Você treinou pra isso.',
   w1:'Caminha. Respira.', w2:'Caminhando. Recupera o fôlego.', w3:'Pode caminhar. Tá indo muito bem.', wf:'Caminhada firme agora, braço balançando.',
   dq:'Desaquecimento. Caminha devagar por cinco minutos.', pausado:'Pausado.', continua:'Continuando.',
   fim:'Acabou! Agora me conta: doeu alguma coisa?', fiminc:'Treino encerrado. Me conta: doeu alguma coisa?',
@@ -486,10 +522,11 @@ const ICON = {
   hoje:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z"/></svg>',
   plano:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10 H21 M8 3 V7 M16 3 V7"/></svg>',
   tecnica:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2"/><path d="M8 21 L11 15 L14 17 L15 22 M11 15 L12 9 L16 11 L19 10 M12 9 L8 10 L6 13"/></svg>',
-  evolucao:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 3 L12 8 L15 3"/><path d="M12 11 V14 L14 15"/></svg>'
+  evolucao:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 3 L12 8 L15 3"/><path d="M12 11 V14 L14 15"/></svg>',
+  extras:'<svg viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9 H21.5 M12 9 V20.5"/><path d="M12 9 C10 5 6.5 4.5 6.5 7 C6.5 8.5 9 9 12 9 C15 9 17.5 8.5 17.5 7 C17.5 4.5 14 5 12 9 Z"/></svg>'
 };
 function nav(on){
-  const it=[['hoje','Hoje'],['plano','Plano'],['tecnica','Técnica'],['evolucao','Evolução']];
+  const it=[['hoje','Hoje'],['plano','Plano'],['tecnica','Técnica'],['evolucao','Evolução'],['extras','Extras']];
   return '<nav class="bot">'+it.map(([k,l])=>'<button data-act="tab" data-t="'+k+'" class="'+(on===k?'on':'')+'">'+ICON[k]+l+'</button>').join('')+'</nav>';
 }
 function topo(volta){
@@ -568,15 +605,22 @@ T.hoje = function(){
     h+='<div class="card" style="background:#FFE0DC"><div class="daytype"><div class="ico" style="background:var(--verm);padding:4px">'+ART.sem_vermelho+'</div><div><span class="tag ver">Pausa</span><h3 class="h3 mt8">Hora de parar</h3></div></div><p class="small mt12">Você teve dor forte '+(S.pausa.onde?'no '+esc(S.pausa.onde).toLowerCase()+' ':'')+(d===0?'hoje':'há '+d+(d===1?' dia':' dias'))+'. Descanse. Se a dor continuar ou você estiver mancando, procure um fisioterapeuta ou médico.</p><button class="btn sec mt16" data-act="voltaPausa">Já não dói. Quero voltar</button></div>';
     return h+'</div>'+nav('hoje');
   }
+  if(S.week>=TOTAL_SEM && eh10()){
+    h+='<div class="card center">'+art('festa','sm')+'<h2 class="h2 mt12">Você chegou nos 10K!</h2><p class="sub">Do zero aos 10 km, sem pular etapa. Quer manter o ritmo? Repita a última semana quando quiser.</p><button class="btn mt16" data-act="repetirUltima">Repetir a última semana</button></div>';
+    return h+'</div>'+nav('hoje');
+  }
   if(S.week>=TOTAL_SEM){
-    h+='<div class="card center">'+art('verde','sm')+'<h2 class="h2 mt12">Você chegou nos 5K!</h2><p class="sub">Plano completo. Quer manter o ritmo? Repita a última semana quando quiser.</p><button class="btn mt16" data-act="repetirUltima">Repetir a última semana</button><button class="link" data-act="abreProva">Ver o guia da primeira prova de 5K</button></div>';
+    h+='<div class="card center">'+art('verde','sm')+'<h2 class="h2 mt12">Você chegou nos 5K!</h2><p class="sub">Plano completo. '+(EXTRAS['10k']?'O próximo passo já está liberado: o plano até os 10K.':'Quer manter o ritmo? Repita a última semana quando quiser.')+'</p>'+
+      (EXTRAS['10k']?'<button class="btn mt16" data-act="comeca10">Começar o plano 10K</button><button class="link" data-act="repetirUltima">Repetir a última semana dos 5K</button>':'<button class="btn mt16" data-act="repetirUltima">Repetir a última semana</button>')+
+      '<button class="link" data-act="abreProva">Ver o guia da primeira prova de 5K</button></div>';
+    if(!EXTRAS['10k']) h+='<button class="xt-teaser" data-act="tab" data-t="extras"><span class="tag" style="background:var(--laranja)">Extra</span><b>E agora, os 10K?</b><span>Mais 10 semanas, com a voz do Joelho, até os 10 km.</span></button>';
     return h+'</div>'+nav('hoje');
   }
   const t=treino(S.week, S.sess, S.leve);
   const pct=Math.round(((S.week*3+S.sess)/(TOTAL_SEM*3))*100);
-  h+='<div class="weekbar"><b style="white-space:nowrap">Semana '+(S.week+1)+' de '+TOTAL_SEM+'</b><div class="track"><i style="width:'+pct+'%"></i></div></div>';
+  h+='<div class="weekbar"><b style="white-space:nowrap">'+(eh10()?'10K · ':'')+'Semana '+(S.week+1)+' de '+TOTAL_SEM+'</b><div class="track"><i style="width:'+pct+'%"></i></div></div>';
   h+='<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<S.sess?'ok':(i===S.sess?'now':''))+'">'+(i<S.sess?'✓':i+1)+'</i>').join('')+'<span class="small" style="align-self:center;margin-left:6px">treinos da semana</span></div>';
-  h+='<div class="card next mt20">'+(t.leve?'<span class="tag lev">Treino leve</span>':'<span class="tag">Próximo treino</span>')+'<h3>'+t.titulo+'</h3><p class="meta">'+t.desc+'</p><p class="meta mt8"><b>'+(t.aberto?'Uns 50 min':'≈ '+Math.round(t.dur/60)+' min')+'</b> com aquecimento e desaquecimento</p><button class="btn mt16" data-act="iniciarCorrida">Começar treino</button><p class="dica">Tire do silencioso pra ouvir o Joelho.<br>Sua música continua tocando.</p></div>';
+  h+='<div class="card next mt20">'+(t.leve?'<span class="tag lev">Treino leve</span>':'<span class="tag">Próximo treino</span>')+'<h3>'+t.titulo+'</h3><p class="meta">'+t.desc+'</p><p class="meta mt8"><b>'+(t.aberto?(eh10()?'Uns 80 min':'Uns 50 min'):'≈ '+Math.round(t.dur/60)+' min')+'</b> com aquecimento e desaquecimento</p><button class="btn mt16" data-act="iniciarCorrida">Começar treino</button><p class="dica">Tire do silencioso pra ouvir o Joelho.<br>Sua música continua tocando.</p></div>';
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
   h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><div><p class="small">Hoje, '+DIAS_L[hoje]+', é dia de</p><h3 class="h3">'+tipoTxt[0]+'</h3></div></div>';
   const letra=S.forcaN%2===0?'A':'B';
@@ -597,7 +641,7 @@ T.forcaLista = function(){
 
 /* ---------- Plano ---------- */
 T.plano = function(){
-  let h='<div class="scr">'+topo()+'<p class="eyebrow">Seu plano</p><h1 class="h1">14 semanas até os 5K</h1><p class="sub">3 corridas por semana. Cada uma começa e termina com 5 minutos de caminhada. A semana só avança quando o corpo diz que tá tudo bem.</p><div class="mt16">';
+  let h='<div class="scr">'+topo()+'<p class="eyebrow">Seu plano</p><h1 class="h1">'+TOTAL_SEM+' semanas até os '+metaTxt()+'</h1><p class="sub">3 corridas por semana. Cada uma começa e termina com 5 minutos de caminhada. A semana só avança quando o corpo diz que tá tudo bem.</p><div class="mt16">';
   PLANO.forEach((p,i)=>{ const cls=i<S.week?'feita':(i===S.week?'atual':''); h+='<div class="wk '+cls+'"><div class="n">'+(i<S.week?'✓':i+1)+'</div><div><b>Semana '+(i+1)+(i===S.week?' · você está aqui':'')+'</b><span>'+semanaDesc(i)+'</span></div></div>'; });
   return h+'</div><p class="vers">Plano em revisão por profissional de Educação Física.</p></div>'+nav('plano');
 };
@@ -646,13 +690,56 @@ T.evolucao = function(){
   let h='<div class="scr">'+topo()+'<p class="eyebrow">Sua evolução</p><h1 class="h1">Olha o que você já fez</h1><div class="stats mt20">'+
     '<div class="stat"><b>'+runs.length+'</b><span>'+(runs.length===1?'corrida':'corridas')+'</span></div><div class="stat"><b>'+Math.round(corridoSeg/60)+'</b><span>'+(Math.round(corridoSeg/60)===1?'minuto':'minutos')+' correndo</span></div>'+
     '<div class="stat"><b>'+S.forcaN+'</b><span>'+(S.forcaN===1?'fortalecimento':'fortalecimentos')+'</span></div><div class="stat"><b>'+seq+'</b><span>'+(seq===1?'semana seguida':'semanas seguidas')+'</span></div></div>';
-  h+='<h2 class="h2 mt32">Conquistas</h2><div class="badges mt16">'+CONQ.map(c=>'<div class="badge '+(S.conq.includes(c.id)?'on':'')+'"><div class="md">'+c.ic+'</div>'+c.n+'</div>').join('')+'</div>';
+  h+='<h2 class="h2 mt32">Conquistas</h2><div class="badges mt16">'+CONQ.filter(c=>!c.extra||EXTRAS[c.extra]||S.conq.includes(c.id)).map(c=>'<div class="badge '+(S.conq.includes(c.id)?'on':'')+'"><div class="md">'+c.ic+'</div>'+c.n+'</div>').join('')+'</div>';
   h+='<h2 class="h2 mt32">Histórico</h2><div class="mt8">';
   if(!S.hist.length) h+='<p class="small mt8">Seus treinos vão aparecer aqui, com a cor do semáforo de cada um.</p>';
   [...S.hist].reverse().slice(0,30).forEach(x=>{ const dt=new Date(x.ts); h+='<div class="hist"><i class="'+(x.tipo==='forca'?'forca':x.cor)+'"></i><div><b>'+esc(x.titulo)+'</b><span class="small">'+(x.tipo==='forca'?'Fortalecimento':(x.dor?'Doeu: '+esc(x.dor.onde)+', '+x.dor.nivel:'Sem dor'))+'</span></div><span class="when">'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'; });
   h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer · versão de teste<br>Este app não substitui avaliação médica.</p></div>';
   return h+nav('evolucao');
 };
+/* ---------- Extras ---------- */
+const PRECO = {'10k':'19,90', amigo:'19,90'};
+function botaoCompra(x, txt){
+  if(!CHK[x]) return '<button class="btn" disabled>Em breve</button>';
+  return '<a class="btn" href="'+CHK[x]+'" target="_blank" rel="noopener">'+txt+'</a><p class="nota">Pagamento seguro pela Cakto. Use o mesmo e-mail do app.<br>Já pagou? <button class="link" style="display:inline;margin:0;padding:0;font-size:13px" data-act="xtAtualiza">Toque aqui pra liberar</button></p>';
+}
+function msgAmigo(email){
+  return 'Te dei um acesso ao Correr Sem Doer, o app que leva a gente do zero aos 5 km sem dor! Entra em https://corrersemdoer.com.br/app e digita '+(email?'este e-mail: '+email:'o seu e-mail')+'. Bora correr junto?';
+}
+T.extras = function(){
+  let h='<div class="scr">'+topo()+'<p class="eyebrow">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
+  // 10K
+  const tem10=EXTRAS['10k'], fez5=S.ok && !eh10() && S.week>=PLANO5.length;
+  h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem10?' ok':'')+'">'+(tem10?'Liberado ✓':'Plano extra')+'</span>'+(tem10?'':'<span class="preco"><small>R$ </small>'+PRECO['10k']+'</span>')+'</div>';
+  h+='<h2 class="h2 mt12">Do 5K aos 10K</h2><p class="small mt8">Chegou nos 5K? O plano continua. Mais 10 semanas, com a mesma voz do Joelho e o mesmo semáforo da dor, até os seus primeiros 10 km.</p>';
+  if(!tem10){
+    h+='<ul><li>3 corridas por semana: 2 médias e 1 longa</li><li>Semana mais leve a cada 4, pro corpo assimilar</li><li>Termina com o dia dos 10K</li><li>Pagamento único, acesso vitalício</li></ul>'+botaoCompra('10k','Quero o plano 10K');
+  } else if(eh10()){
+    h+='<p class="small mt12"><b>Você está no plano 10K.</b> Semana '+Math.min(S.week+1,TOTAL_SEM)+' de '+TOTAL_SEM+'.</p><button class="btn sec" data-act="tab" data-t="hoje">Ver o treino de hoje</button>';
+  } else if(fez5){
+    h+='<button class="btn" data-act="comeca10">Começar o plano 10K</button>';
+  } else {
+    h+='<p class="small mt12"><b>Ele libera sozinho quando você terminar os 5K.</b> Primeiro a base, depois a distância. É assim que se chega inteiro.</p><button class="btn sec" data-act="ver10">Ver as 10 semanas</button>';
+  }
+  h+='</div>';
+  // Amigo
+  const temA=EXTRAS.amigo;
+  h+='<div class="card xt"><div class="xt-top"><span class="tag'+(temA?' ok':'')+'">'+(temA?'Liberado ✓':'Acesso extra')+'</span>'+(temA?'':'<span class="preco"><small>R$ </small>'+PRECO.amigo+'</span>')+'</div>';
+  h+='<h2 class="h2 mt12">Corra com alguém</h2><p class="small mt8">Mais um acesso vitalício pra um amigo, namorado ou mãe correr com você. Com alguém do lado, o tênis não volta pra caixa.</p>';
+  if(!temA){
+    h+='<ul><li>O app completo pra outra pessoa, com o plano dela</li><li>Você libera digitando o e-mail dela aqui</li><li>Pagamento único, sem mensalidade</li></ul>'+botaoCompra('amigo','Quero dar um acesso');
+  } else if(EXTRAS.amigoEmail){
+    h+='<div class="xt-amigo">✓ Acesso liberado para<br>'+esc(EXTRAS.amigoEmail)+'</div><p class="small mt12">Manda o recado pra pessoa entrar:</p><button class="btn verde" data-act="amigoZap">Mandar no WhatsApp</button><button class="link" data-act="amigoCopia">Copiar o recado</button>';
+  } else if(EXTRAS.podeConvidar){
+    h+='<p class="small mt12"><b>Digite o e-mail de quem vai correr com você.</b> É com ele que a pessoa entra no app. Dá pra liberar um e-mail só, então confira bem.</p><input class="inp" id="amigoEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="email@exemplo.com"><button class="btn" data-act="amigoEnvia">Liberar o acesso</button>';
+  } else {
+    h+='<p class="small mt12">Pra liberar, entre no app com o e-mail da sua compra.</p>';
+  }
+  h+='</div>';
+  h+='<p class="small center mt24">Dúvida? Chama no Instagram <b>@correrSemDoer</b></p>';
+  return h+'</div>'+nav('extras');
+};
+
 T.dias = function(){
   const d=P.d||S.dias;
   return '<div class="scr full">'+topo(true)+'<h1 class="h1">Quais 3 dias você vai correr?</h1><div class="dias mt20">'+DIAS.map((x,i)=>'<button class="dia '+(d.includes(i)?'on':'')+'" data-act="diaEdit" data-v="'+i+'">'+x+'</button>').join('')+'</div><button class="btn mt24" data-act="salvaDias" '+(d.length===3?'':'disabled')+'>Salvar</button><button class="link" data-act="tab" data-t="evolucao">Cancelar</button></div>';
@@ -665,7 +752,7 @@ function descFase(sg, pl){
   if(sg.t==='aquece') return 'Caminhada leve pra acordar o corpo.';
   if(sg.t==='desaquece') return 'Caminhe devagar. Respira fundo. Você conseguiu.';
   if(sg.t==='caminha') return sg.firme ? 'Caminhada firme, braços balançando.' : 'Caminhe e recupere o fôlego.';
-  if(sg.t==='corre') return sg.open ? 'No seu ritmo até completar 5 km. Precisou? Caminhe 1 minuto e volte.' : 'Leve! Se dá pra conversar, tá certo.';
+  if(sg.t==='corre') return sg.open ? 'No seu ritmo até completar '+(sg.dez?'10':'5')+' km. Precisou? Caminhe 1 minuto e volte.' : 'Leve! Se dá pra conversar, tá certo.';
   if(sg.t==='prep') return 'Separe um espaço e, se precisar, uma parede ou cadeira.';
   if(sg.t==='pausa') return 'Respira. A seguir: '+proxEx(pl);
   if(sg.t==='ex') return sg.ex.d;
@@ -685,7 +772,7 @@ function anuncia(sg){
   const pl=PL; let t='';
   if(sg.t==='corre'){
     const corridas=pl.segs.filter(x=>x.t==='corre'); const k=corridas.indexOf(sg)+1, n=corridas.length;
-    if(sg.open) t='c5k';
+    if(sg.open) t=sg.dez?'c10k':'c5k';
     else if(n>1 && k===n) t='cult';
     else if(n>=4 && k===Math.floor(n/2)+1) t='cmeio';
     else t=(k===1?'c1':['c2','c3','c4'][(k-2)%3]);
@@ -757,7 +844,7 @@ T.player = function(){
   h+='<div class="clock" id="clk">'+(sg.open?mmss(el-pl.segIni):mmss(sg.s-(el-pl.segIni)))+'</div><p class="ptot" id="tot">Tempo total '+mmss(el)+'</p>'+fig;
   if(pl.tipo==='corrida') h+='<div class="metro"><button class="'+(metroBpm?'':'on')+'" data-act="metro" data-v="0">Sem batida</button>'+[150,160,170].map(b=>'<button class="'+(metroBpm===b?'on':'')+'" data-act="metro" data-v="'+b+'">'+b+'</button>').join('')+'</div>';
   h+='<p class="pnext">'+proxTxt+'</p><div class="pctl">';
-  if(sg.open) h+='<button class="btn verde" data-act="cheguei">Terminei os 5 km</button>';
+  if(sg.open) h+='<button class="btn verde" data-act="cheguei">Terminei os '+(sg.dez?'10':'5')+' km</button>';
   else h+='<button class="btn sec" data-act="pausa">'+(pl.pausado?'Continuar':'Pausar')+'</button><button class="btn sec" data-act="pular">Pular trecho</button>';
   return h+'</div></div>';
 };
@@ -804,14 +891,15 @@ function aplicaCheckin(r, dor, esf){
   if(dor) c.push('ouviu');
   if(out.semanaFechou) c.push('semana1');
   if(maxCorrida>=300) c.push('cinco');
-  if(S.week>=7) c.push('metade');
+  if(S.week>=7 && !eh10()) c.push('metade');
   if(maxCorrida>=1200) c.push('vinte');
   if(maxCorrida>=1800) c.push('trinta');
-  if(out.fim) c.push('cincok');
+  if(maxCorrida>=3600) c.push('hora');
+  if(out.fim) c.push(eh10()?'dezk':'cincok');
   out.novas=ganha(c);
   save(); return out;
 }
-function maiorTrecho(r){ if(r.cincok) return 1800; const t=treino(r.week, r.sess, r.leve); return Math.max(...t.segs.filter(x=>x.t==='corre').map(x=>isFinite(x.s)?x.s:0)); }
+function maiorTrecho(r){ if(r.cincok) return eh10()?3900:1800; const t=treino(r.week, r.sess, r.leve); return Math.max(...t.segs.filter(x=>x.t==='corre').map(x=>isFinite(x.s)?x.s:0)); }
 function ganha(ids){ const novas=ids.filter(i=>!S.conq.includes(i)); S.conq.push(...novas); return novas; }
 
 /* ---------- Resultado ---------- */
@@ -820,7 +908,7 @@ T.resultado = function(){
   const lampada='<div class="light">'+ART['sem_'+cor]+'</div>';
   let h='<div class="res '+cor+'">'+lampada;
   if(cor==='verde'){
-    h+=art('verde','sm')+'<h1 class="h1 mt12">'+(out.fim?'5K! E nem doeu.':'Segue o jogo!')+'</h1><p class="sub">'+(out.fim?'Você completou o plano. Isso é enorme.':(dor?'Uma dor leve, que some logo, faz parte. Fica de olho.':'Sem dor. O plano continua.'))+'</p><ul>';
+    h+=art('verde','sm')+'<h1 class="h1 mt12">'+(out.fim?metaTxt()+'! E nem doeu.':'Segue o jogo!')+'</h1><p class="sub">'+(out.fim?'Você completou o plano. Isso é enorme.':(dor?'Uma dor leve, que some logo, faz parte. Fica de olho.':'Sem dor. O plano continua.'))+'</p><ul>';
     if(!out.fim) h+= out.semanaFechou ? '<li>Semana fechada! Na próxima, a corrida sobe só um pouquinho.</li>' : (r.leve?'<li>Treino leve feito. O próximo volta ao normal.</li>':(r.completo?'<li>Treino '+(r.sess+1)+' de 3 da semana feito.</li>':'<li>Treino encerrado antes do fim. Ele não conta pro avanço, mas tudo bem: o próximo é o mesmo.</li>'));
   } else if(cor==='amarelo'){
     h+=art('amarelo','sm')+'<h1 class="h1 mt12">Pé no freio</h1><p class="sub">'+(out.motivo==='repetida'?'Doeu no mesmo lugar duas vezes seguidas. Melhor cuidar agora.':'Dor média é sinal pra ir com calma.')+'</p><ul>';
@@ -1011,6 +1099,19 @@ A.voltaPausa=()=>{
   modal(art('joelho')+'<h2 class="h2 mt12">Já não dói mesmo?</h2><p class="sub">'+(d<3?'Faz menos de 3 dias. Só volte se não dói nem pra andar e descer escada.':'Volte só se não dói nem pra andar e descer escada.')+' A gente recomeça uma semana atrás, com um treino leve.</p><button class="btn mt20" data-act="voltaOk">Não dói. Quero voltar</button><button class="btn sec" data-act="fecha">Vou esperar mais</button>');
 };
 A.voltaOk=()=>{ S.pausa=null; S.week=Math.max(0,S.week-1); S.sess=0; S.leve=true; S.aviso='Que bom te ver de volta! Treino leve hoje, pra testar.'; save(); fecha(); go('hoje'); };
+A.comeca10=()=>{ if(!EXTRAS['10k']) return; S.plano='10k'; S.week=0; S.sess=0; S.leve=false; S.aviso='Bem-vindo ao plano 10K! Os longos são devagar de propósito. A distância vem do tempo, não da pressa.'; usaPlano(); save(); go('hoje'); };
+A.ver10=()=>{ modal('<h2 class="h2">Do 5K aos 10K</h2><p class="sub">3 corridas por semana, sem parar. A última de cada semana é a longa.</p><div class="mt12">'+PLANO10.map((p,i)=>'<div class="wk"><div class="n">'+(i+1)+'</div><div><b>Semana '+(i+1)+'</b><span>'+p.cont.map(c=>c==='10k'?'10 km':minTxt(c)).join(' · ')+'</span></div></div>').join('')+'</div><button class="btn mt20" data-act="fecha">Fechar</button>'); };
+A.xtAtualiza=()=>location.reload();
+A.amigoEnvia=()=>{ const el=document.getElementById('amigoEmail'), v=(el.value||'').replace(/\s+/g,'').toLowerCase();
+  if(!/^[^@]+@[^@]+\.[^@.]{2,}$/.test(v)){ el.focus(); el.style.borderColor='var(--verm)'; return; }
+  P.amigoNovo=v; modal('<h2 class="h2">Confere o e-mail?</h2><p class="sub">Vou liberar o app para:</p><p class="h3 mt12" style="word-break:break-all">'+esc(v)+'</p><p class="small mt12">Depois de liberado, não dá pra trocar por aqui.</p><button class="btn mt20" data-act="amigoOk">Tá certo, liberar</button><button class="link" data-act="fecha">Corrigir</button>'); };
+A.amigoOk=async()=>{ const v=P.amigoNovo; if(!v) return; modal('<p class="sub center">Liberando...</p>');
+  try{ const r=await fetch('/api/amigo.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(v)}); const j=await r.json();
+    if(j.ok){ EXTRAS.amigoEmail=j.masc||v; P.amigoTxt=v; fecha(); render(); joelhoDiz('Pronto! Agora manda o recado pra pessoa entrar. Correr junto é outra coisa.','Acesso liberado'); }
+    else modal('<h2 class="h2">Não deu certo</h2><p class="sub">'+esc(j.erro||'Tente de novo em instantes.')+'</p><button class="btn mt20" data-act="fecha">Entendi</button>');
+  }catch(e){ modal('<h2 class="h2">Não deu certo agora</h2><p class="sub">Confira a internet e tente de novo em instantes.</p><button class="btn mt20" data-act="fecha">Entendi</button>'); } };
+A.amigoZap=()=>{ window.open('https://wa.me/?text='+encodeURIComponent(msgAmigo(P.amigoTxt||'')),'_blank'); };
+A.amigoCopia=async()=>{ try{ await navigator.clipboard.writeText(msgAmigo(P.amigoTxt||'')); joelhoDiz('Recado copiado. É só colar na conversa.','Copiado'); }catch(e){ modal('<p class="small" style="user-select:text">'+esc(msgAmigo(P.amigoTxt||''))+'</p><button class="btn mt20" data-act="fecha">Fechar</button>'); } };
 A.repetirUltima=()=>{ S.week=TOTAL_SEM-1; S.sess=0; save(); go('hoje'); };
 A.abreTec=el=>go('tecItem',{id:el.dataset.id});
 A.abreProva=()=>go('prova');
@@ -1022,7 +1123,7 @@ A.mudarDias=()=>go('dias',{d:[...S.dias]});
 A.diaEdit=el=>{ const v=+el.dataset.v; let d=P.d; if(d.includes(v)) d=d.filter(x=>x!==v); else if(d.length<3) d=[...d,v].sort((a,b)=>a-b); P.d=d; render(); };
 A.salvaDias=()=>{ S.dias=P.d; save(); go('evolucao'); };
 A.recomecar=()=>{ modal('<h2 class="h2">Recomeçar do zero?</h2><p class="sub">Apaga seu plano, histórico e conquistas deste celular.</p><button class="btn mt20" data-act="fecha">Cancelar</button><button class="btn sec" data-act="apaga">Apagar e recomeçar</button>'); };
-A.apaga=()=>{ S=novo(); save(); fecha(); OB={passo:0, nome:'', perfil:'', nivel:null, dorAgora:null, dias:[1,3,5], parq:[null,null,null,null,null,null,null], liberado:false}; go('ob'); };
+A.apaga=()=>{ S=novo(); usaPlano(); save(); fecha(); OB={passo:0, nome:'', perfil:'', nivel:null, dorAgora:null, dias:[1,3,5], parq:[null,null,null,null,null,null,null], liberado:false}; go('ob'); };
 
 document.addEventListener('click', ev=>{ const el=ev.target.closest('[data-act]'); if(!el) return; const f=A[el.dataset.act]; if(f){ ev.preventDefault && el.tagName!=='LABEL' && ev.preventDefault(); f(el, ev); } });
 document.addEventListener('change', async ev=>{
