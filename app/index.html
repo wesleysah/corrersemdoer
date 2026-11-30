@@ -218,7 +218,8 @@ nav.bot button.on svg *{stroke:var(--laranja)}
 
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(20,30,80,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:entra .2s}
-.modal .sheet{width:100%;max-width:480px;background:var(--creme);border-top:3px solid var(--azul);border-radius:26px 26px 0 0;padding:24px 22px calc(26px + var(--sb));text-align:center}
+.modal .sheet{width:100%;max-width:480px;background:var(--creme);border-top:3px solid var(--azul);border-radius:26px 26px 0 0;padding:24px 22px calc(26px + var(--sb));text-align:center;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal .sheet .wk{text-align:left}
 .modal .sheet .art{width:130px}
 
 /* Moldura */
