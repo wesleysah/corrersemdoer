@@ -74,9 +74,9 @@ function csd_cookie_ok() {
   $k = csd_cookie_chave();
   return $k !== '' && csd_ativo(csd_lista(), $k);
 }
-// O que o app recebe sobre os extras de quem está usando ($k vazio = entrou por convite de teste).
+// O que o app recebe sobre os extras de quem está usando ($k vazio = entrou pelo link de teste: tudo liberado para ver).
 function csd_extras_app($k) {
-  if ($k === '') return ['10k' => true, 'amigo' => false, 'amigoEmail' => '', 'podeConvidar' => false];
+  if ($k === '') return ['10k' => true, 'amigo' => true, 'amigoEmail' => '', 'podeConvidar' => false];
   $l = csd_lista();
   return [
     '10k' => csd_tem_extra($l, $k, '10k'),

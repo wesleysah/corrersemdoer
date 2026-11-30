@@ -10,7 +10,9 @@ $conv = (string)($_GET['convite'] ?? ($_COOKIE['csdc'] ?? ''));
 if (csd_convite_ok($conv)) {
   if (isset($_GET['convite'])) setcookie('csdc', $conv, ['expires' => time() + 365 * 86400, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
   $h = file_get_contents(__DIR__ . '/index.html');
-  csd_entrega_app('', str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h));
+  // Entrou também com e-mail? Mostra os extras de verdade desse e-mail.
+  $kc = csd_cookie_ok() ? csd_cookie_chave() : '';
+  csd_entrega_app($kc, str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h));
   exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
