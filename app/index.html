@@ -542,7 +542,7 @@ const T = {};
 T.ob = function(){
   const p=OB.passo, N=8;
   const barra='<div class="prog">'+Array.from({length:N},(_,i)=>'<i class="'+(i<=p-1?'on':'')+'"></i>').join('')+'</div>';
-  if(p===0) return '<div class="scr full center">'+art('joelho')+'<div class="logo c mt20" style="font-size:24px"><span class="a">correr</span><span class="b">sem doer</span></div><h1 class="h1 mt20">Oi! Eu sou o Joelho.</h1><p class="sub">Vou te levar até os 5K sem dor. Antes, preciso te conhecer. São 2 minutinhos.</p><button class="ouvir mt16" data-act="ouveJoelho">'+ICO_SOM+'Ouvir o Joelho</button><button class="btn mt24" data-act="obNext">Bora começar</button><p class="vers">Versão de teste. Os treinos estão em revisão por profissional de Educação Física.<br>Este app não substitui avaliação médica.</p></div>';
+  if(p===0) return '<div class="scr full center">'+art('joelho')+'<div class="logo c mt20" style="font-size:24px"><span class="a">correr</span><span class="b">sem doer</span></div><h1 class="h1 mt20">Oi! Eu sou o Joelho.</h1><p class="sub">Vou te levar até os 5K sem dor. Antes, preciso te conhecer. São 2 minutinhos.</p><button class="ouvir mt16" data-act="ouveJoelho">'+ICO_SOM+'Ouvir o Joelho</button><button class="btn mt24" data-act="obNext">Bora começar</button><p class="vers">Este app não substitui avaliação médica.</p></div>';
   if(p===1) return '<div class="scr full">'+barra+'<h1 class="h1">Como posso te chamar?</h1><p class="sub">Só o primeiro nome já tá ótimo.</p><input class="inp mt20" id="nome" maxlength="24" autocomplete="given-name" placeholder="Seu nome" value="'+esc(OB.nome)+'"><button class="btn mt24" data-act="obNome">Continuar</button></div>';
   if(p===2){
     const o=[['A','Nunca corri','Quero começar do zero'],['B','Já corri e parei por dor','Canela, joelho, tornozelo ou pé'],['C','Corro sozinho, no chute','E tenho medo de me machucar']];
@@ -644,7 +644,7 @@ T.forcaLista = function(){
 T.plano = function(){
   let h='<div class="scr">'+topo()+'<p class="eyebrow">Seu plano</p><h1 class="h1">'+TOTAL_SEM+' semanas até os '+metaTxt()+'</h1><p class="sub">3 corridas por semana. Cada uma começa e termina com 5 minutos de caminhada. A semana só avança quando o corpo diz que tá tudo bem.</p><div class="mt16">';
   PLANO.forEach((p,i)=>{ const cls=i<S.week?'feita':(i===S.week?'atual':''); h+='<div class="wk '+cls+'"><div class="n">'+(i<S.week?'✓':i+1)+'</div><div><b>Semana '+(i+1)+(i===S.week?' · você está aqui':'')+'</b><span>'+semanaDesc(i)+'</span></div></div>'; });
-  return h+'</div><p class="vers">Plano em revisão por profissional de Educação Física.</p></div>'+nav('plano');
+  return h+'</div></div>'+nav('plano');
 };
 
 /* ---------- Técnica ---------- */
@@ -695,7 +695,7 @@ T.evolucao = function(){
   h+='<h2 class="h2 mt32">Histórico</h2><div class="mt8">';
   if(!S.hist.length) h+='<p class="small mt8">Seus treinos vão aparecer aqui, com a cor do semáforo de cada um.</p>';
   [...S.hist].reverse().slice(0,30).forEach(x=>{ const dt=new Date(x.ts); h+='<div class="hist"><i class="'+(x.tipo==='forca'?'forca':x.cor)+'"></i><div><b>'+esc(x.titulo)+'</b><span class="small">'+(x.tipo==='forca'?'Fortalecimento':(x.dor?'Doeu: '+esc(x.dor.onde)+', '+x.dor.nivel:'Sem dor'))+'</span></div><span class="when">'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'; });
-  h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer · versão de teste<br>Este app não substitui avaliação médica.</p></div>';
+  h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Este app não substitui avaliação médica.</p></div>';
   return h+nav('evolucao');
 };
 /* ---------- Extras ---------- */
