@@ -188,6 +188,8 @@ nav.bot button.on svg{background:rgba(255,253,248,.22)}
 .lq0{transform:translateX(-136%) rotate(-8deg);top:16px}
 .lq1{transform:translateX(-50%);z-index:2;top:0}
 .lq2{transform:translateX(36%) rotate(8deg);top:16px}
+.silart{width:min(78%,260px);margin:4px auto 14px}
+.silart svg{width:100%;height:auto}
 @media (max-height:720px){.player{padding-top:calc(18px + var(--st));padding-bottom:calc(24px + var(--sb))}.segs{margin-bottom:16px}.fase{font-size:30px}.player.ex .fase{font-size:24px}.fdesc{font-size:13.5px;min-height:0}.clock{font-size:62px;margin-top:10px}.player.ex .clock{font-size:50px;margin-top:8px}.pfig{width:min(104px,16dvh);margin-top:10px}.exfig{width:min(50vw,190px,26dvh);margin-top:10px}.exfig.sm{width:min(46vw,170px,24dvh)}.pnext{padding-top:10px}.pctl{margin-top:10px}.pctl .btn{padding:11px 8px}}
 
 /* Resultado */
@@ -630,6 +632,10 @@ function mensagemJoelho(){
   return dicas[(S.hist.length)%dicas.length];
 }
 const SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path d="M16.5 9 Q18.5 12 16.5 15 M19 6.5 Q23 12 19 17.5"/></svg>';
+const EH_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+const IC_SINO="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16 Q6 7 12 6 Q18 7 18 16 L20 18 H4 Z\"/><path d=\"M10 21 Q12 22.5 14 21\"/><path d=\"M3 3 L21 21\"/></svg>";
+const ART_SIL='<svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chave lateral do iPhone: tire do silencioso"><g fill="none" stroke="#2547B5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="10" width="72" height="130" rx="16" fill="#FFFDF8"/><rect x="24" y="30" width="12" height="30" rx="4" fill="#FFFDF8"/><rect x="26.5" y="44" width="7" height="13" rx="2" fill="#E24A15" stroke="none"/><path d="M56 86 Q56 62 70 60 Q84 62 84 86 L88 92 H52 Z" fill="#F2E8D5"/><path d="M66 98 Q70 103 74 98"/><path d="M50 58 L92 100" stroke="#E24A15"/><path d="M124 75 H156 M146 64 L158 75 L146 86"/><rect x="176" y="10" width="72" height="130" rx="16" fill="#FFFDF8"/><rect x="166" y="30" width="12" height="30" rx="4" fill="#FFFDF8"/><rect x="168.5" y="33" width="7" height="13" rx="2" fill="#2547B5" stroke="none"/><path d="M198 86 Q198 62 212 60 Q226 62 226 86 L230 92 H194 Z" fill="#F6DD2B"/><path d="M208 98 Q212 103 216 98"/><path d="M234 66 Q240 74 234 82 M241 60 Q251 74 241 88"/></g></svg>';
+function avisoSom(){ return EH_IOS ? '<p class="dica som">'+IC_SINO+'Tire do silencioso</p>' : ''+avisoSom()+''; }
 T.hoje = function(){
   // volta depois de muito tempo: deixa leve
   const ult=ultimaAtividade();
@@ -661,12 +667,12 @@ T.hoje = function(){
   const anda=!t.segs.some(x=>x.t==='corre');
   const proxDia=(()=>{ if(tipo==='corrida') return ''; for(let k=1;k<=7;k++){ const d=(hoje+k)%7; if(S.dias.includes(d)) return k===1?'amanhã':DIAS_L[d]; } return ''; })();
   const dur=t.aberto?(eh10()?'80 min':'50 min'):Math.round(t.dur/60)+' min';
-  h+='<div class="card next mt20"><div class="hero'+(anda?' anda':'')+'"><span class="chip">'+(proxDia||'Hoje')+'</span><span class="chip dur">'+dur+'</span><div class="hfig">'+(anda?ART.anda:ART.corre)+'</div></div><h3>'+t.titulo+'</h3><button class="btn mt12" data-act="iniciarCorrida">Começar treino</button><p class="dica som">'+SOM+'Som ligado</p></div>';
+  h+='<div class="card next mt20"><div class="hero'+(anda?' anda':'')+'"><span class="chip">'+(proxDia||'Hoje')+'</span><span class="chip dur">'+dur+'</span><div class="hfig">'+(anda?ART.anda:ART.corre)+'</div></div><h3>'+t.titulo+'</h3><button class="btn mt12" data-act="iniciarCorrida">Começar treino</button>'+avisoSom()+'</div>';
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
   h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><h3 class="h3">Hoje: '+tipoTxt[0].toLowerCase()+'</h3></div>';
   const letra=S.forcaN%2===0?'A':'B';
   h+='<div class="exrow" aria-hidden="true">'+FORCA[letra].ex.slice(0,4).map(e=>'<div>'+ART['ex_'+e.id]+'</div>').join('')+'</div>';
-  h+='<button class="btn azul mt16" data-act="verForca">Começar fortalecimento</button><p class="dica som">'+SOM+'Som ligado</p>';
+  h+='<button class="btn azul mt16" data-act="verForca">Começar fortalecimento</button>'+avisoSom()+'';
   h+='</div>';
   h+='</div>';
   return h+nav('hoje');
@@ -676,7 +682,7 @@ T.forcaLista = function(){
   const letra=S.forcaN%2===0?'A':'B', r=FORCA[letra];
   let h='<div class="scr full">'+topo(true)+'<p class="eyebrow">Fortalecimento '+letra+'</p><h1 class="h1">'+r.nome+'</h1><p class="sub">2 voltas · 40s cada · 20s de descanso<br>Toque num exercício pra fazer só ele.</p><div class="exlist mt20">';
   r.ex.forEach((e,i)=>{ h+='<button class="card ex" data-act="iniciarEx" data-i="'+i+'" aria-label="Fazer só: '+e.n+'"><div class="ef">'+ART['ex_'+e.id]+'<span class="play"></span></div><div><b>'+(i+1)+'. '+e.n+'</b><p>'+e.d+'</p></div></button>'; });
-  return h+'</div><button class="btn azul mt24" data-act="iniciarForca">Começar fortalecimento</button><p class="dica som">'+SOM+'Som ligado</p><button class="link" data-act="tab" data-t="hoje">Voltar</button></div>';
+  return h+'</div><button class="btn azul mt24" data-act="iniciarForca">Começar fortalecimento</button>'+avisoSom()+'<button class="link" data-act="tab" data-t="hoje">Voltar</button></div>';
 };
 
 /* ---------- Plano ---------- */
@@ -800,7 +806,12 @@ function descFase(sg, pl){
 }
 function proxEx(pl){ for(let j=pl.i+1;j<pl.segs.length;j++) if(pl.segs[j].t==='ex') return pl.segs[j].ex.n; return 'fim'; }
 function decorrido(){ const now=PL.pausado||Date.now(); return (now-PL.t0-PL.pausaTot)/1000*SPEED; }
+let SIL_NEXT=null;
 function iniciaPlayer(tr, tipo){
+  if(EH_IOS && !S.semAvisoSom){ audio(); SIL_NEXT=()=>iniciaPlayer0(tr, tipo); modal('<div class="silart">'+ART_SIL+'</div><h2 class="h2">Tire do silencioso</h2><p class="sub">Senão o Joelho fica mudo.<br>Sua música continua tocando.</p><button class="btn mt20" data-act="silOk">Bora!</button><button class="link" data-act="silNunca">Não mostrar mais</button>'); return; }
+  iniciaPlayer0(tr, tipo);
+}
+function iniciaPlayer0(tr, tipo){
   audio(); acorda();
   PL={tr, tipo, segs:tr.segs, i:0, segIni:0, t0:Date.now(), pausado:0, pausaTot:0, ultBip:-1, runSec:0, fim:false};
   preVoz(); fala(tipo==='forca' ? 'fprep' : 'aq');
@@ -1090,6 +1101,8 @@ A.iniciarCorrida=()=>{
 };
 A.correMesmo=()=>{ fecha(); S.aviso=''; save(); iniciaPlayer(treino(S.week,S.sess,S.leve),'corrida'); };
 A.verForca=()=>go('forcaLista');
+A.silOk=()=>{ fecha(); const f=SIL_NEXT; SIL_NEXT=null; f&&f(); };
+A.silNunca=()=>{ S.semAvisoSom=true; save(); A.silOk(); };
 A.iniciarForca=()=>{ iniciaPlayer(treinoForca(S.forcaN%2===0?'A':'B'),'forca'); };
 A.iniciarEx=el=>{ const letra=S.forcaN%2===0?'A':'B', e=FORCA[letra].ex[+el.dataset.i]; if(!e) return;
   const segs=[{t:'prep',s:10},{t:'ex',s:40,ex:e,volta:1},{t:'pausa',s:20},{t:'ex',s:40,ex:e,volta:2}];
