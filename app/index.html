@@ -190,6 +190,15 @@ nav.bot button.on svg{background:rgba(255,253,248,.22)}
 .lq2{transform:translateX(36%) rotate(8deg);top:16px}
 .silart{width:min(78%,260px);margin:4px auto 14px}
 .silart svg{width:100%;height:auto}
+.mold .top{margin-bottom:14px}
+.prevbtn{display:block;margin:0 auto;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.mold .preview{width:auto;height:min(56dvh,520px);max-width:100%;aspect-ratio:9/16;object-fit:cover}
+.prevbtn .lupa{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--azul-txt)}
+.mlinks{display:flex;justify-content:center;gap:18px;margin-top:6px}
+.mlinks .link{margin:0;display:inline-block;font-size:13.5px}
+.zoom{position:fixed;inset:0;z-index:30;background:rgba(15,20,50,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + var(--st)) 16px calc(16px + var(--sb));animation:entra .2s}
+.zoom img{max-width:100%;max-height:calc(100% - 30px);border-radius:14px}
+.zoom span{color:var(--creme);font-size:12.5px;font-weight:700;opacity:.8}
 @media (max-height:720px){.player{padding-top:calc(18px + var(--st));padding-bottom:calc(24px + var(--sb))}.segs{margin-bottom:16px}.fase{font-size:30px}.player.ex .fase{font-size:24px}.fdesc{font-size:13.5px;min-height:0}.clock{font-size:62px;margin-top:10px}.player.ex .clock{font-size:50px;margin-top:8px}.pfig{width:min(104px,16dvh);margin-top:10px}.exfig{width:min(50vw,190px,26dvh);margin-top:10px}.exfig.sm{width:min(46vw,170px,24dvh)}.pnext{padding-top:10px}.pctl{margin-top:10px}.pctl .btn{padding:11px 8px}}
 
 /* Resultado */
@@ -635,7 +644,7 @@ const SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const EH_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||'');
 const IC_SINO="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16 Q6 7 12 6 Q18 7 18 16 L20 18 H4 Z\"/><path d=\"M10 21 Q12 22.5 14 21\"/><path d=\"M3 3 L21 21\"/></svg>";
 const ART_SIL='<svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chave lateral do iPhone: tire do silencioso"><g fill="none" stroke="#2547B5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="10" width="72" height="130" rx="16" fill="#FFFDF8"/><rect x="24" y="30" width="12" height="30" rx="4" fill="#FFFDF8"/><rect x="26.5" y="44" width="7" height="13" rx="2" fill="#E24A15" stroke="none"/><path d="M56 86 Q56 62 70 60 Q84 62 84 86 L88 92 H52 Z" fill="#F2E8D5"/><path d="M66 98 Q70 103 74 98"/><path d="M50 58 L92 100" stroke="#E24A15"/><path d="M124 75 H156 M146 64 L158 75 L146 86"/><rect x="176" y="10" width="72" height="130" rx="16" fill="#FFFDF8"/><rect x="166" y="30" width="12" height="30" rx="4" fill="#FFFDF8"/><rect x="168.5" y="33" width="7" height="13" rx="2" fill="#2547B5" stroke="none"/><path d="M198 86 Q198 62 212 60 Q226 62 226 86 L230 92 H194 Z" fill="#F6DD2B"/><path d="M208 98 Q212 103 216 98"/><path d="M234 66 Q240 74 234 82 M241 60 Q251 74 241 88"/></g></svg>';
-function avisoSom(){ return EH_IOS ? '<p class="dica som">'+IC_SINO+'Tire do silencioso</p>' : ''+avisoSom()+''; }
+function avisoSom(){ return EH_IOS ? '<p class="dica som">'+IC_SINO+'Tire do silencioso</p>' : '<p class="dica som">'+SOM+'Som ligado</p>'; }
 T.hoje = function(){
   // volta depois de muito tempo: deixa leve
   const ult=ultimaAtividade();
@@ -985,9 +994,13 @@ T.forcaFim = function(){
 
 /* ---------- Moldura dos Stories ---------- */
 T.moldura = function(){
+  if(P.img) return '<div class="scr full center mold">'+topo(true)
+    +'<button class="prevbtn" data-act="ampliaFoto" aria-label="Ver a foto em tela cheia"><img class="preview" src="'+P.img+'" alt="Sua foto com a moldura do Correr Sem Doer"><span class="lupa">Toque pra ampliar</span></button>'
+    +'<div class="row mt20"><button class="btn sec" data-act="baixa">Salvar</button><button class="btn" data-act="compartilha">Compartilhar</button></div>'
+    +'<div class="mlinks"><button class="link" data-act="trocaFundo">Trocar cor</button><label class="link" for="foto">Trocar foto</label></div>'
+    +'<input type="file" id="foto" accept="image/*"></div>';
   let h='<div class="scr full center">'+topo(true)+'<p class="eyebrow">Moldura pros Stories</p><h1 class="h1">Mostra que nem doeu</h1><p class="sub">Tire uma selfie ou escolha uma foto.<br>A moldura entra com os dados do treino.</p>';
-  if(P.img) h+='<img class="preview mt20" src="'+P.img+'" alt="Sua foto com a moldura do Correr Sem Doer"><button class="btn mt24" data-act="compartilha">Compartilhar</button><button class="btn sec" data-act="baixa">Salvar imagem</button>'+(MD && MD.cands.length>1?'<button class="link" data-act="trocaBalao">Mudar o balão de lugar</button>':'')+'<button class="link" data-act="trocaFundo">Trocar a cor do fundo</button><label class="link" for="foto">Trocar foto</label>';
-  else h+=(P.erro?'<p class="small mt16" style="color:#C42B0A;font-weight:700">Não consegui abrir essa foto. Tenta outra?</p>':'')+'<label class="btn mt32" for="foto" style="cursor:pointer">Tirar foto ou escolher</label>';
+  h+=(P.erro?'<p class="small mt16" style="color:#C42B0A;font-weight:700">Não consegui abrir essa foto. Tenta outra?</p>':'')+'<label class="btn mt32" for="foto" style="cursor:pointer">Tirar foto ou escolher</label>';
   h+='<input type="file" id="foto" accept="image/*"><button class="link" data-act="tab" data-t="hoje">Voltar ao início</button></div>';
   return h;
 };
@@ -1131,6 +1144,7 @@ function dadosMoldura(){ const r=P.r, out=P.out; return {dur:r.dur, runSec:r.run
 A.moldura=()=>{ go('moldura',{dados:dadosMoldura()}); };
 A.escolheFundo=el=>{ FUNDO_ESC=+el.dataset.v||0; };
 A.compartilha=async()=>{ if(!ultimaMoldura) return; const f=new File([ultimaMoldura],'correr-sem-doer.jpg',{type:'image/jpeg'}); try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Correr Sem Doer'}); return; } }catch(e){ if(e && e.name==='AbortError') return; } A.baixa(); };
+A.ampliaFoto=()=>{ if(!P.img) return; const d=document.createElement('div'); d.className='zoom'; d.innerHTML='<img src="'+P.img+'" alt="Sua foto em tela cheia"><span>Toque pra fechar</span>'; d.onclick=()=>d.remove(); document.body.appendChild(d); };
 A.trocaFundo=async()=>{ if(!MD) return; MD.fundo=((MD.fundo||0)+1)%FUNDOS.length; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); render(); };
 A.trocaBalao=async()=>{ if(!MD) return; MD.idx=(MD.idx+1)%MD.cands.length; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); render(); };
 A.baixa=()=>{ if(!ultimaMoldura) return;
