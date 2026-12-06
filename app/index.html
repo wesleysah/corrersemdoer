@@ -659,8 +659,8 @@ T.hoje = function(){
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
   h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><h3 class="h3">Hoje: '+tipoTxt[0].toLowerCase()+'</h3></div>';
   const letra=S.forcaN%2===0?'A':'B';
-  h+='<button class="exrow" data-act="verForca" aria-label="Ver os exercícios">'+FORCA[letra].ex.slice(0,4).map(e=>'<div>'+ART['ex_'+e.id]+'</div>').join('')+'</button>';
-  h+='<button class="btn azul mt16" data-act="iniciarForca">Começar fortalecimento</button><p class="dica">Toque nos bonecos pra ver cada exercício.</p>';
+  h+='<div class="exrow" aria-hidden="true">'+FORCA[letra].ex.slice(0,4).map(e=>'<div>'+ART['ex_'+e.id]+'</div>').join('')+'</div>';
+  h+='<button class="btn azul mt16" data-act="iniciarForca">Começar fortalecimento</button><p class="dica som">'+SOM+'Som ligado</p>';
   h+='</div>';
   h+='</div>';
   return h+nav('hoje');
