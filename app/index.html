@@ -160,6 +160,22 @@ nav.bot button.on svg{background:rgba(255,253,248,.22)}
 .metro button{border:3px solid currentColor;background:transparent;border-radius:999px;font-weight:800;font-size:12px;padding:5px 11px;cursor:pointer}
 .metro button.on{background:var(--branco);color:var(--azul);border-color:var(--branco)}
 .player.aquece .metro button.on,.player.desaquece .metro button.on{background:var(--azul);color:var(--creme);border-color:var(--azul)}
+.next .hero{margin:-16px -16px 14px;height:214px;background:#FFF1C2;border-bottom:3px solid var(--azul);border-radius:17px 17px 0 0;position:relative;overflow:hidden}
+.next .hero::after{content:"";position:absolute;left:0;right:0;bottom:24px;border-top:3px dashed rgba(37,71,181,.22)}
+.next .hero .hfig{position:absolute;left:50%;bottom:8px;width:132px;margin-left:-66px;z-index:1;animation:trote .28s ease-in-out infinite alternate}
+.next .hero.anda .hfig{animation-duration:.5s}
+.next .hero .hfig svg{width:100%;height:auto}
+.next .hero .chip{position:absolute;top:10px;left:10px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--azul);color:var(--creme);border-radius:999px;padding:4px 10px}
+.next .hero .chip.dur{left:auto;right:10px;background:var(--branco);color:var(--azul);border:2px solid var(--azul);padding:2px 9px;letter-spacing:0;text-transform:none;font-size:12px}
+.next h3{text-align:center;margin-top:4px}
+.dica.som{display:flex;align-items:center;justify-content:center;gap:6px}
+.dica.som svg{width:15px;height:15px}
+.vermais{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;background:none;border:0;padding:4px 0;font:inherit;color:var(--azul);cursor:pointer;text-align:left}
+.vermais span{font-size:13px;font-weight:600;color:var(--azul-txt)}
+.vermais b{font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.exrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 2px}
+.exrow > div{height:126px;display:flex;align-items:flex-end;justify-content:center;background:#FFF1C2;border-radius:16px;padding:20px 8px 2px;overflow:hidden}
+.exrow svg{width:auto;max-width:100%;height:100%;display:block}
 @media (max-height:720px){.player{padding-top:calc(18px + var(--st));padding-bottom:calc(24px + var(--sb))}.segs{margin-bottom:16px}.fase{font-size:30px}.player.ex .fase{font-size:24px}.fdesc{font-size:13.5px;min-height:0}.clock{font-size:62px;margin-top:10px}.player.ex .clock{font-size:50px;margin-top:8px}.pfig{width:min(104px,16dvh);margin-top:10px}.exfig{width:min(50vw,190px,26dvh);margin-top:10px}.exfig.sm{width:min(46vw,170px,24dvh)}.pnext{padding-top:10px}.pctl{margin-top:10px}.pctl .btn{padding:11px 8px}}
 
 /* Resultado */
@@ -627,14 +643,19 @@ T.hoje = function(){
   const t=treino(S.week, S.sess, S.leve);
   const pct=Math.round(((S.week*3+S.sess)/(TOTAL_SEM*3))*100);
   h+='<div class="weekbar"><b style="white-space:nowrap">'+(eh10()?'10K · ':'')+'Semana '+(S.week+1)+' de '+TOTAL_SEM+'</b><div class="track"><i style="width:'+pct+'%"></i></div></div>';
-  h+='<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<S.sess?'ok':(i===S.sess?'now':''))+'">'+(i<S.sess?'✓':i+1)+'</i>').join('')+'<span class="small" style="align-self:center;margin-left:6px">treinos da semana</span></div>';
+  h+='<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<S.sess?'ok':(i===S.sess?'now':''))+'">'+(i<S.sess?'✓':i+1)+'</i>').join('')+'</div>';
   if(!noIcone()) h+='<button class="inst-link" data-act="abreInstalar">'+IC_CEL_LINK+'<span>Coloque o app na tela inicial</span></button>';
-  h+='<div class="card next mt20">'+(t.leve?'<span class="tag lev">Treino leve</span>':'<span class="tag">Próximo treino</span>')+'<h3>'+t.titulo+'</h3><p class="meta">'+t.desc+'</p><p class="meta mt8"><b>'+(t.aberto?(eh10()?'Uns 80 min':'Uns 50 min'):'≈ '+Math.round(t.dur/60)+' min')+'</b> no total</p><button class="btn mt16" data-act="iniciarCorrida">Começar treino</button><p class="dica">Tire do silencioso pra ouvir o Joelho.</p></div>';
+  const anda=!t.segs.some(x=>x.t==='corre');
+  const proxDia=(()=>{ if(tipo==='corrida') return ''; for(let k=1;k<=7;k++){ const d=(hoje+k)%7; if(S.dias.includes(d)) return k===1?'amanhã':DIAS_L[d]; } return ''; })();
+  const dur=t.aberto?(eh10()?'80 min':'50 min'):Math.round(t.dur/60)+' min';
+  const SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path d="M16.5 9 Q18.5 12 16.5 15 M19 6.5 Q23 12 19 17.5"/></svg>';
+  h+='<div class="card next mt20"><div class="hero'+(anda?' anda':'')+'"><span class="chip">'+(proxDia||'Hoje')+'</span><span class="chip dur">'+dur+'</span><div class="hfig">'+(anda?ART.anda:ART.corre)+'</div></div><h3>'+t.titulo+'</h3><button class="btn mt12" data-act="iniciarCorrida">Começar treino</button><p class="dica som">'+SOM+'Som ligado</p></div>';
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
-  h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><div><p class="small">Hoje</p><h3 class="h3">'+tipoTxt[0]+'</h3></div></div>';
+  h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><h3 class="h3">Hoje: '+tipoTxt[0].toLowerCase()+'</h3></div>';
   const letra=S.forcaN%2===0?'A':'B';
-  if(tipo==='forca') h+='<p class="small mt12">'+FORCA[letra].nome+' · 10 min, sem equipamento.</p><button class="btn azul mt16" data-act="verForca">Ver os exercícios</button>';
-  else h+='<p class="small mt12">Fortalecimento: '+diasForca(S.dias).map(i=>DIAS_L[i]).join(' e ')+'.</p><button class="link" style="margin-left:0" data-act="verForca">Ver exercícios</button>';
+  h+='<div class="exrow" aria-hidden="true">'+FORCA[letra].ex.slice(0,4).map(e=>'<div>'+ART['ex_'+e.id]+'</div>').join('')+'</div>';
+  if(tipo==='forca') h+='<button class="btn azul mt16" data-act="verForca">Ver exercícios</button>';
+  else h+='<button class="vermais" data-act="verForca"><span>Fortalecimento · '+diasForca(S.dias).map(i=>DIAS[i].toLowerCase()).join(' e ')+'</span><b>Ver</b></button>';
   h+='</div>';
   h+='</div>';
   return h+nav('hoje');
