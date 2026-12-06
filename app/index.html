@@ -182,6 +182,12 @@ nav.bot button.on svg{background:rgba(255,253,248,.22)}
 .exlist .ex .ef{position:relative}
 .exlist .ex .play{position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:var(--azul-vivo);border:2px solid var(--azul);display:grid;place-items:center}
 .exlist .ex .play::after{content:"";margin-left:3px;border-left:9px solid var(--branco);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.leque{position:relative;height:214px;margin:14px auto 18px;max-width:300px}
+.lq{position:absolute;top:8px;left:50%;width:104px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:3px solid var(--azul);box-shadow:4px 4px 0 var(--azul);background:var(--areia);cursor:pointer}
+.lq img{width:100%;height:100%;display:block;object-fit:cover}
+.lq0{transform:translateX(-136%) rotate(-8deg);top:16px}
+.lq1{transform:translateX(-50%);z-index:2;top:0}
+.lq2{transform:translateX(36%) rotate(8deg);top:16px}
 @media (max-height:720px){.player{padding-top:calc(18px + var(--st));padding-bottom:calc(24px + var(--sb))}.segs{margin-bottom:16px}.fase{font-size:30px}.player.ex .fase{font-size:24px}.fdesc{font-size:13.5px;min-height:0}.clock{font-size:62px;margin-top:10px}.player.ex .clock{font-size:50px;margin-top:8px}.pfig{width:min(104px,16dvh);margin-top:10px}.exfig{width:min(50vw,190px,26dvh);margin-top:10px}.exfig.sm{width:min(46vw,170px,24dvh)}.pnext{padding-top:10px}.pctl{margin-top:10px}.pctl .btn{padding:11px 8px}}
 
 /* Resultado */
@@ -189,9 +195,9 @@ nav.bot button.on svg{background:rgba(255,253,248,.22)}
 .res.verde{background:#DDF5E6}.res.amarelo{background:#FFF4B8}.res.vermelho{background:#FFE0DC}
 .res .light{display:flex;justify-content:center;gap:16px;align-items:center}
 .res .light svg{width:38px}
-.res ul{text-align:left;padding:0;margin:16px 0 0;list-style:none;display:grid;gap:10px}
-.res li{display:flex;gap:10px;font-size:14px;line-height:1.4}
-.res li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--azul);margin-top:6px}
+.res ul{text-align:center;padding:0;margin:4px 0 0;list-style:none;display:grid;gap:2px}
+.res li{display:block;font-size:14.5px;line-height:1.45;color:var(--azul-txt);text-wrap:balance}
+.res li::before{content:none}
 
 /* Listas */
 .wk{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:2px dashed rgba(37,71,181,.18)}
@@ -944,19 +950,19 @@ T.resultado = function(){
   const lampada='<div class="light">'+ART['sem_'+cor]+'</div>';
   let h='<div class="res '+cor+'">'+lampada;
   if(cor==='verde'){
-    h+=art('verde','sm')+'<h1 class="h1 mt12">'+(out.fim?metaTxt()+'! E nem doeu.':'Segue o jogo!')+'</h1><p class="sub">'+(out.fim?'Você completou o plano. Isso é enorme.':(dor?'Uma dor leve, que some logo, faz parte. Fica de olho.':'Sem dor. O plano continua.'))+'</p><ul>';
-    if(!out.fim) h+= out.semanaFechou ? '<li>Semana fechada! Na próxima, a corrida sobe só um pouquinho.</li>' : (r.leve?'<li>Treino leve feito. O próximo volta ao normal.</li>':(r.completo?'<li>Treino '+(r.sess+1)+' de 3 da semana feito.</li>':'<li>Treino encerrado antes do fim. Ele não conta pro avanço, mas tudo bem: o próximo é o mesmo.</li>'));
+    h+='<h1 class="h1 mt16">'+(out.fim?metaTxt()+'! E nem doeu.':'Segue o jogo!')+'</h1><p class="sub">'+(out.fim?'Você completou o plano. Isso é enorme.':(dor?'Uma dor leve, que some logo, faz parte. Fica de olho.':'Sem dor. O plano continua.'))+'</p><ul>';
+    if(!out.fim) h+= out.semanaFechou ? '<li>Semana fechada! Na próxima, a corrida sobe só um pouquinho.</li>' : (r.leve?'<li>Treino leve feito. O próximo volta ao normal.</li>':(r.completo?'<li>Treino '+(r.sess+1)+' de 3 da semana feito.</li>':'<li>Não contou pro avanço. O próximo é o mesmo.</li>'));
   } else if(cor==='amarelo'){
-    h+=art('amarelo','sm')+'<h1 class="h1 mt12">Pé no freio</h1><p class="sub">'+(out.motivo==='repetida'?'Doeu no mesmo lugar duas vezes seguidas. Melhor cuidar agora.':'Dor média é sinal pra ir com calma.')+'</p><ul>';
-    h+= out.voltou ? '<li>Voltamos uma semana. Sem pressa: é assim que não se para de novo.</li>' : '<li>O próximo treino vai ser mais leve, de propósito.</li>';
-    h+='<li>Se a dor aumentar ou não passar em alguns dias, procure um fisioterapeuta.</li>';
+    h+='<h1 class="h1 mt16">Pé no freio</h1><p class="sub">'+(out.motivo==='repetida'?'Doeu no mesmo lugar de novo.':'Dor média: vamos com calma.')+'</p><ul>';
+    h+= out.voltou ? '<li>Voltamos uma semana.</li>' : '<li>Próximo treino mais leve.</li>';
+    h+='<li>Piorou ou não passou em alguns dias? Procure um profissional.</li>';
   } else {
     h+=art('joelhoDor','sm')+'<h1 class="h1 mt12">Hora de parar</h1><p class="sub">Dor forte não é pra aguentar. O plano fica em pausa.</p><ul><li>Descanse. Nada de correr enquanto doer pra andar.</li><li>Procure um fisioterapeuta ou médico, principalmente se estiver mancando.</li><li>Quando a dor passar, volte aqui. A gente recomeça um passo atrás.</li>';
   }
-  if(esf==='nada' && cor!=='vermelho') h+='<li>Você disse que nem dava pra falar. Na próxima, corra mais devagar: leve de verdade.</li>';
-  if(esf==='palavras' && cor!=='vermelho') h+='<li>Se só saíam umas palavras, tente um pouquinho mais devagar.</li>';
-  h+='</ul><div class="card mt20" style="text-align:left"><p class="small"><b>Tempo total:</b> '+mmss(r.dur)+' · <b>Correndo:</b> '+Math.round(r.runSec/60)+' min</p></div>';
-  if(cor!=='vermelho') h+='<button class="btn mt24" data-act="moldura">Postar nos Stories</button><button class="btn sec" data-act="tab" data-t="hoje">Voltar ao início</button>';
+  if(esf==='nada' && cor!=='vermelho') h+='<li>Na próxima, corra mais devagar.</li>';
+  if(esf==='palavras' && cor!=='vermelho') h+='<li>Na próxima, um pouco mais devagar.</li>';
+  h+='</ul><div class="card mt20" style="text-align:center"><p class="small"><b>Tempo total:</b> '+mmss(r.dur)+' · <b>Correndo:</b> '+Math.round(r.runSec/60)+' min</p></div>';
+  if(cor!=='vermelho'){ h+='<p class="eyebrow mt24" style="margin-bottom:0">Poste nos Stories</p><div class="leque">'+[0,1,2].map(i=>'<label for="foto" class="lq lq'+i+'" data-act="escolheFundo" data-v="'+i+'"><img id="lq'+i+'" alt="Exemplo de moldura"></label>').join('')+'</div><label class="btn" for="foto" data-act="escolheFundo" data-v="'+FUNDO_ESC+'" style="cursor:pointer">Fazer minha foto</label><input type="file" id="foto" accept="image/*"><button class="btn sec" data-act="tab" data-t="hoje">Voltar ao início</button>'; setTimeout(geraLeque,0); }
   else h+='<button class="btn sec mt24" data-act="tab" data-t="hoje">Entendi</button>';
   return h+'</div>';
 };
@@ -974,7 +980,26 @@ T.moldura = function(){
   h+='<input type="file" id="foto" accept="image/*"><button class="link" data-act="tab" data-t="hoje">Voltar ao início</button></div>';
   return h;
 };
-let ultimaMoldura=null, MD=null;
+let ultimaMoldura=null, MD=null, FUNDO_ESC=0, LEQUE={k:'', urls:[]};
+async function geraLeque(){
+  if(tela!=='resultado' || !P.r) return;
+  const d=dadosMoldura(), key=JSON.stringify(d);
+  if(LEQUE.k!==key){
+    try{ await Promise.all([document.fonts.load('800 60px Sora'), document.fonts.load('700 28px Sora')]); }catch(e){}
+    const jo=await carregaImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART.joelhoFrame));
+    const pers=['corre','verde','festa'], ceus=['#BFE0FF','#D9F2E3','#FFE9B8'], urls=[];
+    for(let i=0;i<3;i++){
+      const f=document.createElement('canvas'); f.width=880; f.height=820; const g=f.getContext('2d');
+      g.fillStyle=ceus[i]; g.fillRect(0,0,880,820); g.fillStyle='rgba(37,71,181,.10)'; g.fillRect(0,640,880,180);
+      const sv=await carregaImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART[pers[i]].replace(/<svg /,'<svg width="300" height="330" ')));
+      g.drawImage(sv,440-260,700-572,520,572);
+      const M=montaM(f, jo, d); M.fundo=i;
+      urls.push(URL.createObjectURL(await desenhaMoldura(M)));
+    }
+    LEQUE={k:key, urls};
+  }
+  LEQUE.urls.forEach((u,i)=>{ const im=document.getElementById('lq'+i); if(im) im.src=u; });
+}
 function carregaImg(src){ return new Promise((ok,er)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=er; i.src=src; }); }
 function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 function carregaScript(src){ return new Promise((ok,er)=>{ if(window.faceapi) return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=er; document.head.appendChild(s); }); }
@@ -986,6 +1011,9 @@ async function preparaMoldura(file, dados){
   try{ await Promise.all([document.fonts.load('800 60px Sora'), document.fonts.load('700 28px Sora')]); }catch(e){}
   const url=URL.createObjectURL(file);
   const [foto, jo]=await Promise.all([carregaImg(url), carregaImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART.joelhoFrame))]);
+  return {...montaM(foto, jo, dados), url};
+}
+function montaM(foto, jo, dados){
   // foto preenche o quadro, puxada um pouco pra cima (rosto costuma ficar no terço de cima)
   const esc=Math.max(FC.w/foto.width, FC.h/foto.height), dw=foto.width*esc, dh=foto.height*esc;
   const ox=-dw/2, oy=-FC.h/2-(dh-FC.h)*0.3;
@@ -994,7 +1022,7 @@ async function preparaMoldura(file, dados){
   const bw=cv.measureText(fraseBalao(dados)).width+64, bh=82;
   const k={x:NAO_JOELHO.x1-bw-34, y:FC.h/2-bh-30};
   k.boca={x:NAO_JOELHO.x1+10, y:k.y+bh/2+18};
-  return {foto, jo, url, dados, ox, oy, esc, dw, dh, bw, bh, cands:[k], idx:0};
+  return {foto, jo, dados, ox, oy, esc, dw, dh, bw, bh, cands:[k], idx:0};
 }
 const FUNDOS=[{bg:'#E24A15',l1:'#FBF8F0',l2:'#FFE14A'},{bg:'#F6DD2B',l1:'#E24A15',l2:'#2547B5'},{bg:'#2F6BEA',l1:'#FBF8F0',l2:'#FFE14A'}];
 async function desenhaMoldura(M){
@@ -1086,11 +1114,17 @@ A.ckEsf=el=>{
   go('resultado',{r, out, dor, esf});
   if(out.novas && out.novas.length){ const c=CONQ.find(x=>x.id===out.novas[out.novas.length-1]); setTimeout(()=>joelhoDiz(c.msg, 'Conquista: '+c.n, 'cq_'+c.id), 700); }
 };
-A.moldura=()=>{ const r=P.r, out=P.out; go('moldura',{dados:{dur:r.dur, runSec:r.runSec, cor:out.cor, semana:Math.min(TOTAL_SEM, r.week+1), nTreinos:S.hist.filter(x=>x.tipo==='corrida'&&x.completo).length}}); };
+function dadosMoldura(){ const r=P.r, out=P.out; return {dur:r.dur, runSec:r.runSec, cor:out.cor, semana:Math.min(TOTAL_SEM, r.week+1), nTreinos:S.hist.filter(x=>x.tipo==='corrida'&&x.completo).length}; }
+A.moldura=()=>{ go('moldura',{dados:dadosMoldura()}); };
+A.escolheFundo=el=>{ FUNDO_ESC=+el.dataset.v||0; };
 A.compartilha=async()=>{ if(!ultimaMoldura) return; const f=new File([ultimaMoldura],'correr-sem-doer.jpg',{type:'image/jpeg'}); try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Correr Sem Doer'}); return; } }catch(e){ if(e && e.name==='AbortError') return; } A.baixa(); };
 A.trocaFundo=async()=>{ if(!MD) return; MD.fundo=((MD.fundo||0)+1)%FUNDOS.length; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); render(); };
 A.trocaBalao=async()=>{ if(!MD) return; MD.idx=(MD.idx+1)%MD.cands.length; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); render(); };
-A.baixa=()=>{ if(!ultimaMoldura) return; const a=document.createElement('a'); a.href=URL.createObjectURL(ultimaMoldura); a.download='correr-sem-doer.jpg'; document.body.appendChild(a); a.click(); a.remove(); };
+A.baixa=()=>{ if(!ultimaMoldura) return;
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')){ (async()=>{ const f=new File([ultimaMoldura],'correr-sem-doer.jpg',{type:'image/jpeg'});
+    try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+    modal('<h2 class="h2">Segure a foto</h2><p class="sub">e toque em <b>Salvar nas Fotos</b>.</p><img class="preview mt16" style="width:62%;-webkit-touch-callout:default;user-select:auto" src="'+URL.createObjectURL(ultimaMoldura)+'" alt="Sua foto com a moldura"><button class="btn sec mt20" data-act="fecha">Pronto</button>'); })(); return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(ultimaMoldura); a.download='correr-sem-doer.jpg'; document.body.appendChild(a); a.click(); a.remove(); };
 A.voltaPausa=()=>{
   const d=diasDesde(S.pausa.since);
   modal(art('joelho')+'<h2 class="h2 mt12">Já não dói mesmo?</h2><p class="sub">'+(d<3?'Faz menos de 3 dias. Só volte se não dói nem pra andar e descer escada.':'Volte só se não dói nem pra andar e descer escada.')+' A gente recomeça uma semana atrás, com um treino leve.</p><button class="btn mt20" data-act="voltaOk">Não dói. Quero voltar</button><button class="btn sec" data-act="fecha">Vou esperar mais</button>');
@@ -1126,7 +1160,8 @@ document.addEventListener('click', ev=>{ const el=ev.target.closest('[data-act]'
 document.addEventListener('change', async ev=>{
   if(ev.target.id==='foto' && ev.target.files && ev.target.files[0]){
     const lbl=document.querySelector('label[for=foto]'); if(lbl) lbl.textContent='Montando sua foto...';
-    try{ MD=await preparaMoldura(ev.target.files[0], P.dados); ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); }catch(e){ P.erro=true; }
+    if(tela==='resultado') go('moldura',{dados:dadosMoldura()});
+    try{ MD=await preparaMoldura(ev.target.files[0], P.dados); MD.fundo=FUNDO_ESC; ultimaMoldura=await desenhaMoldura(MD); P.img=URL.createObjectURL(ultimaMoldura); }catch(e){ P.erro=true; }
     render();
   }
 });
