@@ -199,6 +199,45 @@ nav.bot button.on svg{background:rgba(255,253,248,.22)}
 .zoom{position:fixed;inset:0;z-index:30;background:rgba(15,20,50,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + var(--st)) 16px calc(16px + var(--sb));animation:entra .2s}
 .zoom img{max-width:100%;max-height:calc(100% - 30px);border-radius:14px}
 .zoom span{color:var(--creme);font-size:12.5px;font-weight:700;opacity:.8}
+.jorn .sub{margin-bottom:6px}
+.jornada{position:relative;margin:6px -36px 0}
+.jsvg{position:absolute;inset:0;width:100%;height:100%}
+.jdot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid var(--azul);background:var(--branco);color:var(--azul);font:800 12px 'Sora',Arial,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
+.jdot.ok{background:var(--verde);color:var(--branco)}
+.jdot.now{background:var(--amarelo);width:36px;height:36px;font-size:14px;box-shadow:0 0 0 6px rgba(246,221,43,.45)}
+.jcorre{position:absolute;transform:translate(-50%,-100%);width:62px;z-index:3;pointer-events:none;animation:trote .3s ease-in-out infinite alternate}
+.jcorre svg{width:100%;height:auto}
+.jmarco,.jfim{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:var(--azul);cursor:pointer;z-index:2;width:96px}
+.jmarco .md,.jfim .md{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:3px dashed rgba(37,71,181,.45);background:var(--areia);color:rgba(37,71,181,.4);font-weight:800;font-size:16px}
+.jmarco b,.jfim b{font-size:10.5px;line-height:1.2;text-align:center;color:rgba(37,71,181,.55);text-wrap:balance}
+.jmarco.on .md,.jfim.on .md{border:3px solid var(--azul);background:var(--amarelo);color:var(--azul);box-shadow:3px 3px 0 var(--azul),0 0 0 8px rgba(246,221,43,.35)}
+.jmarco.on b,.jfim.on b{color:var(--azul)}
+.jfim .md{width:76px;height:76px;font-size:22px;border-style:solid;border-color:var(--azul);background:var(--branco);color:var(--azul)}
+.jfim.on .md{background:var(--amarelo)}
+.jfim b{font-size:12px;color:var(--azul)}
+.jlarg{position:absolute;transform:translate(-50%,-50%);background:var(--azul);color:var(--creme);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 12px;z-index:2}
+.jmarco.solo{position:static;transform:none;margin:0 auto;width:auto}
+.jmarco.solo .md{width:84px;height:84px;font-size:24px}
+.anel{position:relative;width:200px;margin:18px auto 0}
+.anel svg{width:100%;height:auto;display:block}
+.anel-tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.anel-tx b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.anel-tx span{font-size:12px;font-weight:700;color:var(--azul-txt);margin-top:4px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;text-align:center}
+.trio b{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.trio span{font-size:11.5px;font-weight:700;color:var(--azul-txt);hyphens:manual}
+.barras{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;height:120px;align-items:end;margin-top:14px}
+.bc{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bc span{font-size:10.5px;font-weight:800;color:var(--azul-txt);min-height:13px}
+.bc i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:#F6B49A;border:2.5px solid var(--azul)}
+.bc.now i{background:var(--laranja)}
+.bleg{display:flex;justify-content:space-between;font-size:10.5px;color:var(--azul-txt);margin-top:6px}
+.dias14{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:12px}
+.dias14 .d{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dias14 i{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(37,71,181,.35);background:var(--branco)}
+.dias14 .on i{background:var(--verde);border-color:var(--azul)}
+.dias14 .hj i{box-shadow:0 0 0 3px rgba(246,221,43,.7)}
+.dias14 span{font-size:9.5px;font-weight:700;color:var(--azul-txt)}
 @media (max-height:720px){.player{padding-top:calc(18px + var(--st));padding-bottom:calc(24px + var(--sb))}.segs{margin-bottom:16px}.fase{font-size:30px}.player.ex .fase{font-size:24px}.fdesc{font-size:13.5px;min-height:0}.clock{font-size:62px;margin-top:10px}.player.ex .clock{font-size:50px;margin-top:8px}.pfig{width:min(104px,16dvh);margin-top:10px}.exfig{width:min(50vw,190px,26dvh);margin-top:10px}.exfig.sm{width:min(46vw,170px,24dvh)}.pnext{padding-top:10px}.pctl{margin-top:10px}.pctl .btn{padding:11px 8px}}
 
 /* Resultado */
@@ -695,10 +734,39 @@ T.forcaLista = function(){
 };
 
 /* ---------- Plano ---------- */
+/* Jornada: estrada da largada (embaixo) até os 5K (em cima) */
+const MARCOS=[{id:'semana1',w:0,lado:1},{id:'cinco',w:6,lado:-1},{id:'metade',w:7,lado:1},{id:'vinte',w:11,lado:-1},{id:'trinta',w:13,lado:1}];
 T.plano = function(){
-  let h='<div class="scr">'+topo()+'<p class="eyebrow">Seu plano</p><h1 class="h1">'+TOTAL_SEM+' semanas até os '+metaTxt()+'</h1><p class="sub">3 corridas por semana. Cada uma começa e termina com 5 minutos de caminhada. A semana só avança quando o corpo diz que tá tudo bem.</p><div class="mt16">';
-  PLANO.forEach((p,i)=>{ const cls=i<S.week?'feita':(i===S.week?'atual':''); h+='<div class="wk '+cls+'"><div class="n">'+(i<S.week?'✓':i+1)+'</div><div><b>Semana '+(i+1)+(i===S.week?' · você está aqui':'')+'</b><span>'+semanaDesc(i)+'</span></div></div>'; });
-  return h+'</div><p class="vers">Plano em revisão por profissional de Educação Física.</p></div>'+nav('plano');
+  const N=PLANO.length, PASSO=100, TOPO=330, BASE=150, H=TOPO+(N-1)*PASSO+BASE, W=393;
+  const pts=[...Array(N)].map((_,i)=>({x:196+92*Math.sin(i*1.05+0.6), y:H-BASE-i*PASSO}));
+  const ini={x:196, y:H-40}, fim={x:196, y:TOPO-170};
+  const todos=[ini,...pts,fim];
+  const curva=a=>{ let d='M'+a[0].x+' '+a[0].y; for(let k=0;k<a.length-1;k++){ const p0=a[k-1]||a[k], p1=a[k], p2=a[k+1], p3=a[k+2]||p2; d+=' C'+(p1.x+(p2.x-p0.x)/6).toFixed(1)+' '+(p1.y+(p2.y-p0.y)/6).toFixed(1)+' '+(p2.x-(p3.x-p1.x)/6).toFixed(1)+' '+(p2.y-(p3.y-p1.y)/6).toFixed(1)+' '+p2.x.toFixed(1)+' '+p2.y.toFixed(1); } return d; };
+  const atual=Math.min(S.week,N-1), feito=todos.slice(0, S.week>=N?todos.length:atual+2);
+  // cenário
+  let cen='';
+  for(let k=0;k<9;k++){ const y=H-60-k*(H/9), lado=k%2?1:-1, x=lado>0?W+20:-20; cen+='<ellipse cx="'+x+'" cy="'+y.toFixed(0)+'" rx="120" ry="70" fill="'+(k%3===0?'#CFEFD9':(k%3===1?'#FFF1C2':'#E2F3C9'))+'"/>'; }
+  for(let k=0;k<12;k++){ const y=H-110-k*(H/12.5), x=(k%2? W-34-(k*13)%40 : 30+(k*17)%40); cen+='<g transform="translate('+x+' '+y.toFixed(0)+')"><rect x="-3" y="0" width="6" height="16" rx="2" fill="#8A4B24"/><circle cx="0" cy="-6" r="14" fill="'+(k%2?'#22B35E':'#7BC96F')+'" stroke="#2547B5" stroke-width="3"/></g>'; }
+  const d=curva(todos);
+  let svg='<svg class="jsvg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+cen
+    +'<path d="'+d+'" fill="none" stroke="#2547B5" stroke-width="40" stroke-linecap="round"/>'
+    +'<path d="'+d+'" fill="none" stroke="#F2E8D5" stroke-width="32" stroke-linecap="round"/>'
+    +'<path d="'+d+'" fill="none" stroke="rgba(37,71,181,.25)" stroke-width="3" stroke-dasharray="8 10"/>'
+    +(feito.length>1?'<path d="'+curva(feito)+'" fill="none" stroke="#E24A15" stroke-width="12" stroke-linecap="round"/>':'')+'</svg>';
+  const X=x=>(x/W*100).toFixed(2)+'%';
+  let ov='';
+  pts.forEach((p,i)=>{ const cls=i<S.week?'ok':(i===S.week?'now':''); ov+='<button class="jdot '+cls+'"'+(i===atual?' id="jAtual"':'')+' style="left:'+X(p.x)+';top:'+p.y+'px" data-act="verSemana" data-i="'+i+'" aria-label="Semana '+(i+1)+'">'+(i<S.week?'✓':i+1)+'</button>'; });
+  if(S.week<N){ const p=pts[atual]; ov+='<div class="jcorre" style="left:'+X(p.x)+';top:'+(p.y-22)+'px">'+ART.corre+'</div>'; }
+  MARCOS.forEach(m=>{ const c=CONQ.find(x=>x.id===m.id); if(!c) return; const p=pts[m.w], on=S.conq.includes(c.id); const x=Math.max(58,Math.min(W-58,p.x+(p.x>196?-112:112)));
+    ov+='<button class="jmarco '+(on?'on':'')+'" style="left:'+X(x)+';top:'+(p.y-34)+'px" data-act="verMarco" data-id="'+c.id+'"><span class="md">'+c.ic+'</span><b>'+c.n+'</b></button>'; });
+  const fimOn=S.conq.includes('cincok')||S.week>=N;
+  ov+='<button class="jfim '+(fimOn?'on':'')+'" style="left:50%;top:'+(fim.y-118)+'px" data-act="verMarco" data-id="cincok"><span class="md">'+metaTxt()+'</span><b>Chegada</b></button>';
+  ov+='<div class="jlarg" style="left:50%;top:'+(ini.y-22)+'px">Largada</div>';
+  const pct=Math.round(Math.min(1,(S.week*3+S.sess)/(N*3))*100);
+  let h='<div class="scr jorn">'+topo()+'<p class="eyebrow">Sua jornada</p><h1 class="h1">Rumo aos '+metaTxt()+'</h1><p class="sub">Semana '+Math.min(S.week+1,N)+' de '+N+' · '+pct+'% do caminho</p>'
+    +'<div class="jornada" style="height:'+H+'px">'+svg+ov+'</div><p class="vers">Plano em revisão por profissional de Educação Física.</p></div>';
+  setTimeout(()=>{ const a=document.getElementById('jAtual'); if(a && tela==='plano' && !P.rolou){ P.rolou=1; a.scrollIntoView({block:'center'}); } },0);
+  return h+nav('plano');
 };
 
 /* ---------- Técnica ---------- */
@@ -740,15 +808,21 @@ T.instalar = function(){
 
 /* ---------- Evolução ---------- */
 T.evolucao = function(){
-  const runs=S.hist.filter(x=>x.tipo==='corrida'), corridoSeg=runs.reduce((a,x)=>a+(x.runSec||0),0);
-  let seq=0; { const semanas=new Set(S.hist.map(x=>Math.floor((x.ts-345600000)/604800000))); let w=Math.floor((Date.now()-345600000)/604800000); if(!semanas.has(w)) w--; while(semanas.has(w)){ seq++; w--; } }
-  let h='<div class="scr">'+topo()+'<p class="eyebrow">Sua evolução</p><h1 class="h1">Olha o que você já fez</h1><div class="stats mt20">'+
-    '<div class="stat"><b>'+runs.length+'</b><span>'+(runs.length===1?'corrida':'corridas')+'</span></div><div class="stat"><b>'+Math.round(corridoSeg/60)+'</b><span>'+(Math.round(corridoSeg/60)===1?'minuto':'minutos')+' correndo</span></div>'+
-    '<div class="stat"><b>'+S.forcaN+'</b><span>'+(S.forcaN===1?'fortalecimento':'fortalecimentos')+'</span></div><div class="stat"><b>'+seq+'</b><span>'+(seq===1?'semana seguida':'semanas seguidas')+'</span></div></div>';
-  h+='<h2 class="h2 mt32">Conquistas</h2><div class="badges mt16">'+CONQ.filter(c=>!c.extra||EXTRAS[c.extra]||S.conq.includes(c.id)).map(c=>'<div class="badge '+(S.conq.includes(c.id)?'on':'')+'"><div class="md">'+c.ic+'</div>'+c.n+'</div>').join('')+'</div>';
+  const runs=S.hist.filter(x=>x.tipo==='corrida'), corridoMin=Math.round(runs.reduce((a,x)=>a+(x.runSec||0),0)/60);
+  const N=PLANO.length, pct=Math.round(Math.min(1,(S.week*3+S.sess)/(N*3))*100), R=70, C=2*Math.PI*R;
+  let h='<div class="scr evo">'+topo()+'<p class="eyebrow">Sua evolução</p><h1 class="h1">Olha o que você já fez</h1>';
+  h+='<div class="anel"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="'+R+'" fill="none" stroke="#F2E8D5" stroke-width="18"/><circle cx="90" cy="90" r="'+R+'" fill="none" stroke="#E24A15" stroke-width="18" stroke-linecap="round" stroke-dasharray="'+(C*pct/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="'+(R+12)+'" fill="none" stroke="#2547B5" stroke-width="3"/><circle cx="90" cy="90" r="'+(R-12)+'" fill="none" stroke="#2547B5" stroke-width="3"/></svg><div class="anel-tx"><b>'+pct+'%</b><span>Semana '+Math.min(S.week+1,N)+' de '+N+'</span></div></div>';
+  h+='<div class="trio"><div><b>'+runs.length+'</b><span>corridas</span></div><div><b>'+corridoMin+'</b><span>min correndo</span></div><div><b>'+S.forcaN+'</b><span>fortaleci&shy;mentos</span></div></div>';
+  // minutos correndo nas últimas 8 semanas
+  const SEM=604800000, agora=Date.now(), sem=[...Array(8)].map((_,k)=>{ const ini=agora-(7-k)*SEM-SEM, fimS=ini+SEM; return Math.round(runs.filter(x=>x.ts>ini&&x.ts<=fimS).reduce((a,x)=>a+(x.runSec||0),0)/60); });
+  const mx=Math.max(10,...sem);
+  h+='<div class="card mt24"><h3 class="h3">Minutos correndo</h3><div class="barras">'+sem.map((v,k)=>'<div class="bc'+(k===7?' now':'')+'"><span>'+(v||'')+'</span><i style="height:'+Math.max(4,v/mx*100)+'%"></i></div>').join('')+'</div><div class="bleg"><span>8 semanas atrás</span><span>esta semana</span></div></div>';
+  // constância: últimos 14 dias
+  const dia=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return +d; }, hoje0=dia(agora), feitos=new Set(S.hist.map(x=>dia(x.ts)));
+  h+='<div class="card"><h3 class="h3">Últimos 14 dias</h3><div class="dias14">'+[...Array(14)].map((_,k)=>{ const t=hoje0-(13-k)*86400000, dd=new Date(t); return '<div class="d'+(feitos.has(t)?' on':'')+(k===13?' hj':'')+'"><i></i><span>'+DIAS[dd.getDay()][0]+'</span></div>'; }).join('')+'</div></div>';
   h+='<h2 class="h2 mt32">Histórico</h2><div class="mt8">';
-  if(!S.hist.length) h+='<p class="small mt8">Seus treinos vão aparecer aqui, com a cor do semáforo de cada um.</p>';
-  [...S.hist].reverse().slice(0,30).forEach(x=>{ const dt=new Date(x.ts); h+='<div class="hist"><i class="'+(x.tipo==='forca'?'forca':x.cor)+'"></i><div><b>'+esc(x.titulo)+'</b><span class="small">'+(x.tipo==='forca'?'Fortalecimento':(x.dor?'Doeu: '+esc(x.dor.onde)+', '+x.dor.nivel:'Sem dor'))+'</span></div><span class="when">'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'; });
+  if(!S.hist.length) h+='<p class="small mt8">Seus treinos aparecem aqui.</p>';
+  [...S.hist].reverse().slice(0,5).forEach(x=>{ const dt=new Date(x.ts); h+='<div class="hist"><i class="'+(x.tipo==='forca'?'forca':x.cor)+'"></i><div><b>'+esc(x.titulo)+'</b><span class="small">'+(x.tipo==='forca'?'Fortalecimento':(x.dor?'Doeu: '+esc(x.dor.onde)+', '+x.dor.nivel:'Sem dor'))+'</span></div><span class="when">'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'; });
   h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer · versão de teste<br>Este app não substitui avaliação médica.</p></div>';
   return h+nav('evolucao');
 };
@@ -1114,6 +1188,8 @@ A.iniciarCorrida=()=>{
 };
 A.correMesmo=()=>{ fecha(); S.aviso=''; save(); iniciaPlayer(treino(S.week,S.sess,S.leve),'corrida'); };
 A.verForca=()=>go('forcaLista');
+A.verSemana=el=>{ const i=+el.dataset.i; modal('<p class="eyebrow">Semana '+(i+1)+'</p><h2 class="h2">'+(i<S.week?'Feita!':(i===S.week?'Você está aqui':'Vem aí'))+'</h2><p class="sub">'+semanaDesc(i)+'</p><button class="btn sec mt20" data-act="fecha">Fechar</button>'); };
+A.verMarco=el=>{ const c=CONQ.find(x=>x.id===el.dataset.id); if(!c) return; const on=S.conq.includes(c.id); modal('<div class="jmarco solo '+(on?'on':'')+'"><span class="md">'+c.ic+'</span></div><h2 class="h2 mt12">'+c.n+'</h2><p class="sub">'+(on?c.msg:'Ainda não. Segue a estrada que ele acende.')+'</p><button class="btn sec mt20" data-act="fecha">Fechar</button>'); };
 A.silOk=()=>{ fecha(); const f=SIL_NEXT; SIL_NEXT=null; f&&f(); };
 A.silNunca=()=>{ S.semAvisoSom=true; save(); A.silOk(); };
 A.iniciarForca=()=>{ iniciaPlayer(treinoForca(S.forcaN%2===0?'A':'B'),'forca'); };
