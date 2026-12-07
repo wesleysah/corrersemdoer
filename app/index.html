@@ -369,7 +369,7 @@ input[type=file]{display:none}
 .tecvid.tocando .tvplay{opacity:0;transform:scale(.8);pointer-events:none}
 
 /* Indique um amigo */
-.card.convite{text-align:center;background:#FFF4B8}
+.card.convite{text-align:center}
 .card.convite .cv-ico{width:64px;height:64px;margin:0 auto 8px}
 .card.convite .cv-ico svg{width:100%;height:100%}
 .card.convite .ln{display:block}
@@ -833,8 +833,8 @@ T.hoje = function(){
   h+='<div class="exrow" aria-hidden="true">'+FORCA[letra].ex.slice(0,4).map(e=>'<div>'+ART['ex_'+e.id]+'</div>').join('')+'</div>';
   h+='<button class="btn azul mt16" data-act="verForca">Começar fortalecimento</button>'+avisoSom()+'';
   h+='</div>';
-  h+='</div>';
   h+=cardConvite();
+  h+='</div>';
   return h+nav('hoje');
 };
 
@@ -963,6 +963,7 @@ function enviaConvite(){
 }
 T.extras = function(){
   let h='<div class="scr">'+topo()+'<p class="eyebrow">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
+  h+=cardConvite();
   // 10K
   const tem10=EXTRAS['10k'], fez5=S.ok && !eh10() && S.week>=PLANO5.length;
   h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem10?' ok':'')+'">'+(tem10?'Liberado ✓':'Plano extra')+'</span>'+(tem10?'':'<span class="preco"><small>R$ </small>'+PRECO['10k']+'</span>')+'</div>';
@@ -992,7 +993,6 @@ T.extras = function(){
   }
   h+='</div>';
   h+='<p class="small center mt24">Dúvida? Chama no Instagram <b>@correrSemDoer</b></p>';
-  h+=cardConvite();
   return h+'</div>'+nav('extras');
 };
 
