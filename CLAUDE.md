@@ -82,6 +82,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 | `api/cakto.php` | Webhook da Cakto: compra libera, reembolso/chargeback tira |
 | `api/liberar.php` | Liberação manual (cortesia/teste) com chave |
 | `api/status.php` | Diagnóstico de acesso |
+| `api/uso.php` | Contador anônimo da demonstração e painel (`?k=CHAVE`) |
 | `api/amigo.php` | Extra "Corra com alguém": libera o app para 1 e-mail de amigo |
 | `comecar/` (`gen_comecar.py`) | Página pós-compra (como instalar o app) |
 | `termos/`, `privacidade/`, `reembolso/` (`gen_legais.py`) | Páginas legais. Edite o `.py` e o `.html` juntos |
@@ -103,6 +104,11 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - A partir dessa data, quem entra pelo convite vê "Sua demonstração terminou" e o botão "Quero o meu", que leva a `CSD_DEMO_LINK` (página de vendas com `utm_source=demo`; pode virar o link do checkout).
   - Quem tem cookie de compra continua entrando.
   - O dono pensa em encerrar a demo depois de 1 a 2 meses, a partir de dez/2026. Ele ainda vai decidir a data e o destino do botão.
+- **Contador da demonstração:**
+  - Só conta quem entra pelo link de convite e não é comprador. `app/index.php` injeta `window.CSD_DEMO=1` e o app envia `abre`, `vivo` (a cada 60 s com a tela visível) e `treino` (treino concluído) para `api/uso.php`.
+  - Cada celular é um id aleatório no `localStorage` (`csd_uso_id`), sem nome nem e-mail. Os dados ficam em `csd-dados/uso.json`.
+  - Painel: `/api/uso.php?k=CHAVE`. Só o hash da chave está no código (`CSD_PAINEL_HASH`); o dono tem o link. Contagem iniciada em 07/12/2026.
+  - A política de privacidade menciona essa contagem anônima.
 - **Direitos:**
   - "© 2026 Correr Sem Doer. Todos os direitos reservados." aparece no rodapé do app, do site e das telas de bloqueio.
   - Há um comentário de copyright no topo do script.

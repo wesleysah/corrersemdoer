@@ -37,6 +37,7 @@ if (csd_convite_ok($conv) && !csd_demo_acabou()) {
   $h = file_get_contents(__DIR__ . '/index.html');
   // Entrou também com e-mail? Mostra os extras de verdade desse e-mail.
   $kc = csd_cookie_ok() ? csd_cookie_chave() : '';
+  if ($kc === '') $h = str_replace('</head>', '<script>window.CSD_DEMO=1;</script></head>', $h);
   csd_entrega_app($kc, str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h));
   exit;
 }

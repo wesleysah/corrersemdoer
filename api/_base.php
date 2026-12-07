@@ -8,6 +8,8 @@ define('CSD_CONVITE_HASH', '011f92d043a19d8ecd5e6536f3f28d7d69cc8a399d70c82fada8
 // Demonstração pelo link de convite. Data de fim no formato 'AAAA-MM-DD' (vazio = sem fim).
 define('CSD_DEMO_FIM', '');
 define('CSD_DEMO_LINK', '/?utm_source=demo&utm_medium=app&utm_campaign=fim_demo');
+// Chave do painel de uso da demonstração (/api/uso.php?k=...). Só o hash fica no código.
+define('CSD_PAINEL_HASH', 'baf842ce62e5c91b1f90deaf3c417b22bb0a28c16e16fb3ab0aa4278b4aff672');
 function csd_demo_acabou() { return CSD_DEMO_FIM !== '' && time() >= strtotime(CSD_DEMO_FIM . ' 00:00:00 America/Fortaleza'); }
 // Robôs e agentes de IA que leem páginas (ChatGPT, Claude, Manus, Perplexity etc.).
 function csd_robo_ia() {

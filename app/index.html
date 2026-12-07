@@ -1092,6 +1092,7 @@ function terminaPlayer(completo){
   PL=null;
   if(r.tipo==='forca'){
     if(!r.avulso) S.forcaN+= completo?1:0;
+    if(r.completo) USO('treino','forca');
     S.hist.push({ts:Date.now(), tipo:'forca', titulo:r.titulo, dur:r.dur, cor:'forca'}); S.aviso='';
     const novas=ganha(['forca1'].filter(()=>completo && !r.avulso)); save();
     fala(completo?'ffim':'finc');
@@ -1160,6 +1161,7 @@ function aplicaCheckin(r, dor, esf){
     }
   } else if(cor==='amarelo') S.leve=true;
   if(r.cincok && r.completo && cor!=='vermelho'){ S.week=TOTAL_SEM; S.sess=0; out.fim=true; }
+  if(r.completo) USO('treino','corrida');
   S.hist.push({ts:Date.now(), tipo:'corrida', titulo:r.titulo, dur:r.dur, runSec:r.runSec, cor, dor:dor?{onde:dor.onde, nivel:{leve:'leve',media:'média',forte:'forte'}[dor.nivel]}:null, esf, completo:r.completo, leve:r.leve});
   S.aviso = cor==='amarelo' ? 'Pé no freio. O próximo treino tá mais leve, de propósito.' : (out.semanaFechou ? 'Semana fechada! Tô orgulhoso. A próxima sobe só um pouquinho.' : '');
   // conquistas
@@ -1438,6 +1440,16 @@ function animaEvo(){
     if(t<2.3) requestAnimationFrame(passo); };
   requestAnimationFrame(passo);
 }
+// Contador anônimo de uso, só para quem entra pelo link de convite (demonstração).
+const USO = (function(){
+  if(!window.CSD_DEMO) return function(){};
+  let id=''; try{ id=localStorage.getItem('csd_uso_id')||''; if(!id){ id=Math.random().toString(36).slice(2,12)+Date.now().toString(36); localStorage.setItem('csd_uso_id',id); } }catch(e){ id='s'+Math.random().toString(36).slice(2,14); }
+  function envia(ev, t){ try{ const f=new FormData(); f.append('id',id); f.append('ev',ev); if(t) f.append('t',t); if(navigator.sendBeacon && navigator.sendBeacon('/api/uso.php', f)) return; fetch('/api/uso.php',{method:'POST',body:f,keepalive:true,credentials:'same-origin'}).catch(()=>{}); }catch(e){} }
+  envia('abre');
+  setInterval(()=>{ if(document.visibilityState==='visible') envia('vivo'); }, 60000);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') envia('vivo'); });
+  return envia;
+})();
 function render(){ const f=T[tela]; document.body.dataset.tela=tela; app.innerHTML = f ? f() : ''; if(tela==='evolucao') animaEvo(); }
 render();
 </script>
