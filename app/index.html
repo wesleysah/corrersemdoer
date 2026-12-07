@@ -563,17 +563,23 @@ function voltar(){
 }
 /* Voltar do navegador (gesto do Safari e botão do Android): mantém uma entrada no histórico enquanto houver para onde voltar. */
 function armaVolta(){ try{ if(podeVoltar() && !(history.state && history.state.csd)) history.pushState({csd:1},''); }catch(e){} }
-let gestoVolta=0;
-window.addEventListener('popstate', ()=>{ if(Date.now()-gestoVolta<800){ armaVolta(); return; } if(voltar()) armaVolta(); else history.back(); });
+/* Um gesto = um voltar. O iPhone (iOS novo) e o Android já mandam o "voltar" do sistema; o gesto próprio do app só fica ligado onde o sistema não tem. */
+let ultVolta=0, tocando=false, swipeNativo=false;
+try{ swipeNativo = localStorage.getItem('csd_swipe_nativo')==='1'; }catch(e){}
+function voltaUnico(){ const n=Date.now(); if(n-ultVolta<900) return true; ultVolta=n; return voltar(); }
+window.addEventListener('popstate', ()=>{
+  if(tocando && !swipeNativo){ swipeNativo=true; try{ localStorage.setItem('csd_swipe_nativo','1'); }catch(e){} }
+  if(voltaUnico()) armaVolta(); else history.back(); });
 try{ history.replaceState({csd:0},''); }catch(e){}
 /* App salvo na tela inicial do iPhone não tem o gesto do Safari: arrastar da borda esquerda para a direita volta. */
 (function(){
   const standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if(!standalone) return;
   let x0=0, y0=0, ativo=false, dx=0;
-  document.addEventListener('touchstart', e=>{ const t=e.touches[0]; if(e.touches.length===1 && t.clientX<28 && podeVoltar()){ ativo=true; x0=t.clientX; y0=t.clientY; dx=0; app.style.transition='none'; } }, {passive:true});
-  document.addEventListener('touchmove', e=>{ if(!ativo) return; const t=e.touches[0]; dx=Math.max(0,t.clientX-x0); if(Math.abs(t.clientY-y0)>60 && dx<30){ ativo=false; app.style.transform=''; return; } app.style.transform='translateX('+(dx*0.6)+'px)'; }, {passive:true});
-  document.addEventListener('touchend', ()=>{ if(!ativo) return; ativo=false; app.style.transition='transform .18s ease-out'; app.style.transform=''; if(dx>80){ gestoVolta=Date.now(); if(voltar()) armaVolta(); } }, {passive:true});
+  document.addEventListener('touchstart', e=>{ tocando=true; if(swipeNativo) return; const t=e.touches[0]; if(e.touches.length===1 && t.clientX<28 && podeVoltar()){ ativo=true; x0=t.clientX; y0=t.clientY; dx=0; app.style.transition='none'; } }, {passive:true});
+  document.addEventListener('touchmove', e=>{ if(!ativo) return; if(swipeNativo){ ativo=false; app.style.transform=''; return; } const t=e.touches[0]; dx=Math.max(0,t.clientX-x0); if(Math.abs(t.clientY-y0)>60 && dx<30){ ativo=false; app.style.transform=''; return; } app.style.transform='translateX('+(dx*0.6)+'px)'; }, {passive:true});
+  const solta=()=>{ setTimeout(()=>{ tocando=false; }, 400); if(!ativo) return; ativo=false; app.style.transition='transform .18s ease-out'; app.style.transform=''; if(dx>80 && !swipeNativo){ if(voltaUnico()) armaVolta(); } };
+  document.addEventListener('touchend', solta, {passive:true}); document.addEventListener('touchcancel', solta, {passive:true});
 })();
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function art(k, cls){ return '<div class="art '+(cls||'')+'">'+ART[k]+'</div>'; }
