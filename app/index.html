@@ -378,6 +378,11 @@ input[type=file]{display:none}
 .card.convite .ln{display:block}
 .card.convite .cv-breve{font-size:13px;opacity:.65;margin-top:10px}
 .btn.off{opacity:.45;pointer-events:none}
+
+/* Primeiro acesso: títulos, subtítulos e perguntas centralizados */
+body[data-tela="ob"] .scr .h1,body[data-tela="ob"] .scr > .sub,body[data-tela="ob"] .scr > .small{text-align:center;text-wrap:balance;margin-left:auto;margin-right:auto}
+body[data-tela="ob"] .yn p{text-align:center}
+body[data-tela="ob"] .scr > .card{text-align:center}
 </style>
 </head>
 <body>
@@ -1431,7 +1436,7 @@ function animaEvo(){
     if(t<2.3) requestAnimationFrame(passo); };
   requestAnimationFrame(passo);
 }
-function render(){ const f=T[tela]; app.innerHTML = f ? f() : ''; if(tela==='evolucao') animaEvo(); }
+function render(){ const f=T[tela]; document.body.dataset.tela=tela; app.innerHTML = f ? f() : ''; if(tela==='evolucao') animaEvo(); }
 render();
 </script>
 </body>
