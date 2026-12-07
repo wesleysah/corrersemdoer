@@ -368,11 +368,15 @@ input[type=file]{display:none}
 .tvplay svg{width:34px;height:34px;margin-left:4px}
 .tecvid.tocando .tvplay{opacity:0;transform:scale(.8);pointer-events:none}
 
-/* Indique um amigo */
+/* Indique um amigo (mesmo formato do cartão do treino) */
 .card.convite{text-align:center}
-.card.convite .cv-ico{width:64px;height:64px;margin:0 auto 8px}
-.card.convite .cv-ico svg{width:100%;height:100%}
+.next .hero.cv::after{display:none}
+.next .hero .hfig.cvj{width:120px;margin-left:-60px;bottom:18px;animation:cvpula 1.6s ease-in-out infinite}
+@keyframes cvpula{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card.convite h3{font-size:24px}
+.card.convite .cv-txt{font-size:16.5px;line-height:1.4;margin-top:6px}
 .card.convite .ln{display:block}
+.card.convite .cv-breve{font-size:13px;opacity:.65;margin-top:10px}
 .btn.off{opacity:.45;pointer-events:none}
 </style>
 </head>
@@ -949,8 +953,9 @@ function msgAmigo(email){
 }
 function cardConvite(){
   const ok=!!CONVITE.link;
-  return '<div class="card convite"><div class="cv-ico">'+ART.joelho+'</div><h3 class="h3">Indique um amigo</h3><p class="small mt8"><span class="ln">Ele ganha 15% de desconto</span><span class="ln">pra correr com você.</span></p>'
-    +'<button class="btn mt16'+(ok?'':' off')+'" data-act="convidar"'+(ok?'':' disabled')+'>Mandar convite</button>'+(ok?'':'<p class="small mt8 center" style="opacity:.7">Disponível em breve</p>')+'</div>';
+  return '<div class="card next convite mt20"><div class="hero cv"><span class="chip">Convite</span><span class="chip dur">15% off</span><div class="hfig cvj">'+ART.joelho+'</div></div>'
+    +'<h3>Indique um amigo</h3><p class="cv-txt"><span class="ln">Ele ganha 15% de desconto</span><span class="ln">pra correr com você.</span></p>'
+    +'<button class="btn mt12'+(ok?'':' off')+'" data-act="convidar"'+(ok?'':' disabled')+'>Mandar convite</button>'+(ok?'':'<p class="cv-breve">Disponível em breve</p>')+'</div>';
 }
 function enviaConvite(){
   if(!CONVITE.link) return;
@@ -962,8 +967,7 @@ function enviaConvite(){
   modal('<h2 class="h2">Convite copiado!</h2><p class="sub">Cole no WhatsApp ou onde quiser mandar.</p><button class="btn mt20" data-act="fecha">Beleza</button>');
 }
 T.extras = function(){
-  let h='<div class="scr">'+topo()+'<p class="eyebrow">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
-  h+=cardConvite();
+  let h='<div class="scr">'+topo()+cardConvite()+'<p class="eyebrow mt24">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
   // 10K
   const tem10=EXTRAS['10k'], fez5=S.ok && !eh10() && S.week>=PLANO5.length;
   h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem10?' ok':'')+'">'+(tem10?'Liberado ✓':'Plano extra')+'</span>'+(tem10?'':'<span class="preco"><small>R$ </small>'+PRECO['10k']+'</span>')+'</div>';
