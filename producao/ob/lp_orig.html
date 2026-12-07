@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correr Sem Doer · Do zero aos 5 km no seu ritmo</title>
+<meta name="description" content="Um app pra voltar a correr e chegar aos seus primeiros 5 km, com treinos que se ajustam ao que você sente. Pagamento único, acesso vitalício.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap">
+<style>
+:root{
+  --azul:#2547B5; --azul-txt:#34477F; --laranja:#E24A15; --laranja-viva:#FF6B2C;
+  --amarelo:#F6D52E; --amarelo-claro:#FFE14A; --creme:#FBF8F0; --branco:#FFFDF8;
+  --verde:#22B35E; --vermelho:#EE3B2E;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{background:#2547B5}
+body{max-width:480px;margin:0 auto;font-family:'Sora',Arial,sans-serif;color:var(--azul);background:var(--creme);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.wrap{width:100%;margin:0 auto;padding:0 28px}
+section{padding:72px 0}
+h1,h2,.eyebrow-row,.lead,.cap{text-align:center}
+.hero{text-align:center}
+p{text-wrap:balance}
+.k{color:var(--laranja)}
+.bg-laranja{background:var(--laranja);color:var(--creme)}
+.bg-laranja .k{color:var(--amarelo-claro)}
+.bg-amarelo{background:var(--amarelo)}
+.bg-amarelo .k{color:#C42B0A}
+.eyebrow{display:table;margin-left:auto!important;margin-right:auto!important;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--azul);color:var(--creme);border-radius:999px;padding:8px 16px;margin:0 0 18px}
+.bg-laranja .eyebrow{background:var(--creme);color:#C93A0D}
+h2{font-size:clamp(30px,8.6vw,38px);line-height:1.02;margin:0 0 16px}
+.lead{font-size:clamp(17px,4.6vw,19px);line-height:1.5;font-weight:400;max-width:30em;margin-left:auto;margin-right:auto}
+.center{text-align:center}
+.center .lead{margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:16px 30px;border-radius:999px;background:var(--amarelo-claro);color:var(--azul);border:4px solid var(--azul);box-shadow:6px 6px 0 var(--azul);font-family:inherit;font-weight:800;font-size:19px;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--azul)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--azul)}
+.btn.alt{background:var(--laranja);color:var(--creme)}
+.sticker{background:var(--branco);color:var(--azul);border:4px solid var(--azul);border-radius:26px;box-shadow:7px 7px 0 var(--azul)}
+.seal{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;line-height:1.4;margin-top:22px}
+.seal svg{flex:none;width:34px;height:34px}
+
+/* 1. Topo */
+.hero{padding:18px 0 56px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+/* Logo: Correr / sem doer com balão "nem doeu" */
+.logo{display:flex;flex-direction:column;align-items:center;font-size:clamp(26px,7.7vw,32px);font-weight:800;line-height:.84;color:var(--creme);margin:0 auto 14px;text-decoration:none}
+.logo-l1{font-size:1.527em;letter-spacing:-0.065em}
+.logo-l2{color:var(--amarelo-claro);margin-top:-.06em;letter-spacing:-0.065em}
+.logo-bal{display:block;width:2.7em;align-self:flex-end;margin:0 -.35em .06em 0;transform-origin:20% 100%;animation:balao 1.4s ease-in-out infinite}
+.logo-bal svg{width:100%;height:auto;overflow:visible;transform:rotate(-6deg)}
+@keyframes balao{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.07) translateY(-3px)}}
+.hero h1{font-size:clamp(32px,9.4vw,40px);line-height:1.02;letter-spacing:-0.04em;margin:0 auto 12px;max-width:13em}
+.hero h1 .k{display:block;margin-top:2px}
+.hero .lead{margin:0 auto 20px;max-width:21em;text-wrap:balance}
+.lead-hero{font-size:clamp(15px,4.1vw,17px);line-height:1.45}
+.hero-art{width:100%;max-width:175px;margin:0 auto 8px}
+
+/* 2. Vídeo */
+.video-frame{width:min(100%,340px);margin:28px auto 0;border:4px solid var(--azul);border-radius:30px;overflow:hidden;box-shadow:8px 8px 0 var(--azul);aspect-ratio:9/16;background:var(--laranja-viva)}
+.video-frame{position:relative}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block;background:var(--amarelo)}
+.vsom{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:inherit;font-weight:800;font-size:17px;color:var(--azul);background:var(--amarelo-claro);border:4px solid var(--azul);border-radius:999px;padding:12px 20px;box-shadow:4px 4px 0 var(--azul);cursor:pointer;animation:vsom 1.6s ease-in-out infinite}
+.vsom svg{width:24px;height:24px}
+.vsom[hidden]{display:none}
+@keyframes vsom{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.vsom{animation:none}}
+
+/* 3. Problema */
+.cards{display:grid;gap:40px;margin-top:32px}
+.card .card-art{border:4px solid var(--azul);border-radius:24px;box-shadow:6px 6px 0 var(--azul);margin:0 0 18px;width:100%;height:auto}
+.card{text-align:center}
+.card h3{font-size:24px;line-height:1.15;margin:0 0 8px}
+.card p{font-size:17px;line-height:1.5;color:var(--azul-txt)}
+
+/* 4. Semáforo */
+.lights{display:grid;gap:22px;margin-top:30px}
+.light{overflow:hidden;display:flex;flex-direction:column}
+.light-art{border-bottom:4px solid var(--azul);width:100%;height:auto}
+.light .body{padding:20px 24px 26px;text-align:left}
+.light h3{font-size:22px;line-height:1.15;margin:0 0 6px}
+.light p{font-size:16px;line-height:1.45;color:var(--azul-txt)}
+.light .act{font-weight:800;color:#C42B0A;margin-top:8px}
+
+
+/* Semáforo desenhado */
+.semaforo{position:relative;max-width:560px;margin:40px auto 0;padding:26px 0 26px;display:grid;grid-auto-rows:1fr;gap:30px;text-align:left}
+.semaforo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:92px;background:var(--azul);border:4px solid var(--azul);border-radius:36px;box-shadow:6px 6px 0 rgba(37,71,181,.45)}
+.semaforo::after{content:"";position:absolute;left:34px;bottom:-56px;width:24px;height:56px;background:var(--azul);border-radius:0 0 6px 6px}
+.sem-row{position:relative;display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:start;min-height:84px}
+.lamp-s{justify-self:center;width:64px;height:64px;border-radius:50%;border:4px solid var(--creme);position:relative}
+.lamp-s::before{content:"";position:absolute;left:12px;top:9px;width:18px;height:12px;border-radius:50%;background:rgba(255,255,255,.55)}
+.lamp-s::after{content:"";position:absolute;left:-12px;right:-12px;top:-10px;height:24px;border-radius:14px 14px 0 0;border-top:6px solid #1B3A9C}
+.lamp-s.r{background:var(--vermelho);box-shadow:0 0 22px rgba(238,59,46,.7)}
+.lamp-s.y{background:#FFD83A;box-shadow:0 0 22px rgba(255,216,58,.7)}
+.lamp-s.g{background:var(--verde);box-shadow:0 0 22px rgba(34,179,94,.7)}
+.sem-row h3{font-size:24px;line-height:1.15;margin:4px 0 6px}
+.sem-row p{font-size:clamp(15.5px,4.4vw,17px);line-height:1.45;white-space:nowrap}
+.sem-row h3{white-space:nowrap}
+.sem-row .act{font-weight:800;color:var(--amarelo-claro);margin-top:6px}
+
+/* Celulares */
+.phones{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.semaforo + .phones{margin-top:96px}
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:12px;width:220px}
+.phone{width:220px;height:420px;background:var(--azul);border-radius:36px;padding:10px;box-shadow:7px 7px 0 rgba(37,71,181,.35)}
+.screen{color:var(--azul);background:var(--creme);border-radius:27px;height:100%;padding:26px 14px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.screen.run{background:var(--laranja-viva)}
+.cap{font-size:15px;line-height:1.35;text-align:center}
+.cap b{font-weight:800}
+.ui-label{font-size:13px;line-height:1.2;color:#4E5E8E}
+.screen.run .ui-label{color:var(--azul)}
+.ui-q{font-size:16px;line-height:1.2;font-weight:800;text-align:center}
+.ui-title{font-size:28px;line-height:1.05;font-weight:800;letter-spacing:-0.03em;text-align:center}
+.opt{font-size:13px;line-height:1.2;border:2.5px solid var(--azul);border-radius:12px;padding:7px 10px;background:var(--branco)}
+.opt.on{background:var(--amarelo);font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.blk{font-size:13px;line-height:1.25;border:2.5px solid var(--azul);border-radius:12px;padding:8px 10px;background:var(--branco)}
+.blk.hot{background:var(--amarelo)}
+.bar{height:12px;border-radius:6px;background:#E9E2D2;border:2.5px solid var(--azul);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--laranja)}
+.ui-btn{margin-top:auto;font-size:14px;font-weight:800;text-align:center;background:var(--laranja);color:var(--creme);border:2.5px solid var(--azul);border-radius:999px;padding:9px}
+.screen.run .ui-btn{background:var(--azul)}
+.go{font-size:38px;line-height:1;font-weight:800;letter-spacing:-0.03em;text-align:center}
+.timer{text-align:center;font-size:72px;line-height:1;font-weight:800;letter-spacing:-0.04em;color:var(--creme);font-variant-numeric:tabular-nums}
+.lamp{width:84px;height:84px;border-radius:50%;background:var(--amarelo);border:4px solid var(--azul);display:flex;align-items:center;justify-content:center;align-self:center;font-size:50px;font-weight:800}
+
+/* Telas do app nos celulares (iguais ao app, em tamanho de leitura) */
+.screen.ms{padding:16px 12px 12px;gap:0}
+.m-h{font-size:17px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.m-h2{font-size:15px;font-weight:800;margin-top:9px}
+.m-sub{font-size:12px;line-height:1.35;color:var(--azul-txt);margin-top:6px;text-align:center}
+.m-sub.l{text-align:left}
+.m-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.m-chips span{border:2.5px solid var(--azul);border-radius:10px;background:var(--branco);font-size:12px;font-weight:800;text-align:center;padding:4px 2px}
+.m-chips span.on{background:var(--laranja);color:var(--creme)}
+.m-opts{display:grid;gap:6px;margin-top:8px}
+.m-opt{display:flex;align-items:center;gap:8px;border:2.5px solid var(--azul);border-radius:12px;background:var(--branco);padding:5px 8px;box-shadow:2px 2px 0 var(--azul);font-size:10px;line-height:1.25;color:var(--azul-txt)}
+.m-opt b{display:block;font-size:12.5px;color:var(--azul);font-weight:800}
+.m-opt i{flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--azul);background:var(--branco)}
+.m-opt.on{background:#FFF1C2}
+.m-opt.on i{background:var(--laranja);box-shadow:inset 0 0 0 2px var(--branco)}
+.m-btn{margin-top:auto;flex:none;font-size:13px;font-weight:800;text-align:center;background:var(--laranja);color:var(--creme);border:2.5px solid var(--azul);border-radius:999px;padding:8px;box-shadow:2px 2px 0 var(--azul)}
+.m-prog{display:flex;gap:4px;margin-bottom:12px}
+.m-prog i{flex:1;height:5px;border-radius:9px;background:rgba(37,71,181,.15)}
+.m-prog i.on{background:var(--laranja)}
+.m-res{background:#FFF4B8;text-align:center}
+.m-luz{display:flex;justify-content:center}
+.m-luz svg{width:22px;height:auto}
+.m-res .m-art{width:100px;margin:4px auto 0}
+.m-art svg{display:block;width:100%;height:auto}
+.m-t{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.m-li{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;text-align:left}
+.m-li li{display:flex;gap:6px;font-size:11px;line-height:1.35}
+.m-li li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--azul);margin-top:5px}
+.m-top{display:flex;justify-content:space-between;align-items:center}
+.m-logo{display:inline-flex;flex-direction:column;font-weight:800;letter-spacing:-.045em;line-height:.84;font-size:10px}
+.m-logo b{font-size:1.527em;color:var(--laranja)}
+.m-logo span{color:var(--azul)}
+.m-ola{font-size:11px;font-weight:700;color:var(--azul-txt)}
+.m-bub{display:flex;gap:6px;align-items:flex-end;margin-top:10px}
+.m-who{flex:none;width:36px}
+.m-bub p{flex:1;background:var(--branco);border:2.5px solid var(--azul);border-radius:12px 12px 12px 4px;padding:6px 8px;font-size:11px;line-height:1.3;font-weight:600;box-shadow:2px 2px 0 var(--azul);margin-bottom:10px}
+.m-sem{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;margin-top:8px}
+.m-sem i{flex:1;height:8px;border-radius:9px;border:2px solid var(--azul);background:var(--branco);overflow:hidden}
+.m-sem i b{display:block;height:100%;background:var(--verde)}
+.m-dots{display:flex;align-items:center;gap:5px;margin-top:8px}
+.m-dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--azul);background:var(--branco);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:9px}
+.m-dots i.now{background:var(--amarelo)}
+.m-dots span{font-size:10px;color:var(--azul-txt);margin-left:3px}
+.m-card{margin-top:12px;background:var(--branco);border:2.5px solid var(--azul);border-radius:14px;box-shadow:3px 3px 0 var(--azul);padding:10px;display:flex;flex-direction:column;align-items:flex-start}
+.m-tag{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:var(--azul);color:var(--creme)}
+.m-ct{font-size:14px;font-weight:800;letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+.m-meta{font-size:11px;line-height:1.3;color:var(--azul-txt);margin-top:3px}
+.m-card .m-btn{margin-top:10px;align-self:stretch}
+.m-run{background:var(--laranja);color:var(--creme);text-align:center}
+.m-ptop{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:700}
+.m-ptop b{border:2px solid currentColor;border-radius:999px;padding:2px 8px;font-size:9.5px}
+.m-segs{display:flex;gap:2px;margin-top:8px}
+.m-segs i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+.m-segs i.d{background:currentColor;opacity:.9}
+.m-segs i.c{background:currentColor}
+.m-fase{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:14px}
+.m-fdesc{font-size:11px;font-weight:600;margin-top:5px}
+.m-clock{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.m-run .m-art{width:84px;margin:4px auto 0}
+.m-tot{font-size:9.5px;font-weight:700;opacity:.9;margin-top:3px}
+.m-metro{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.m-metro span{border:2px solid currentColor;border-radius:999px;font-size:8.5px;font-weight:800;padding:2px 6px}
+.m-metro span.on{background:var(--branco);color:var(--azul);border-color:var(--branco)}
+.m-dica{font-size:8.5px;line-height:1.3;color:var(--azul-txt);text-align:center;margin-top:6px;align-self:stretch}
+.m-nav{margin:auto -12px -12px;border-top:2.5px solid var(--azul);background:var(--branco);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 2px 8px}
+.m-nav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;font-weight:700;color:var(--azul-txt)}
+.m-nav span svg{width:17px;height:17px}
+.m-nav span.on{color:var(--laranja)}
+.m-nav span.on svg *{stroke:var(--laranja)}
+.m-next{font-size:10.5px;font-weight:700;opacity:.9;margin-top:auto}
+.m-ctl{display:flex;gap:6px;margin-top:6px}
+.m-ctl span{flex:1;background:var(--branco);color:var(--azul);border:2.5px solid var(--azul);border-radius:999px;font-size:11.5px;font-weight:800;padding:7px 2px;box-shadow:2px 2px 0 var(--azul);white-space:nowrap}
+
+/* 5. Personalizado */
+.map{position:relative;margin:32px auto 0;display:grid;gap:26px;padding-left:66px;max-width:30em;text-align:left}
+.map::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;border-left:5px dashed var(--azul)}
+.step{position:relative}
+.step .flag{position:absolute;left:-66px;top:-6px;width:48px;height:48px}
+.step h3{font-size:22px;line-height:1.15;margin:0 0 4px}
+.step p{font-size:17px;line-height:1.5}
+.map-runner{width:120px;margin:0 0 0 -66px}
+.cta-row{display:flex;justify-content:center;margin-top:40px}
+
+/* 6. Para quem */
+.who{display:grid;gap:20px;margin:28px auto 0;max-width:420px}
+.who .sticker{padding:22px 22px 24px;border-radius:22px;box-shadow:5px 5px 0 var(--azul)}
+.who h3{font-size:19px;margin:0 0 12px}
+.who ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.who{text-align:left}
+.who h3{text-align:left}
+.who li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--azul-txt)}
+.who .ico{flex:none;width:20px;height:20px;margin-top:1px}
+
+/* 7. Oferta */
+.offer{position:relative;max-width:540px;margin:156px auto 0;padding:36px 30px 34px}
+.offer-art{position:absolute;left:50%;top:-150px;width:360px;transform:translateX(-50%)}
+.offer h3{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--laranja);margin:0 0 14px}
+.offer ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.offer{text-align:left}
+.offer li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4}
+.offer li .ico{flex:none;width:24px;height:24px;margin-top:1px}
+.price{display:flex;align-items:flex-start;justify-content:center;gap:6px;color:var(--laranja);margin:0 0 4px}
+.price .cur{font-size:30px;font-weight:800;margin-top:16px}
+.price .val{font-size:96px;font-weight:800;line-height:1;letter-spacing:-0.05em;font-variant-numeric:tabular-nums}
+.price-note{font-size:17px;font-weight:600;margin:0 0 6px;text-align:center}
+.anchor{font-size:15px;color:var(--azul-txt);margin:0 0 24px;text-align:center}
+.offer .btn{width:100%;padding:16px 18px;white-space:nowrap}
+
+/* 8. Perguntas */
+.faq{max-width:760px;margin:28px auto 0;display:grid;gap:14px}
+.faq details{background:var(--branco);border:4px solid var(--azul);border-radius:22px;box-shadow:5px 5px 0 var(--azul)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 22px;text-align:left;font-size:18px;font-weight:800;line-height:1.3;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:800;color:var(--laranja)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 22px 22px;text-align:left;font-size:17px;line-height:1.5;color:var(--azul-txt)}
+
+/* 9. Fechamento */
+.end-art{width:100%;max-width:720px;margin:28px auto 8px}
+footer{background:var(--azul);color:var(--creme);padding:36px 0 44px;font-size:14px;line-height:1.55}
+footer .note{max-width:44em;margin:0 0 16px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--amarelo-claro);text-decoration:underline;text-underline-offset:3px}
+
+
+
+/* Pista: o bonequinho corre da esquerda para a direita conforme a rolagem */
+.pista{position:relative;max-width:30em;height:140px;margin:28px auto 0}
+.pista-linha{position:absolute;left:0;right:0;bottom:14px;border-top:5px dashed var(--azul)}
+.pista-corredor{position:absolute;left:0;bottom:10px;width:110px;will-change:transform}
+.pista-corredor svg{width:110px;animation:quica .22s ease-in-out infinite alternate}
+.pista > .flag{position:absolute;right:0;bottom:14px;width:48px;height:48px}
+.pista-5k{position:absolute;right:6px;bottom:66px;font-weight:800;font-size:18px}
+@keyframes quica{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.pista-corredor svg{animation:none}}
+
+/* Movimento: só cabeças, balanços e pulsos, como no site da Dáblio */
+.cab,.balanca,.balanca-leve,.pulsa,.flutua,.tremula{transform-box:fill-box}
+.cab{transform-origin:50% 92%;animation:cabeca 1s ease-in-out infinite alternate}
+.balanca{transform-origin:50% 100%;animation:balanca .8s ease-in-out infinite alternate}
+.balanca-leve{transform-origin:50% 50%;animation:balanca 1.1s ease-in-out infinite alternate}
+.pulsa{transform-origin:50% 50%;animation:pulsa .8s ease-in-out infinite}
+.flutua{animation:flutua .9s ease-in-out infinite alternate}
+.tremula{transform-origin:0% 50%;animation:tremula .45s ease-in-out infinite alternate}
+.lamp-s.r{animation:acende 1.8s ease-in-out infinite}
+.lamp-s.y{animation:acende 1.8s ease-in-out infinite .6s}
+.lamp-s.g{animation:acende 1.8s ease-in-out infinite 1.2s}
+.btn.pulso{animation:botao 1.1s ease-in-out infinite}
+.pj{transform-box:fill-box;animation:pula .7s ease-in-out infinite}
+.alonga{transform-box:fill-box;transform-origin:50% 100%;animation:alonga 1.2s ease-in-out infinite alternate}
+.trote{transform-box:fill-box;animation:trote .26s ease-in-out infinite alternate}
+.agacha{transform-box:fill-box;transform-origin:50% 100%;animation:agacha .45s ease-in-out infinite alternate}
+@keyframes agacha{from{transform:scale(1,1)}to{transform:scale(1.08,.84)}}
+@keyframes alonga{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes trote{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.phone{animation:zoomtela 1.6s ease-in-out infinite}
+.phone-col:nth-child(2) .phone{animation-delay:.4s}
+.phone-col:nth-child(3) .phone{animation-delay:.8s}
+@keyframes zoomtela{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.pj-a{animation:quadroA .7s infinite}
+.pj-b{animation:quadroB .7s infinite}
+@keyframes cabeca{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes balanca{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes pula{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(-10px)}}
+@keyframes quadroA{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes quadroB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@keyframes flutua{from{transform:translateY(0) rotate(0)}to{transform:translateY(-12px) rotate(8deg)}}
+@keyframes tremula{from{transform:skewY(0deg) scaleX(1)}to{transform:skewY(6deg) scaleX(.9)}}
+@keyframes acende{0%,100%{filter:brightness(1)}15%{filter:brightness(1.35)}35%{filter:brightness(1)}}
+@keyframes botao{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.cab,.balanca,.balanca-leve,.pulsa,.flutua,.tremula,.lamp-s,.btn.pulso,.pj,.pj-a,.phone,.alonga,.trote,.agacha,.logo-bal{animation:none}.pj-b{display:none}}
+
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Seções estreitas: mais margem lateral e texto em mais linhas */
+section.estreita .wrap{padding:0 44px}
+.estreita .card h3{font-size:22px}
+.estreita .card p{font-size:16px}
+.estreita .offer{padding:30px 22px 28px}
+.estreita .offer li{font-size:16px;gap:10px}
+.estreita .offer .btn{font-size:17px;padding:16px 12px}
+.estreita .price-note{font-size:16px}
+.estreita .faq summary{font-size:17px;padding:16px 48px 16px 18px}
+.estreita .faq summary::after{right:16px}
+.estreita .faq summary{text-wrap:balance}
+.estreita li,.estreita .faq details p{text-wrap:pretty}
+.estreita .price-note{line-height:1.35;margin-bottom:10px}
+.estreita .faq details p{font-size:16px;padding:0 18px 18px}
+
+/* 5b. Dentro do app */
+.bg-azul{background:#2F6BEA;color:var(--creme)}
+.bg-azul .k{color:var(--amarelo-claro)}
+.bg-azul .eyebrow{background:var(--creme);color:#2547B5}
+.feats{display:grid;gap:18px;margin-top:30px;text-align:left}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:18px 16px 20px;border-radius:22px;box-shadow:5px 5px 0 var(--azul)}
+.feat .feat-art{flex:none;width:clamp(56px,16vw,66px);height:auto}
+.feat>div{min-width:0}
+.feat h3{font-size:clamp(16px,4.6vw,18px);line-height:1.2;margin:2px 0 6px;text-align:left}
+.feat p{font-size:15px;line-height:1.45;color:var(--azul-txt);text-wrap:pretty}
+.feat .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#E24A15;color:var(--creme);border-radius:999px;padding:4px 10px;margin-bottom:6px}
+.feat-story{align-items:center}
+.feat-story .story-art{flex:none;width:clamp(92px,26vw,104px);height:auto}
+.offer .h-bonus{margin-top:-8px;padding-top:18px;border-top:3px dashed rgba(37,71,181,.25)}
+.offer .bonus-list li{font-weight:800}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1696725875376718');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1696725875376718&ev=PageView&noscript=1" alt=""></noscript>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.cakto.com.br"]');if(a&&window.fbq){fbq('track','InitiateCheckout',{value:47,currency:'BRL'});}},true);</script>
+<script>/* Repassa as UTMs do anúncio para o checkout da Cakto (a venda chega lá dizendo de qual anúncio veio). */(function(){var K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','sck','src'],q=new URLSearchParams(location.search),s={};try{s=JSON.parse(sessionStorage.getItem('csd_utm')||'{}')}catch(e){}K.forEach(function(k){var v=q.get(k);if(v)s[k]=v});try{sessionStorage.setItem('csd_utm',JSON.stringify(s))}catch(e){}if(!Object.keys(s).length)return;function aplica(){document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){try{var u=new URL(a.href);Object.keys(s).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,s[k])});a.href=u.toString()}catch(e){}})}if(document.readyState!=='loading')aplica();else document.addEventListener('DOMContentLoaded',aplica)})();</script>
+</head>
+<body>
+
+<!-- 1. Topo -->
+<header class="hero bg-laranja">
+<div class="wrap">
+<div class="logo" role="img" aria-label="Correr Sem Doer"><span class="logo-l1">correr</span><span class="logo-l2">sem doer</span></div>
+<svg class="hero-art" viewBox="0 60 800 840" role="img" aria-label="Bonequinho de faixa na testa correndo feliz na frente de um sol amarelo, dizendo Nem doeu!" xmlns="http://www.w3.org/2000/svg"><circle cx="400" cy="420" r="300" fill="#F6DD2B" stroke="#2547B5" stroke-width="6"/><path d="M 40 820 Q 400 760 760 820 L 760 890 L 40 890 Z" fill="#FBF8F0" stroke="#2547B5" stroke-width="6" stroke-linejoin="round"/><g transform="translate(420 800) scale(2.0 2.0)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -52 Q -50 -38 -66 -38 L -86 -38 Q -90 -50 -72 -54 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -52 -42 L -86 -42" stroke="#FF6B2C" stroke-width="4"/><path d="M 14 -22 Q 14 -8 30 -8 L 50 -8 Q 54 -20 36 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 16 -12 L 50 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#FBF8F0" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-124" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#FBF8F0" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#FBF8F0" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="-184" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g><g transform="translate(420 800) scale(2.0)"><g transform="rotate(-10 38 -60)"><rect x="21" y="-67" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="32" y="-66" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g><g transform="rotate(60 38 -60)"><rect x="21" y="-67" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="32" y="-66" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g></g><path d="M 170 520 l -60 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 170 542 l -52 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 170 564 l -44 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><g class="pulsa"><g transform="rotate(-4 615.0 138.0)"><path d="M 528.0 184 l -10 30 l 40 -30" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="470" y="90" width="290" height="96" rx="40.0" fill="#FFFDF8" stroke="#2547B5" stroke-width="4"/><path d="M 528.0 184 l -10 30 l 40 -30" fill="#FFFDF8" transform="translate(0 -5)"/><text x="615.0" y="152.4" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="40" font-weight="800" fill="#2547B5">Nem doeu!</text></g></g></svg>
+<div>
+<h1>Ninguém para<br>de correr<br><span class="k">por preguiça.</span></h1>
+<p class="lead lead-hero">Um app pra voltar a correr e chegar aos seus primeiros 5&nbsp;km, com treinos que se ajustam ao que você&nbsp;sente.</p>
+<a class="btn pulso" href="#oferta">Quero correr sem doer</a>
+<p class="seal"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 L30 7 V16 C30 24 24 30 17 32 C10 30 4 24 4 16 V7 Z" fill="#FFE14A" stroke="#FBF8F0" stroke-width="2.5"/><path d="M11 17 l4 4 l8 -8" fill="none" stroke="#2547B5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>7 dias de garantia.<br>Não gostou, devolvemos&nbsp;tudo.</p>
+</div>
+</div>
+</header>
+
+<!-- 2. Vídeo -->
+<section class="bg-amarelo center">
+<div class="wrap">
+<h2>Aperta o play. <span class="k">O Joelho&nbsp;explica.</span></h2>
+<div class="video-frame"><video id="vj" src="video/joelho-explica.mp4" poster="video/joelho-explica-capa.jpg" playsinline muted preload="metadata" aria-label="Vídeo: o Joelho mostra como o app funciona por dentro"></video><button class="vsom" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Toque pra ouvir</button></div>
+</div>
+</section>
+
+<!-- 3. O problema -->
+<section class="estreita">
+<div class="wrap">
+<p class="eyebrow">O problema</p>
+<div class="cards">
+<article class="card"><svg class="card-art" viewBox="0 0 500 290" role="img" aria-label="Caixa de tênis fechada com teia de aranha e um bonequinho dormindo em pé" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="290" fill="#F6DD2B"/><path d="M 120 150 L 330 150 L 330 250 L 120 250 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="5" stroke-linejoin="round"/><path d="M 108 150 L 342 150 L 330 122 L 120 122 Z" fill="#E04A17" stroke="#2547B5" stroke-width="5" stroke-linejoin="round" transform="rotate(-8 120 150)"/><path d="M 150 132 Q 175 108 200 128 L 230 128 Q 250 104 262 132" fill="#FFFDF8" stroke="#2547B5" stroke-width="4"/><path d="M 300 160 l 30 -34 M 314 166 l 22 -18 M 306 140 l 24 6" stroke="#2547B5" stroke-width="3" stroke-linecap="round" opacity="0.7"/><g transform="translate(420 268) scale(0.62 0.62)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -14 -96 L -15 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14 -96 L -15 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 15 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 15 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -29 -22 Q -29 -8 -13 -8 L 7 -8 Q 11 -20 -7 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -27 -12 L 7 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 1 -22 Q 1 -8 17 -8 L 37 -8 Q 41 -20 23 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 3 -12 L 37 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#FBF8F0" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M -38 -180 L -50 -140 L -50 -112" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -38 -180 L -50 -140 L -50 -112" stroke="#FBF8F0" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-50" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 38 -180 L 50 -140 L 50 -112" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 38 -180 L 50 -140 L 50 -112" stroke="#FBF8F0" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -240 Q -15 -235 -8 -240" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -240 Q 15 -235 22 -240" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -9 -220 L 9 -220" stroke="#2547B5" stroke-width="4.5" stroke-linecap="round"/></g></g><text x="440" y="70" font-family="Sora, Arial, sans-serif" font-size="30" font-weight="800" fill="#2547B5">z</text><text x="462" y="44" font-family="Sora, Arial, sans-serif" font-size="24" font-weight="800" fill="#2547B5">z</text></svg><h3>O tênis volta pra caixa.</h3><p>Começou animado, mas na semana 3 a empolgação foi embora.</p></article>
+<article class="card"><svg class="card-art" viewBox="0 0 500 290" role="img" aria-label="Bonequinho com band-aid segurando o joelho dolorido e gritando ai, ai" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="290" fill="#FF6B2C"/><g transform="translate(200 272) scale(0.74 0.74)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -14 -96 L -18 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14 -96 L -18 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 -96 L 46 -62 L 36 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 -96 L 46 -62 L 36 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -32 -22 Q -32 -8 -16 -8 L 4 -8 Q 8 -20 -10 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -30 -12 L 4 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 22 -22 Q 22 -8 38 -8 L 58 -8 Q 62 -20 44 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 24 -12 L 58 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M -34 -178 L 4 -128 L 34 -78" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -34 -178 L 4 -128 L 34 -78" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="-78" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 36 -180 L 60 -130 L 50 -80" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -130 L 50 -80" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="-80" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -246 L -8 -240 L -22 -234" stroke="#2547B5" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 22 -246 L 8 -240 L 22 -234" stroke="#2547B5" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -13 -219 q 4.3 -6 8.6 0 q 4.3 6 8.6 0 q 4.3 -6 8.6 0" stroke="#2547B5" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M 46 -282 Q 58 -262 50 -254 Q 40 -250 38 -262 Q 40 -272 46 -282 Z" fill="#8CCBEF" stroke="#2547B5" stroke-width="3"/></g></g><g transform="translate(200 272) scale(0.74)"><g transform="rotate(-10 44 -56)"><rect x="27" y="-63" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="38" y="-62" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g><g transform="rotate(60 44 -56)"><rect x="27" y="-63" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="38" y="-62" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g></g><g class="pulsa"><g transform="rotate(4 375.0 90.0)"><path d="M 324.0 128 l -10 30 l 40 -30" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="290" y="50" width="170" height="80" rx="33.333333333333336" fill="#FFFDF8" stroke="#2547B5" stroke-width="4"/><path d="M 324.0 128 l -10 30 l 40 -30" fill="#FFFDF8" transform="translate(0 -5)"/><text x="375.0" y="102.96" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="36" font-weight="800" fill="#2547B5">ai, ai!</text></g></g></svg><h3>O corpo manda áudio.</h3><p>Canela, joelho, tornozelo. Acelerou rápido demais, o corpo reclama e muita gente para&nbsp;ali.</p></article>
+<article class="card"><svg class="card-art" viewBox="0 0 500 290" role="img" aria-label="Sonhador assustado olhando uma etiqueta de 300 reais por mês" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="290" fill="#FBF8F0"/><g transform="translate(130 276) scale(0.66 0.66)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -21.0 -96 L -22.5 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -21.0 -96 L -22.5 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 22.5 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 22.5 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36.5 -22 Q -36.5 -8 -20.5 -8 L -0.5 -8 Q 3.5 -20 -14.5 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -34.5 -12 L -0.5 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 8.5 -22 Q 8.5 -8 24.5 -8 L 44.5 -8 Q 48.5 -20 30.5 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 10.5 -12 L 44.5 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 42.5 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="52.5" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 61.5 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -180 L -87.5 -140 L -87.5 -112" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -180 L -87.5 -140 L -87.5 -112" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-87.5" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -180 L 87.5 -140 L 87.5 -112" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -180 L 87.5 -140 L 87.5 -112" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="87.5" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="-15" cy="-240" r="9.5" fill="#fff" stroke="#2547B5" stroke-width="3.2"/><circle cx="-15" cy="-240" r="3" fill="#2547B5"/><circle cx="15" cy="-240" r="9.5" fill="#fff" stroke="#2547B5" stroke-width="3.2"/><circle cx="15" cy="-240" r="3" fill="#2547B5"/><ellipse cx="0" cy="-218" rx="7" ry="9" fill="#2547B5"/></g></g></g></g><g class="balanca-leve"><g transform="rotate(-8 340 140)"><path d="M 230 92 L 440 92 L 440 196 L 230 196 L 200 144 Z" fill="#F6DD2B" stroke="#2547B5" stroke-width="5" stroke-linejoin="round"/><circle cx="230" cy="144" r="8" fill="#FBF8F0" stroke="#2547B5" stroke-width="4"/><text x="340" y="140" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="40" font-weight="800" fill="#2547B5">R$ 300</text><text x="340" y="178" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="26" font-weight="600" fill="#2547B5">por mês</text></g></g></svg><h3>Ajuda boa é cara.</h3><p>Uma assessoria custa de R$&nbsp;150 a R$&nbsp;300 por&nbsp;mês.</p></article>
+</div>
+</div>
+</section>
+
+<!-- 4. Semáforo da dor -->
+<section class="bg-laranja">
+<div class="wrap">
+<p class="eyebrow">O semáforo da dor</p>
+<h2>Doeu? <span class="k">O próximo treino&nbsp;muda.</span></h2>
+<div class="semaforo">
+<div class="sem-row"><span class="lamp-s r" aria-hidden="true"></span><div><h3>Vermelho:<br>hora de parar.</h3><p>Dor forte.</p><p class="act">O app pausa e indica<br>um profissional.</p></div></div>
+<div class="sem-row"><span class="lamp-s y" aria-hidden="true"></span><div><h3>Amarelo:<br>pé no freio.</h3><p>Dor média ou repetida.</p><p class="act">Repete a semana<br>ou vira caminhada.</p></div></div>
+<div class="sem-row"><span class="lamp-s g" aria-hidden="true"></span><div><h3>Verde:<br>segue o jogo.</h3><p>Sem dor.</p><p class="act">O plano continua<br>no próximo treino.</p></div></div>
+</div>
+<div class="phones">
+<div class="phone-col"><div class="phone"><div class="screen ms">
+<p class="m-h">Onde doeu?</p>
+<div class="m-chips"><span>Joelho</span><span class="on">Canela</span><span>Tornozelo</span><span>Pé</span><span>Quadril</span><span>Outro lugar</span></div>
+<p class="m-h2">Quanto?</p>
+<div class="m-opts"><p class="m-opt"><i></i><span><b>Leve</b>Incomoda, mas some logo</span></p><p class="m-opt on"><i></i><span><b>Média</b>Chata, mudou meu jeito de correr</span></p><p class="m-opt"><i></i><span><b>Forte</b>Tive que parar ou tô mancando</span></p></div>
+<p class="m-btn" style="margin-top:9px">Continuar</p>
+</div></div><p class="cap"><b>Check-in</b> em 10 segundos</p></div>
+<div class="phone-col"><div class="phone"><div class="screen ms m-res">
+<div class="m-luz"><svg viewBox="0 0 64 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label=""><rect x="4" y="4" width="56" height="142" rx="20" fill="#2547B5"/><circle cx="32" cy="34" r="15" fill="#3B5296" stroke="#2547B5" stroke-width="3"/><circle cx="32" cy="75" r="15" fill="#F6DD2B" stroke="#FBF8F0" stroke-width="3"/><circle cx="32" cy="116" r="15" fill="#3B5296" stroke="#2547B5" stroke-width="3"/></svg></div>
+<div class="m-art"><svg viewBox="0 0 260 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label="O Sonhador caminhando com calma"><g transform="translate(130 320) scale(1.0 1.0)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -15.0 -96 L -39.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -15.0 -96 L -39.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.0 -96 L 36.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.0 -96 L 36.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -25.0 -22 Q -25.0 -8 -41.0 -8 L -61.0 -8 Q -65.0 -20 -47.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -27.0 -12 L -61.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 22.0 -22 Q 22.0 -8 38.0 -8 L 58.0 -8 Q 62.0 -20 44.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 24.0 -12 L 58.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 56.0 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="66.0" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 75.0 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -180 L -94.5 -142 L -77.0 -112" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -180 L -94.5 -142 L -77.0 -112" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-77.0" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -180 L 91.0 -140 L 108.5 -114" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -180 L 91.0 -140 L 108.5 -114" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108.5" cy="-114" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><ellipse cx="-15" cy="-240" rx="5.4" ry="7" fill="#2547B5"/><circle cx="-13.2" cy="-242.5" r="2" fill="#fff"/><ellipse cx="15" cy="-240" rx="5.4" ry="7" fill="#2547B5"/><circle cx="16.8" cy="-242.5" r="2" fill="#fff"/><path d="M -9 -220 L 9 -220" stroke="#2547B5" stroke-width="4.5" stroke-linecap="round"/></g></g></g></g></svg></div>
+<p class="m-t">Pé no freio</p>
+<p class="m-sub">Dor média é sinal pra ir com&nbsp;calma.</p>
+<ul class="m-li"><li>O próximo treino vai ser mais leve, de&nbsp;propósito.</li><li>Se a dor não passar, procure um&nbsp;fisioterapeuta.</li></ul>
+<p class="m-btn">Postar nos Stories</p>
+</div></div><p class="cap"><b>Semáforo</b> ajusta o plano</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5. Personalizado -->
+<section class="bg-amarelo">
+<div class="wrap split">
+<div>
+<p class="eyebrow">Feito pra você</p>
+<h2>Você conta como está. <span class="k">O app monta o&nbsp;resto.</span></h2>
+<div class="pista" aria-hidden="true"><div class="pista-linha"></div><div class="pista-corredor"><svg class="map-runner" viewBox="0 0 160 170" role="img" aria-label="Bonequinho correndo na pista" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 160) scale(0.48 0.48)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -52 Q -50 -38 -66 -38 L -86 -38 Q -90 -50 -72 -54 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -52 -42 L -86 -42" stroke="#FF6B2C" stroke-width="4"/><path d="M 14 -22 Q 14 -8 30 -8 L 50 -8 Q 54 -20 36 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 16 -12 L 50 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-124" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="-184" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g><g transform="translate(80 160) scale(0.48)"><g transform="rotate(-10 38 -60)"><rect x="21" y="-67" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="32" y="-66" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g><g transform="rotate(60 38 -60)"><rect x="21" y="-67" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="32" y="-66" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g></g></svg></div><svg class="flag" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44 L12 6" stroke="#2547B5" stroke-width="5" stroke-linecap="round"/><path class="tremula" d="M12 6 L40 13 L12 21 Z" fill="#22B35E" stroke="#2547B5" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="pista-5k">5K</span></div>
+<div class="map">
+<div class="step"><svg class="flag" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44 L12 6" stroke="#2547B5" stroke-width="5" stroke-linecap="round"/><path class="tremula" d="M12 6 L40 13 L12 21 Z" fill="#F6DD2B" stroke="#2547B5" stroke-width="3.5" stroke-linejoin="round"/></svg><h3>Conta como você está.</h3><p>Quanto corre hoje, que dias tem livres e se algo já&nbsp;doeu.</p></div>
+<div class="step"><svg class="flag" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44 L12 6" stroke="#2547B5" stroke-width="5" stroke-linecap="round"/><path class="tremula" d="M12 6 L40 13 L12 21 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.5" stroke-linejoin="round"/></svg><h3>Recebe o treino do dia.</h3><p>Só o de hoje, sem planilha&nbsp;assustadora.</p></div>
+<div class="step"><svg class="flag" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44 L12 6" stroke="#2547B5" stroke-width="5" stroke-linecap="round"/><path class="tremula" d="M12 6 L40 13 L12 21 Z" fill="#F6DD2B" stroke="#2547B5" stroke-width="3.5" stroke-linejoin="round"/></svg><h3>Aperta o play.</h3><p>O cronômetro avisa por voz a hora de correr e de&nbsp;caminhar.</p></div>
+<div class="step"><svg class="flag" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44 L12 6" stroke="#2547B5" stroke-width="5" stroke-linecap="round"/><path class="tremula" d="M12 6 L40 13 L12 21 Z" fill="#22B35E" stroke="#2547B5" stroke-width="3.5" stroke-linejoin="round"/></svg><h3>Chega nos 5K.</h3><p>No seu ritmo, semana a&nbsp;semana.</p></div>
+</div>
+</div>
+<div>
+<div class="phones">
+<div class="phone-col"><div class="phone"><div class="screen ms">
+<div class="m-prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="m-h">Hoje, quanto tempo você corre sem&nbsp;parar?</p>
+<p class="m-sub l">Sem pressão. É só pra eu acertar o&nbsp;começo.</p>
+<div class="m-opts"><p class="m-opt on"><i></i><span><b>Menos de 1 minuto</b>Ou nunca tentei</span></p><p class="m-opt"><i></i><span><b>Uns 2 minutos</b>Depois preciso caminhar</span></p><p class="m-opt"><i></i><span><b>Uns 5 minutos</b>Sem parar</span></p><p class="m-opt"><i></i><span><b>10 minutos ou mais</b>Sem parar</span></p></div>
+<p class="m-btn">Continuar</p>
+</div></div><p class="cap"><b>Cadastro</b> sem enrolação</p></div>
+<div class="phone-col"><div class="phone"><div class="screen ms">
+<div class="m-top"><span class="m-logo"><b>correr</b><span>sem doer</span></span><span class="m-ola">Oi, Ana</span></div>
+<div class="m-bub"><div class="m-who"><svg style="display:block;width:120.000%;margin:0 -10.000%;max-width:none" viewBox="-22 0 264 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label="O Joelho sorrindo"><g transform="translate(110 320) scale(1.0)"><g class="balanca"><ellipse cx="0" cy="0" rx="60" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -42 -262 L 22 -262 L 32 -170 L -30 -162 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -48 -272 L 28 -272 L 26 -236 L -46 -236 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -24 -140 L 28 -146 L 22 -40 L -18 -40 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -18 -44 L 22 -44 L 22 -30 L -18 -30 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -30 -30 Q -32 0 -10 0 L 56 0 Q 70 -4 64 -18 Q 54 -30 26 -34 L -22 -34 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -28 -8 L 62 -8" stroke="#FF6B2C" stroke-width="5"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-98" cy="-216" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="-220" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><circle cx="2" cy="-152" r="56" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><ellipse cx="2" cy="-184" rx="22" ry="10" fill="#FFD9BD"/><g transform="translate(2 -146) scale(0.92) translate(0 232)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></svg></div><p>Oi, Ana! Bora no primeiro treino? É leve, prometo.</p></div>
+<p class="m-sem">Semana 2 de 14<i><b style="width:10%"></b></i></p>
+<div class="m-dots"><i class="now">1</i><i>2</i><i>3</i><span>treinos da semana</span></div>
+<div class="m-card"><span class="m-tag">Próximo treino</span><p class="m-ct">Treino 1 da semana 2</p><p class="m-meta">8× 1&nbsp;min correndo + 2&nbsp;min caminhando</p><p class="m-btn">Começar treino</p><p class="m-dica">Tire do silencioso pra ouvir o&nbsp;Joelho.</p></div>
+<div class="m-nav"><span class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z"/></svg>Hoje</span><span class=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10 H21 M8 3 V7 M16 3 V7"/></svg>Plano</span><span class=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2"/><path d="M8 21 L11 15 L14 17 L15 22 M11 15 L12 9 L16 11 L19 10 M12 9 L8 10 L6 13"/></svg>Técnica</span><span class=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#34479A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 3 L12 8 L15 3"/><path d="M12 11 V14 L14 15"/></svg>Evolução</span></div>
+</div></div><p class="cap"><b>Hoje:</b> só o treino do dia</p></div>
+<div class="phone-col"><div class="phone"><div class="screen ms m-run">
+<div class="m-ptop"><span>Treino 1 da semana 2</span><b>Encerrar</b></div>
+<div class="m-segs"><i class="d" style="flex:5"></i><i class="c"></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i></i><i style="flex:2"></i><i style="flex:5"></i></div>
+<p class="m-fase">Corre!</p>
+<p class="m-fdesc">Leve! Se dá pra conversar, tá&nbsp;certo.</p>
+<p class="m-clock">0:42</p>
+<p class="m-tot">Tempo total 5:18</p>
+<div class="m-art"><svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-label="Bonequinho correndo"><g transform="translate(160 320) scale(1.0 1.0)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -52 Q -50 -38 -66 -38 L -86 -38 Q -90 -50 -72 -54 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -52 -42 L -86 -42" stroke="#FF6B2C" stroke-width="4"/><path d="M 14 -22 Q 14 -8 30 -8 L 50 -8 Q 54 -20 36 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 16 -12 L 50 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-124" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="-184" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g><path d="M 40 140 l -30 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 40 162 l -22 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 40 184 l -14 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="m-metro"><span class="on">Sem batida</span><span>150</span><span>160</span><span>170</span></div>
+<p class="m-next">A seguir: Caminha · 2:00</p>
+<div class="m-ctl"><span>Pausar</span><span>Pular trecho</span></div>
+</div></div><p class="cap"><b>Cronômetro</b> com a voz do Joelho</p></div>
+</div>
+</div>
+</div>
+<div class="cta-row"><a class="btn alt" href="#oferta">Quero correr sem doer</a></div>
+</div>
+</section>
+
+<!-- 5b. Dentro do app -->
+<section class="bg-azul estreita">
+<div class="wrap">
+<p class="eyebrow">Já dentro do app</p>
+<h2>E ainda leva<br><span class="k">4&nbsp;bônus.</span></h2>
+<p class="lead">Tudo no mesmo acesso, liberado junto com o seu plano. Nada pra baixar nem comprar à&nbsp;parte.</p>
+<div class="feats">
+<div class="feat sticker"><svg class="feat-art" viewBox="0 0 96 96" role="img" aria-label="Maratonista com os braços para cima, mostrando força" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="92" height="92" rx="22" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><g transform="translate(48 90) scale(0.27 0.27)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -14 -96 L -30 -16" stroke="#2547B5" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14 -96 L -30 -16" stroke="#B9784E" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 30 -16" stroke="#2547B5" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 30 -16" stroke="#B9784E" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -44 -22 Q -44 -8 -28 -8 L -8 -8 Q -4 -20 -22 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -42 -12 L -8 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 16 -22 Q 16 -8 32 -8 L 52 -8 Q 56 -20 38 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 18 -12 L 52 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -34 -120 L 34 -120 L 36 -90 L 4 -90 L 0 -100 L -4 -90 L -36 -90 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-30" y="-170" width="60" height="56" rx="16" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -10 -156 l 0 10 M 10 -156 l 0 10 M -10 -136 l 0 10 M 10 -136 l 0 10" stroke="#2547B5" stroke-width="3" stroke-linecap="round" opacity="0.55"/><rect x="-38" y="-204" width="76" height="42" rx="18" fill="#22B35E" stroke="#2547B5" stroke-width="4"/><path d="M -38 -184 L -66 -224 L -74 -268" stroke="#2547B5" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -38 -184 L -66 -224 L -74 -268" stroke="#B9784E" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-74" cy="-268" r="10" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M 38 -184 L 66 -224 L 74 -268" stroke="#2547B5" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 38 -184 L 66 -224 L 74 -268" stroke="#B9784E" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="-268" r="10" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -32 -206 L -22 -176 L -12 -206" fill="none" stroke="#EE3B2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 -206 L 22 -176 L 32 -206" fill="none" stroke="#2F6BEA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -10 -206 L 0 -168 L 10 -206" fill="none" stroke="#FF6B2C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-22" cy="-168" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="-22" cy="-168" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><circle cx="22" cy="-168" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="22" cy="-168" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><circle cx="0" cy="-160" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="0" cy="-160" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><g class="cab"><path d="M 30 -280 Q 78 -284 70 -232 Q 66 -250 44 -262 Z" fill="#6B3A1E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-240" r="50" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -49 -248 C -46 -302, 46 -302, 49 -248 C 36 -272, -30 -274, -49 -248 Z" fill="#6B3A1E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#F6DD2B" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><g transform="translate(0 0)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></svg><div><span class="tag">Bônus 1</span><h3>Fortalecimento de 10&nbsp;minutos</h3><p>Já entra no seu plano, duas vezes por semana, pra joelho, canela, tornozelo e pé aguentarem o&nbsp;impacto.</p></div></div>
+<div class="feat sticker"><svg class="feat-art" viewBox="0 0 96 96" role="img" aria-label="Bonequinho correndo com boa postura" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="92" height="92" rx="22" fill="#FF6B2C" stroke="#2547B5" stroke-width="4"/><g transform="translate(54 90) scale(0.27 0.27)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -52 Q -50 -38 -66 -38 L -86 -38 Q -90 -50 -72 -54 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -52 -42 L -86 -42" stroke="#FF6B2C" stroke-width="4"/><path d="M 14 -22 Q 14 -8 30 -8 L 50 -8 Q 54 -20 36 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 16 -12 L 50 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-124" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="-184" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g><path d="M 22 46 l -14 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 22 68 l -6 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/><path d="M 22 90 l 2 0" stroke="#2547B5" stroke-width="6" stroke-linecap="round"/></svg><div><span class="tag">Bônus 2</span><h3>Técnica em 1&nbsp;minuto</h3><p>Postura, passada e ritmo dos passos, com os bonequinhos&nbsp;mostrando.</p></div></div>
+<div class="feat sticker"><svg class="feat-art" viewBox="0 0 96 96" role="img" aria-label="Medalha da primeira prova de 5K" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="92" height="92" rx="22" fill="#22B35E" stroke="#2547B5" stroke-width="4"/><path d="M36 10 L44 40 L52 40 L60 10" fill="#EE3B2E" stroke="#2547B5" stroke-width="3.5" stroke-linejoin="round"/><circle cx="48" cy="58" r="22" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><text x="48" y="66" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="20" font-weight="800" fill="#2547B5">5K</text></svg><div><span class="tag">Bônus 3</span><h3>Sua primeira prova de&nbsp;5K</h3><p>Como escolher a prova, o que fazer na semana dela e o checklist do&nbsp;dia.</p></div></div>
+<div class="feat feat-story sticker"><div><span class="tag">Bônus 4</span><h3>Moldura pros&nbsp;Stories</h3><p>Terminou o treino? Tira a foto com a moldura do app e posta. Todo mundo fica sabendo que nem&nbsp;doeu.</p></div><svg class="story-art" viewBox="0 0 180 320" role="img" aria-label="Exemplo da moldura do app para os Stories, com foto, a frase Nem doeu e os dados do treino" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="176" height="316" rx="22" fill="#E24A15" stroke="#2547B5" stroke-width="4"/><text x="90" y="40" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="21.4" font-weight="800" fill="#FBF8F0" letter-spacing="-1">correr</text><text x="90" y="58" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFE14A" letter-spacing="-.5">sem doer</text><g transform="rotate(-3 90 140)"><rect x="24" y="74" width="132" height="130" rx="14" fill="#2547B5" transform="translate(4 4)"/><rect x="24" y="74" width="132" height="130" rx="14" fill="#F7C9A0" stroke="#2547B5" stroke-width="3.5"/><clipPath id="stc"><rect x="26" y="76" width="128" height="126" rx="12"/></clipPath><g clip-path="url(#stc)"><rect x="26" y="150" width="128" height="60" fill="#8FB2E8"/><g transform="translate(92 262) scale(0.5 0.5)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -21.0 -96 L -45.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -21.0 -96 L -45.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 45.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 45.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -31.0 -22 Q -31.0 -8 -47.0 -8 L -67.0 -8 Q -71.0 -20 -53.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -33.0 -12 L -67.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 31.0 -22 Q 31.0 -8 47.0 -8 L 67.0 -8 Q 71.0 -20 53.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 33.0 -12 L 67.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 65.0 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="75.0" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 84.0 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -184 L -115.5 -224 L -129.5 -268" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -184 L -115.5 -224 L -129.5 -268" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-129.5" cy="-268" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -184 L 115.5 -224 L 129.5 -268" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -184 L 115.5 -224 L 129.5 -268" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129.5" cy="-268" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></g></g></g><g transform="rotate(-4 118 200)"><rect x="78" y="186" width="80" height="26" rx="13" fill="#FFFDF8" stroke="#2547B5" stroke-width="2.6"/><text x="118" y="204" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="12" font-weight="800" fill="#2547B5">Nem doeu!</text></g><rect x="18" y="226" width="144" height="58" rx="12" fill="#2547B5" transform="translate(3 3)"/><rect x="18" y="226" width="144" height="58" rx="12" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><text x="42" y="254" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="15" font-weight="800" fill="#2547B5">3,2</text><text x="42" y="270" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="8" font-weight="700" fill="#E24A15" letter-spacing="1">KM</text><text x="90" y="254" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="15" font-weight="800" fill="#2547B5">24:10</text><text x="90" y="270" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="8" font-weight="700" fill="#E24A15" letter-spacing="1">TEMPO</text><text x="138" y="254" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="15" font-weight="800" fill="#2547B5">7'33"</text><text x="138" y="270" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="8" font-weight="700" fill="#E24A15" letter-spacing="1">PACE</text></svg></div>
+</div>
+</div>
+</section>
+
+<!-- 6. Para quem é -->
+<section class="estreita">
+<div class="wrap">
+<p class="eyebrow">Para quem é</p>
+<div class="who">
+<div class="sticker"><h3>É pra você se:</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Já correu, sentiu dor na canela, no joelho ou no tornozelo, e&nbsp;parou.</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Corre sozinho, no chute, e tem medo de se&nbsp;machucar.</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Quer um plano simples no celular, sem pagar mensalidade.</li>
+</ul></div>
+<div class="sticker"><h3>Não é pra você se:</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#EE3B2E" stroke="#2547B5" stroke-width="2"/><path d="M8 8 l8 8 M16 8 l-8 8" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/></svg>Já corre meia maratona e quer melhorar o seu&nbsp;tempo.</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#EE3B2E" stroke="#2547B5" stroke-width="2"/><path d="M8 8 l8 8 M16 8 l-8 8" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/></svg>Está com uma lesão agora. Nesse caso, primeiro o médico. Depois a gente corre&nbsp;junto.</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#EE3B2E" stroke="#2547B5" stroke-width="2"/><path d="M8 8 l8 8 M16 8 l-8 8" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/></svg>Procura um treinador para conversar todo&nbsp;dia.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<!-- 7. Oferta -->
+<section class="bg-laranja center estreita" id="oferta">
+<div class="wrap">
+<h2>Um pagamento. <span class="k">Zero&nbsp;mensalidade.</span></h2>
+<div class="offer sticker" >
+<svg class="offer-art" viewBox="-20 0 840 334" role="img" aria-label="Quatro personagens se exercitando: a Maratonista se alongando, o Sonhador fazendo polichinelo, o Corredor trotando no lugar e o Joelho agachando" xmlns="http://www.w3.org/2000/svg"><g class="alonga"><g transform="translate(105 318) scale(0.8 0.8)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -14 -96 L -30 -16" stroke="#2547B5" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14 -96 L -30 -16" stroke="#B9784E" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 30 -16" stroke="#2547B5" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 30 -16" stroke="#B9784E" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -44 -22 Q -44 -8 -28 -8 L -8 -8 Q -4 -20 -22 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -42 -12 L -8 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 16 -22 Q 16 -8 32 -8 L 52 -8 Q 56 -20 38 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 18 -12 L 52 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -34 -120 L 34 -120 L 36 -90 L 4 -90 L 0 -100 L -4 -90 L -36 -90 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-30" y="-170" width="60" height="56" rx="16" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -10 -156 l 0 10 M 10 -156 l 0 10 M -10 -136 l 0 10 M 10 -136 l 0 10" stroke="#2547B5" stroke-width="3" stroke-linecap="round" opacity="0.55"/><rect x="-38" y="-204" width="76" height="42" rx="18" fill="#22B35E" stroke="#2547B5" stroke-width="4"/><path d="M -38 -184 L -66 -224 L -74 -268" stroke="#2547B5" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -38 -184 L -66 -224 L -74 -268" stroke="#B9784E" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-74" cy="-268" r="10" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M 38 -184 L 66 -224 L 74 -268" stroke="#2547B5" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 38 -184 L 66 -224 L 74 -268" stroke="#B9784E" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="-268" r="10" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -32 -206 L -22 -176 L -12 -206" fill="none" stroke="#EE3B2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 -206 L 22 -176 L 32 -206" fill="none" stroke="#2F6BEA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -10 -206 L 0 -168 L 10 -206" fill="none" stroke="#FF6B2C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-22" cy="-168" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="-22" cy="-168" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><circle cx="22" cy="-168" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="22" cy="-168" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><circle cx="0" cy="-160" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="0" cy="-160" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><g class="cab"><path d="M 30 -280 Q 78 -284 70 -232 Q 66 -250 44 -262 Z" fill="#6B3A1E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-240" r="50" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -49 -248 C -46 -302, 46 -302, 49 -248 C 36 -272, -30 -274, -49 -248 Z" fill="#6B3A1E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#F6DD2B" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><g transform="translate(0 0)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></g><g class="pj"><g class="pj-a"><g transform="translate(300 318) scale(0.84 0.84)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -21.0 -96 L -45.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -21.0 -96 L -45.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 45.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 45.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -31.0 -22 Q -31.0 -8 -47.0 -8 L -67.0 -8 Q -71.0 -20 -53.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -33.0 -12 L -67.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 31.0 -22 Q 31.0 -8 47.0 -8 L 67.0 -8 Q 71.0 -20 53.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 33.0 -12 L 67.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 65.0 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="75.0" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 84.0 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -184 L -115.5 -224 L -129.5 -268" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -184 L -115.5 -224 L -129.5 -268" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-129.5" cy="-268" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -184 L 115.5 -224 L 129.5 -268" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -184 L 115.5 -224 L 129.5 -268" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129.5" cy="-268" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></g></g><g class="pj-b"><g transform="translate(300 318) scale(0.84 0.84)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -21.0 -96 L -22.5 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -21.0 -96 L -22.5 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 22.5 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 22.5 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36.5 -22 Q -36.5 -8 -20.5 -8 L -0.5 -8 Q 3.5 -20 -14.5 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -34.5 -12 L -0.5 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 8.5 -22 Q 8.5 -8 24.5 -8 L 44.5 -8 Q 48.5 -20 30.5 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 10.5 -12 L 44.5 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 42.5 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="52.5" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 61.5 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -180 L -87.5 -140 L -87.5 -112" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -180 L -87.5 -140 L -87.5 -112" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-87.5" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -180 L 87.5 -140 L 87.5 -112" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -180 L 87.5 -140 L 87.5 -112" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="87.5" cy="-112" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -12 -224 Q 0 -212 12 -224" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></g></g></g></g></g><g class="trote"><g transform="translate(505 318) scale(0.8 0.8)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -8 -96 L -34 -58 L -64 -46" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#2547B5" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10 -96 L 38 -60 L 28 -16" stroke="#F2BE96" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -52 Q -50 -38 -66 -38 L -86 -38 Q -90 -50 -72 -54 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -52 -42 L -86 -42" stroke="#FF6B2C" stroke-width="4"/><path d="M 14 -22 Q 14 -8 30 -8 L 50 -8 Q 54 -20 36 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 16 -12 L 50 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -180 L -60 -152 L -48 -124" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-124" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -36 -118 L 36 -118 L 38 -86 L 4 -86 L 0 -96 L -4 -86 L -38 -86 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-202" width="80" height="90" rx="30" fill="#F6DD2B" stroke="#2547B5" stroke-width="4"/><rect x="-18" y="-172" width="36" height="26" rx="5" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -10 -162 L 10 -162 M -10 -155 L 4 -155" stroke="#2547B5" stroke-width="2.6" stroke-linecap="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#2547B5" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 -180 L 60 -158 L 80 -184" stroke="#F6DD2B" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="-184" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><circle cx="0" cy="-240" r="50" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -49 -252 C -46 -300, 46 -300, 49 -252 C 34 -270, -34 -270, -49 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g><g transform="translate(505 318) scale(0.8)"><g transform="rotate(-10 38 -60)"><rect x="21" y="-67" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="32" y="-66" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g><g transform="rotate(60 38 -60)"><rect x="21" y="-67" width="34" height="14" rx="6" fill="#F7D3A8" stroke="#2547B5" stroke-width="2.6"/><rect x="32" y="-66" width="12" height="12" rx="2" fill="#FFF1DC" stroke="#2547B5" stroke-width="1.6"/></g></g></g><g class="agacha"><g transform="translate(700 318) scale(0.85)"><g class="balanca"><ellipse cx="0" cy="0" rx="60" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -42 -262 L 22 -262 L 32 -170 L -30 -162 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -48 -272 L 28 -272 L 26 -236 L -46 -236 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -24 -140 L 28 -146 L 22 -40 L -18 -40 Z" fill="#F2BE96" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -18 -44 L 22 -44 L 22 -30 L -18 -30 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="3"/><path d="M -30 -30 Q -32 0 -10 0 L 56 0 Q 70 -4 64 -18 Q 54 -30 26 -34 L -22 -34 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -28 -8 L 62 -8" stroke="#FF6B2C" stroke-width="5"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -50 -160 L -86 -180 L -98 -216" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-98" cy="-216" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#2547B5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 52 -160 L 88 -184 L 98 -220" stroke="#F2BE96" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="-220" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><circle cx="2" cy="-152" r="56" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><ellipse cx="2" cy="-184" rx="22" ry="10" fill="#FFD9BD"/><g transform="translate(2 -146) scale(0.92) translate(0 232)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></g><g class="flutua"><rect x="30" y="40" width="14" height="8" rx="2" fill="#F6DD2B" stroke="#2547B5" stroke-width="2" transform="rotate(20 30 40)"/><rect x="760" y="40" width="14" height="8" rx="2" fill="#FF6B2C" stroke="#2547B5" stroke-width="2" transform="rotate(-30 760 40)"/><rect x="200" y="20" width="14" height="8" rx="2" fill="#22B35E" stroke="#2547B5" stroke-width="2" transform="rotate(45 200 20)"/><rect x="420" y="30" width="14" height="8" rx="2" fill="#F6DD2B" stroke="#2547B5" stroke-width="2" transform="rotate(-10 420 30)"/><rect x="600" y="12" width="14" height="8" rx="2" fill="#22B35E" stroke="#2547B5" stroke-width="2" transform="rotate(0 600 12)"/></g></svg>
+<h3>O que você leva</h3>
+<ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Plano dia a dia do sofá aos 5K, montado pra&nbsp;você</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Semáforo da dor com check-in depois de cada&nbsp;treino</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Treino guiado pela voz do&nbsp;Joelho</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Acesso vitalício no&nbsp;celular</li>
+</ul>
+<h3 class="h-bonus">+ 4 bônus<br>já dentro do&nbsp;app</h3>
+<ul class="bonus-list">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fortalecimento de 10&nbsp;minutos, 2&nbsp;vezes por&nbsp;semana</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Técnica de corrida explicada em 1&nbsp;minuto</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Guia da sua primeira prova de&nbsp;5K</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22B35E" stroke="#2547B5" stroke-width="2"/><path d="M7 12.5 l3 3 l7 -7" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Moldura pra postar seus treinos nos&nbsp;Stories</li>
+</ul>
+<div class="price"><span class="cur">R$</span><span class="val">47</span></div>
+<p class="price-note">Pagamento único<br>Acesso vitalício</p>
+<p class="anchor">Menos que um terço de um mês de&nbsp;assessoria.</p>
+<a class="btn alt pulso" href="https://pay.cakto.com.br/yxjvbna">Quero correr sem doer</a>
+<p class="seal" style="color:#2547B5;text-align:center"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 L30 7 V16 C30 24 24 30 17 32 C10 30 4 24 4 16 V7 Z" fill="#FFE14A" stroke="#2547B5" stroke-width="2.5"/><path d="M11 17 l4 4 l8 -8" fill="none" stroke="#2547B5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>7 dias de garantia.<br>Não gostou, devolvemos&nbsp;tudo.</p>
+</div>
+</div>
+</section>
+
+<!-- 8. Perguntas -->
+<section class="estreita">
+<div class="wrap">
+<h2 class="center">Perguntas</h2>
+<div class="faq">
+<details><summary>Preciso baixar alguma coisa?</summary><p>Não. O app abre no navegador do celular, e você pode salvar na tela inicial como um&nbsp;app.</p></details>
+<details><summary>Nunca corri. Serve pra mim?</summary><p>Serve. O plano começa caminhando e vai alternando com corrida aos poucos, no seu&nbsp;ritmo.</p></details>
+<details><summary>Preciso de relógio?</summary><p>Não, só do celular. Pra saber se o ritmo tá certo, o app usa o teste da fala: se dá pra conversar correndo, tá no&nbsp;ponto.</p></details>
+<details><summary>E se eu sentir dor?</summary><p>É pra isso que existe o semáforo. Você conta onde doeu e quanto, e o app ajusta o treino. Dor forte faz o app pausar e indicar um&nbsp;profissional.</p></details>
+<details><summary>É mensalidade?</summary><p>Não. Você paga uma vez e o acesso é&nbsp;vitalício.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e devolvemos&nbsp;tudo.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 9. Fechamento -->
+<section class="bg-amarelo center">
+<div class="wrap">
+<h2>Seu corpo não pediu pra parar. <span class="k">Pediu um plano&nbsp;melhor.</span></h2>
+<svg class="end-art" viewBox="0 0 860 420" role="img" aria-label="A Maratonista lá na frente dos 42K faz joinha para o Sonhador, que está na largada rumo aos 5K" xmlns="http://www.w3.org/2000/svg"><path d="M 20 396 L 840 396" stroke="#2547B5" stroke-width="6" stroke-dasharray="14 10"/><g transform="translate(190 392) scale(0.92 0.92)"><ellipse cx="0" cy="0" rx="74" ry="11" fill="#2547B5" opacity="0.16"/><path d="M -21.0 -96 L -45.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -21.0 -96 L -45.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 45.0 -16" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.0 -96 L 45.0 -16" stroke="#F2BE96" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -31.0 -22 Q -31.0 -8 -47.0 -8 L -67.0 -8 Q -71.0 -20 -53.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -33.0 -12 L -67.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 31.0 -22 Q 31.0 -8 47.0 -8 L 67.0 -8 Q 71.0 -20 53.0 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 33.0 -12 L 67.0 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 65.0 -14 l 14 -14" stroke="#2547B5" stroke-width="2.6"/><rect x="75.0" y="-42" width="18" height="13" rx="3" fill="#F6DD2B" stroke="#2547B5" stroke-width="2.6" transform="rotate(-20 84.0 -36)"/><path d="M -58 -116 L 58 -116 L 60 -84 L 4 -84 L 0 -94 L -4 -84 L -60 -84 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -44 -204 C -60 -196, -84 -150, -76 -124 C -66 -96, 66 -96, 76 -124 C 84 -150, 60 -196, 44 -204 Q 0 -214 -44 -204 Z" fill="#FF6B2C" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -46 -146 Q 0 -120 46 -146" stroke="#2547B5" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/><ellipse cx="0" cy="-128" rx="4" ry="5" fill="#2547B5" opacity="0.45"/><path d="M -47.5 -184 L -115.5 -224 L -129.5 -268" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -47.5 -184 L -115.5 -224 L -129.5 -268" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-129.5" cy="-268" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M 47.5 -184 L 115.5 -224 L 129.5 -268" stroke="#2547B5" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 47.5 -184 L 115.5 -224 L 129.5 -268" stroke="#FF6B2C" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129.5" cy="-268" r="10" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><g class="cab"><g transform="translate(0 -6) scale(1.08)"><circle cx="0" cy="-232" r="52" fill="#F2BE96" stroke="#2547B5" stroke-width="4"/><path d="M -46 -252 C -40 -296, 40 -296, 46 -252 C 30 -266, 16 -258, 6 -270 C -6 -258, -28 -268, -46 -252 Z" fill="#8A4B24" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 8)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><path d="M -22 -238 Q -15 -247 -8 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g></g><g transform="translate(640 392) scale(0.98 0.98)"><ellipse cx="0" cy="0" rx="54" ry="9" fill="#2547B5" opacity="0.16"/><path d="M -14 -96 L -15 -16" stroke="#2547B5" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14 -96 L -15 -16" stroke="#B9784E" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 15 -16" stroke="#2547B5" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 -96 L 15 -16" stroke="#B9784E" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -29 -22 Q -29 -8 -13 -8 L 7 -8 Q 11 -20 -7 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -27 -12 L 7 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M 1 -22 Q 1 -8 17 -8 L 37 -8 Q 41 -20 23 -24 Z" fill="#FFFDF8" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M 3 -12 L 37 -12" stroke="#FF6B2C" stroke-width="4"/><path d="M -34 -120 L 34 -120 L 36 -90 L 4 -90 L 0 -100 L -4 -90 L -36 -90 Z" fill="#2F6BEA" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><rect x="-30" y="-170" width="60" height="56" rx="16" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -10 -156 l 0 10 M 10 -156 l 0 10 M -10 -136 l 0 10 M 10 -136 l 0 10" stroke="#2547B5" stroke-width="3" stroke-linecap="round" opacity="0.55"/><rect x="-38" y="-204" width="76" height="42" rx="18" fill="#22B35E" stroke="#2547B5" stroke-width="4"/><path d="M -38 -180 L -50 -140 L -50 -112" stroke="#2547B5" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -38 -180 L -50 -140 L -50 -112" stroke="#B9784E" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-50" cy="-112" r="10" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M 38 -180 L 72 -170 L 76 -220" stroke="#2547B5" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 38 -180 L 72 -170 L 76 -220" stroke="#B9784E" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="-220" r="10" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><rect x="71" y="-250" width="10" height="22" rx="5" fill="#B9784E" stroke="#2547B5" stroke-width="3.2"/><path d="M -32 -206 L -22 -176 L -12 -206" fill="none" stroke="#EE3B2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 -206 L 22 -176 L 32 -206" fill="none" stroke="#2F6BEA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -10 -206 L 0 -168 L 10 -206" fill="none" stroke="#FF6B2C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-22" cy="-168" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="-22" cy="-168" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><circle cx="22" cy="-168" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="22" cy="-168" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><circle cx="0" cy="-160" r="11" fill="#F6C431" stroke="#2547B5" stroke-width="3.2"/><circle cx="0" cy="-160" r="4.5" fill="none" stroke="#D99A12" stroke-width="2"/><g class="cab"><path d="M 30 -280 Q 78 -284 70 -232 Q 66 -250 44 -262 Z" fill="#6B3A1E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-240" r="50" fill="#B9784E" stroke="#2547B5" stroke-width="4"/><path d="M -49 -248 C -46 -302, 46 -302, 49 -248 C 36 -272, -30 -274, -49 -248 Z" fill="#6B3A1E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><path d="M -49 -258 Q 0 -280 49 -258 L 48 -246 Q 0 -266 -48 -246 Z" fill="#F6DD2B" stroke="#2547B5" stroke-width="3.4" stroke-linejoin="round"/><g transform="translate(0 0)"><circle cx="-28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><circle cx="28" cy="-224" r="8" fill="rgba(232,96,80,0.38)"/><ellipse cx="-15" cy="-240" rx="5.4" ry="7" fill="#2547B5"/><circle cx="-13.2" cy="-242.5" r="2" fill="#fff"/><path d="M 8 -238 Q 15 -247 22 -238" stroke="#2547B5" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M -15 -224 Q 0 -204 15 -224 Z" fill="#2547B5" stroke="#2547B5" stroke-width="3" stroke-linejoin="round"/><path d="M -10 -222 L 10 -222" stroke="#fff" stroke-width="4"/></g></g></g><path d="M 780 392 L 780 150" stroke="#2547B5" stroke-width="7" stroke-linecap="round"/><path d="M 780 150 L 850 170 L 780 190 Z" fill="#22B35E" stroke="#2547B5" stroke-width="4" stroke-linejoin="round"/><text x="796" y="230" font-family="Sora, Arial, sans-serif" font-size="30" font-weight="800" fill="#2547B5">5K</text></svg>
+<a class="btn alt" href="#oferta">Quero correr sem doer</a>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p class="note">O Correr Sem Doer é um app de orientação de treino e não substitui avaliação médica. Antes de começar, faça um check-up. Sentiu dor forte, pare e procure um&nbsp;profissional.</p>
+<nav aria-label="Links legais"><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade</a><a href="/reembolso/">Reembolso</a></nav>
+</div>
+</footer>
+<script>
+(function(){
+  var v=document.getElementById('vj'); if(!v) return;
+  var bt=document.querySelector('.vsom'), comSom=false, visivel=false;
+  function tocar(){
+    if(comSom){ v.play().catch(function(){}); return; }
+    v.muted=false;
+    v.play().then(function(){ comSom=true; bt.hidden=true; v.controls=true; })
+      .catch(function(){ v.muted=true; bt.hidden=false; v.play().catch(function(){}); });
+  }
+  function ligarSom(e){
+    if(e) e.preventDefault();
+    comSom=true; bt.hidden=true; v.muted=false; v.currentTime=0; v.controls=true; v.play().catch(function(){});
+  }
+  bt.addEventListener('click',ligarSom);
+  v.addEventListener('click',function(e){ if(!comSom) ligarSom(e); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(x){ visivel=x.isIntersecting; if(visivel) tocar(); else if(!v.paused) v.pause(); });
+    },{threshold:0.55}).observe(v);
+  } else { v.controls=true; }
+})();
+</script>
+<script>
+(function(){
+  var pista=document.querySelector('.pista'); if(!pista) return;
+  var corredor=pista.querySelector('.pista-corredor');
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pedido=false;
+  function mover(){
+    pedido=false;
+    var r=pista.getBoundingClientRect(), vh=window.innerHeight;
+    var p=(vh*0.95-r.top)/(vh*0.65); p=Math.max(0,Math.min(1,p));
+    if(reduz) p=1;
+    var max=pista.clientWidth-corredor.offsetWidth-56;
+    corredor.style.transform='translateX('+(p*max)+'px)';
+  }
+  function agendar(){ if(!pedido){ pedido=true; requestAnimationFrame(mover); } }
+  window.addEventListener('scroll',agendar,{passive:true});
+  window.addEventListener('resize',agendar);
+  mover();
+})();
+</script>
+</body>
+</html>

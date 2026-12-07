@@ -1,0 +1,16 @@
+.tc-trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 38px 18px;margin:26px -38px 0;width:calc(100% + 76px);scrollbar-width:none}
+.tc-trilho::-webkit-scrollbar{display:none}
+.tc-card{flex:0 0 86%;scroll-snap-align:center;background:var(--branco);border:3px solid var(--azul);border-radius:22px;box-shadow:5px 5px 0 var(--azul);padding:16px 14px 18px}
+.tc-card h3{font-size:17px;margin:0 0 12px}
+.tc-par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc-box{position:relative;background:#FFF3C4;border-radius:16px;padding:8px 6px 2px;border:2.5px solid var(--azul)}
+.tc-fig.no .tc-box{background:#FFE3D6}
+.tc-box svg{width:100%;height:auto;display:block}
+.tc-marca{position:absolute;top:-10px;right:-8px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;border:2.5px solid var(--azul)}
+.tc-fig.no .tc-marca{background:#E5402A}
+.tc-fig.ok .tc-marca{background:#22B35E}
+.tc-lab{margin:8px 0 0;font-size:13px;font-weight:800;line-height:1.2}
+.tc-fig.no .tc-lab{color:#C42B0A}
+.tc-frase{margin:12px 0 0;font-size:14px;line-height:1.35}
+.tc-card{transition:none;transform-origin:50% 55%;will-change:transform,opacity;backface-visibility:hidden}
+.tc-trilho{padding-top:18px;padding-bottom:22px}

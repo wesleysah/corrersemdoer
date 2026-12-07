@@ -1,0 +1,207 @@
+# Correr Sem Doer: contexto do projeto
+
+Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o que foi feito até 07/12/2026 nas conversas com o Claude (app, página de vendas, vídeos, regras de marca e decisões de negócio).
+
+## 1. O produto
+
+- **Correr Sem Doer:** app de treino de corrida (PWA, app web) para quem quer correr 5K sem dor no joelho. É vendido pela **Cakto** e a página de vendas fica em **corrersemdoer.com.br**.
+- **Empresa:** J D T DE SA LTDA, CNPJ 28.273.051/0001-06.
+- **Mascote: o Joelho.** Ele fala no ouvido durante o treino, com a voz **Luciano** do ElevenLabs (voice_id `FOhTvAmqIK234DPck9zT`).
+- **Oferta:** o app traz o plano 5K, a voz do Joelho, o semáforo da dor, o fortalecimento e a evolução. Vêm junto 3 bônus:
+  - técnica de corrida, o bônus mais valioso;
+  - guia da primeira prova de 5K;
+  - moldura para os Stories.
+- **Preço:** de R$ 79 por **R$ 47**. Pagamento único, sem mensalidade.
+- **Extras vendidos dentro do app:**
+  - "Do 5K aos 10K";
+  - "Acesso para um amigo" / "Corra com alguém".
+  - Os IDs desses produtos na Cakto estão em `CSD_EXTRAS_PROD`, em `api/_base.php`.
+- **Acesso:**
+  - Válido por **1 ano** a partir da compra.
+  - Quem comprou até 07/12/2026 (3 compradores, sendo 1 teste) tem acesso sem prazo.
+  - Isso aparece **só** nos termos e no FAQ ("Tem mensalidade?"). Não destacar em publicidade.
+  - **Nunca usar "vitalício".**
+- **Situação em 07/12/2026:**
+  - As vendas ainda não começaram de verdade.
+  - O produto está em validação: um link aberto de convite foi enviado a uns 20 profissionais e pode circular.
+
+## 2. Regras de marca e estética (valem para tudo)
+
+- **Fonte:** **Sora** em tudo: app, site, vídeos e cartões de preço.
+- **Cores:**
+  - azul `#2547B5`
+  - creme `#FBF8F0`
+  - laranja `#E24A15`
+  - amarelo `#F6DD2B` (claro: `#FFE14A`)
+  - verde `#22B35E`
+  - areia `#F2E8D5`
+- **Logo:**
+  - "correr" em cima e "sem doer" embaixo em amarelo.
+  - Sempre com o balão **"nem doeu!"** em cima, na posição oficial.
+  - Só as cores mudam conforme o fundo.
+- **Textos:**
+  - Sempre equilibrados em **2 linhas**. Nunca uma linha só de ponta a ponta, e nunca 3 linhas quando cabe em 2.
+  - Usar `<br>` ou spans com `white-space:nowrap` para travar as quebras, inclusive no iPhone.
+- **Composição:**
+  - Tudo **centralizado**, arejado, premium.
+  - Elementos menores e mais respiro nas bordas, pouco texto, sem repetições, mais visual e movimento.
+- **Vídeos de anúncio:**
+  - **sem legenda**;
+  - logo pequeno no topo;
+  - fechamento só com a logomarca.
+- **Público:** só mobile. A página de vendas é pensada só para celular.
+
+## 3. Repositório e publicação
+
+- **Repositório:** `wesleysah/corrersemdoer`, branch `main`.
+- **Deploy:**
+  - Cada push publica sozinho no **Hostinger** (deploy automático pelo Git).
+  - O dono autoriza publicar direto no oficial.
+- **CDN do Hostinger:**
+  - Ligado, e pode segurar a versão antiga.
+  - Depois de publicar, se a mudança não aparecer, limpe o cache pelo conector Hostinger: `hosting_cache_clear` com `domain: corrersemdoer.com.br` e `scope: all`.
+- **Marcadores de versão:**
+  - Atualize `/versao.txt` e `/app/versao.txt` (ex.: `date +%s`) em todo publish.
+  - Para conferir, abra `https://corrersemdoer.com.br/versao.txt`.
+- **`.htaccess` da raiz:**
+  - manda `no-cache` em html/txt;
+  - redireciona o domínio antigo `corrersemdoer.dablioagencia.com`;
+  - bloqueia `api/_base.php`, scripts `.py`, arquivos `.md` e a pasta `producao/`.
+- **Dados dos compradores:** ficam no servidor, **fora** do repositório, em `../../csd-dados` (lista, segredo, logs). Nunca versionar.
+- **Ferramentas:** não há minificador de JS instalado.
+
+### Estrutura
+
+| Caminho | O que é |
+|---|---|
+| `index.html` | Página de vendas (mobile) |
+| `app/index.php` | Porta do app: bloqueia robôs de IA, valida convite/demonstração, login por e-mail da compra |
+| `app/index.html` | O app inteiro (vanilla JS, uma página) |
+| `app/manifest.php` | Manifesto do convite (ícone na tela inicial já abre com convite) |
+| `api/_base.php` | Constantes e funções: convite, demo, cookies, lista de compradores, extras |
+| `api/cakto.php` | Webhook da Cakto: compra libera, reembolso/chargeback tira |
+| `api/liberar.php` | Liberação manual (cortesia/teste) com chave |
+| `api/status.php` | Diagnóstico de acesso |
+| `api/amigo.php` | Extra "Corra com alguém": libera o app para 1 e-mail de amigo |
+| `comecar/` (`gen_comecar.py`) | Página pós-compra (como instalar o app) |
+| `termos/`, `privacidade/`, `reembolso/` (`gen_legais.py`) | Páginas legais. Edite o `.py` e o `.html` juntos |
+| `video/app/`, `video/tec/`, `video/joelho-explica.mp4` | Vídeos usados no site e no app |
+| `robots.txt` | Bloqueia robôs de IA e `/app/`, `/api/` |
+| `producao/` | Scripts e áudios usados para gerar os vídeos (bloqueado na web) |
+
+## 4. O app: como funciona e o que já foi resolvido
+
+- **Acesso:**
+  - Por cookie do e-mail da compra (`csd`).
+  - Ou pelo link de convite `/app/?convite=CODIGO`, que guarda o cookie `csdc` e entra sem login. O código está só em hash (`CSD_CONVITE_HASH`).
+  - `csd_entrega_app` injeta `window.CSD_EXTRAS`, que inclui `ref`, o código de quem indica.
+- **Bloqueio de IA:**
+  - `csd_robo_ia()` em `api/_base.php` detecta ChatGPT, Claude, Perplexity, Manus, curl, headless etc. pelo user-agent e responde 403 com a tela "Conteúdo protegido".
+  - Não pega agentes que usam um Chrome real, nem prints.
+- **Fim da demonstração (pronto, DESLIGADO):**
+  - Para ligar, preencha `CSD_DEMO_FIM` em `api/_base.php` com `'AAAA-MM-DD'` (meia-noite de Fortaleza).
+  - A partir dessa data, quem entra pelo convite vê "Sua demonstração terminou" e o botão "Quero o meu", que leva a `CSD_DEMO_LINK` (página de vendas com `utm_source=demo`; pode virar o link do checkout).
+  - Quem tem cookie de compra continua entrando.
+  - O dono pensa em encerrar a demo depois de 1 a 2 meses, a partir de dez/2026. Ele ainda vai decidir a data e o destino do botão.
+- **Direitos:**
+  - "© 2026 Correr Sem Doer. Todos os direitos reservados." aparece no rodapé do app, do site e das telas de bloqueio.
+  - Há um comentário de copyright no topo do script.
+  - A cláusula 8 dos termos proíbe cópia, engenharia reversa e obras derivadas, inclusive com IA.
+- **iPhone com a tela bloqueada:**
+  - O iOS suspende JS e áudio, então a voz parava. Solução: **modo bolso**.
+    - Botão branco "Escurecer tela" no treino.
+    - Tela preta com wake lock e um vídeo mudo de fallback para manter a tela acesa.
+    - Toques ignorados; segurar para voltar.
+  - Funções: `entraBolso`, `saiBolso`, `armaBolso`, `acorda`, `dorme`, `NS_SRC`.
+  - O fortalecimento **não** usa modo bolso (`PL.tipo==='forca'`).
+  - O Android tem limitação parecida depois de uns 5 minutos, e o modo bolso cobre.
+- **Volume:** voz e bips passam por `saida()`, com ganho de 2.3 seguido de compressor limitador. O pico do bip é 0.5.
+- **Navegação:**
+  - Cada tela entra no histórico (`go()` faz `pushState`).
+  - O gesto de voltar do iPhone chama `voltaUnico()`, com dedupe de 900 ms.
+  - Isso evita voltar duas telas ou cair na tela "Hoje".
+- **Aba Técnica:** vídeos errado x certo com a voz do Joelho, em `video/tec/ID.mp4?v=2` (fundo creme, sem moldura), com botão de play e o texto mantido.
+- **Indique um amigo:**
+  - Cartão grande igual ao do treino, primeiro em Extras e terceiro em Hoje.
+  - O amigo ganha **15% de desconto**: R$ 39,95 em vez de R$ 47.
+  - A mensagem pronta leva o link com `utm_source=convite&utm_medium=app&utm_campaign=indique&utm_content=<ref>`.
+  - **PENDENTE:** o dono vai criar a oferta de R$ 39,95 na Cakto e mandar o link. Preencha `CONVITE.link` em `app/index.html` (por volta da linha 420); hoje o botão está inativo.
+  - O desconto fica **só dentro do app**, nunca no site, para o tráfego pago não comprar barato.
+  - Sugestão já dada: deixar essa oferta fora do checkout padrão. Também foi pensado um order bump de R$ 20.
+- **Primeiro acesso (onboarding):**
+  - Tudo centralizado (`body[data-tela="ob"]`) e a boas-vindas cabe na tela com o botão visível.
+  - PAR-Q com 7 perguntas curtas, texto em cima e Sim/Não embaixo.
+- **Rodapé:** "© 2026 Correr Sem Doer. Todos os direitos reservados. / Este app não substitui avaliação médica." Não usar "versão de teste" nem "Plano em revisão por profissional".
+- **Outros recursos já feitos:**
+  - Jornada (estrada com marcos).
+  - Evolução com anel e gráfico.
+  - Stories com moldura e balão "Nem doeu!".
+  - Aviso da chave de silencioso do iPhone.
+  - Exercício avulso.
+
+## 5. Página de vendas (index.html)
+
+- **Topo:** logo oficial com o balão, iPhone animado e botão na base da tela.
+- **Seções:**
+  - telas reais do app;
+  - vídeo do Joelho dentro do iPhone;
+  - pilha de cards arrastável;
+  - semáforo com celulares pulsando.
+- **Bônus:** técnica em destaque, com 6 comparações certo x errado.
+- **Oferta:**
+  - selo de tempo limitado;
+  - de R$ 79 por R$ 47;
+  - "Pagamento único, sem mensalidade";
+  - bloco de preço com bastante respiro e o 47 grande;
+  - itens da lista travados em 2 linhas.
+- **Checkout:** a página repassa as UTMs do anúncio para o checkout da Cakto. O pixel da Meta está configurado.
+
+## 6. Vídeos (tudo em `producao/`)
+
+**Pipeline:**
+- HTML/CSS animado.
+- Captura de frames com Playwright (Chrome em `/usr/bin/google-chrome`).
+- `ffmpeg` (H.264, 30 fps).
+- Narração do Joelho no ElevenLabs: flow `JiDtqb9uFePW65oOrsFj`, voz Luciano. O dono baixa os áudios e manda.
+- Efeitos sonoros e fechamento também do ElevenLabs.
+
+**Vídeos finais (`producao/videos/`):**
+- `correr-sem-doer-video-1.mp4` e `correr-sem-doer-video-2-preco.mp4`: anúncios motion mostrando o app por dentro num iPhone, com narração. O 2 termina no cartão de preço.
+- `tecnica-joelho-reels.mp4`: Reels do bônus de técnica, **aprovado**. Detalhes:
+  - Vertical 1080×1920, fundo alternando azul e laranja (azul predominante), logo pequeno no topo.
+  - Quadros com 2 bonequinhos lado a lado, errado x certo, com explicação de 2 linhas embaixo. Os quadros pulsam de leve.
+  - Narração pausada, com efeitos "tadã".
+  - Fechamento só com a logomarca e o selo "bônus" (ele diz "eu te ensino tudo isso lá no app, e é só um bônus").
+  - Gemido inicial trocado por um mais sutil.
+- `tecnica-feed.mp4` e `topo-pagina-animado.mp4`: versões de apoio (feed e topo da página).
+- Os clipes errado x certo da aba Técnica do app estão em `video/tec/`.
+
+**Scripts:**
+- `producao/mot2/`: Reels da técnica.
+  - `gera.py` gera os frames; `grava.py` grava, com as variáveis `FAIXA`, `OUTDIR` e `FUNDO`.
+  - `tempo.py` + `tempo.json` dão a marcação de tempo; `som.py` e `musica.py` fazem a mixagem.
+  - Os áudios estão em `mot2/aud/`.
+- `producao/mot/`: versão anterior.
+- `producao/anim/`: anúncios motion do app (cenas, captura, áudio).
+- `producao/tec/`: clipes da aba Técnica.
+- `producao/ob/`: página de vendas e onboarding.
+- `producao/sb/`: storyboards.
+- `producao/trk/`: rastreio de movimento.
+- `producao/tools/`: utilitários.
+- `producao/vozes/`: narrações.
+
+**Atenção aos scripts:** eles foram escritos para o ambiente da sessão (`/home/claude/...`), então ajuste os caminhos antes de rodar. Os frames (centenas de MB) não foram versionados.
+
+## 7. Pendências e cuidados
+
+1. **Link da oferta de R$ 39,95 (Indique um amigo):** quando o dono mandar, preencha `CONVITE.link` e publique.
+2. **Fim da demonstração:** quando o dono decidir, preencha `CSD_DEMO_FIM` e, se ele quiser, troque `CSD_DEMO_LINK` pelo checkout.
+3. **Termos de 1 ano:** recomendado deixar isso claro também na descrição do checkout da Cakto (CDC).
+4. **Convite:** o código de convite libera o app sem login e já circulou. Se precisar cortar antes, troque o `CSD_CONVITE_HASH` ou ligue a data da demo.
+5. **Depois de cada publish:** confira o `versao.txt` e limpe o cache do Hostinger se precisar.
+
+## 8. Como o dono gosta de trabalhar
+
+- **Idioma e tom:** português, direto, objetivo, sem elogios nem enrolação. Aponte erros com honestidade.
+- **Publicação:** ele aprova publicar direto. Testa no próprio iPhone e manda prints.
+- **Ao mudar layout:** respeite as regras da seção 2 (2 linhas, centralizado, respiro, Sora).

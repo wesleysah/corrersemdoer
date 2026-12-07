@@ -3,6 +3,8 @@ RewriteCond %{HTTP_HOST} ^corrersemdoer\.dablioagencia\.com$ [NC]
 RewriteRule ^(.*)$ https://corrersemdoer.com.br/$1 [R=301,L]
 RewriteRule ^api/_base\.php$ - [F,L]
 RewriteRule ^gen_comecar\.py$ - [F,L]
+RewriteRule \.(py|md)$ - [F,L]
+RewriteRule ^producao(/|$) - [F,L]
 
 # Páginas e marcadores sempre revalidados (evita o CDN mostrar versão antiga depois de publicar)
 <IfModule mod_headers.c>
