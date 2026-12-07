@@ -939,7 +939,7 @@ T.evolucao = function(){
   h+='<h2 class="h2 mt32">Histórico</h2><div class="mt8">';
   if(!S.hist.length) h+='<p class="small mt8">Seus treinos aparecem aqui.</p>';
   [...S.hist].reverse().slice(0,5).forEach(x=>{ const dt=new Date(x.ts); h+='<div class="hist"><i class="'+(x.tipo==='forca'?'forca':x.cor)+'"></i><div><b>'+esc(x.titulo)+'</b><span class="small">'+(x.tipo==='forca'?'Fortalecimento':(x.dor?'Doeu: '+esc(x.dor.onde)+', '+x.dor.nivel:'Sem dor'))+'</span></div><span class="when">'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'; });
-  h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer · versão de teste<br>Este app não substitui avaliação médica.</p></div>';
+  h+='</div><div class="card mt32"><h3 class="h3">Ajustes</h3><button class="btn sec mt16" data-act="abreInstalar">Colocar o app na tela do celular</button><button class="btn sec" data-act="mudarDias">Mudar dias de treino</button><button class="btn sec" data-act="recomecar">Recomeçar do zero</button></div><p class="vers">Correr Sem Doer<br>Este app não substitui avaliação médica.</p></div>';
   return h+nav('evolucao');
 };
 /* ---------- Extras ---------- */
