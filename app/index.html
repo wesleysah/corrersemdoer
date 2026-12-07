@@ -357,7 +357,8 @@ input[type=file]{display:none}
 #bolso .bc{font-weight:800;font-size:64px;color:#8a8a8a;letter-spacing:-.04em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
 #bolso .anel{width:76px;height:76px;margin-top:34px}
 #bolso .bd{font-size:13.5px;color:#4d4d4d;margin-top:12px;line-height:1.4}
-.pbolso{font-size:13px;line-height:1.4;opacity:.85;text-align:center;margin:14px auto 0;max-width:280px}
+.pbolso{font-size:13px;line-height:1.4;opacity:.85;text-align:center;margin:12px auto 0}
+.pbolso span{display:block;white-space:nowrap}
 .player .bolsobtn{margin-top:12px;width:100%;font-size:15px;padding:12px 10px}
 </style>
 </head>
@@ -1065,7 +1066,7 @@ T.player = function(){
   h+=(pl.tipo==='corrida'?'<p class="pnext">'+proxTxt+'</p>':'<p class="pnext"></p>')+'<div class="pctl">';
   if(sg.open) h+='<button class="btn verde" data-act="cheguei">Terminei os '+(sg.dez?'10':'5')+' km</button>';
   else h+='<button class="btn sec" data-act="pausa">'+(pl.pausado?'Continuar':'Pausar')+'</button><button class="btn sec" data-act="pular">Pular trecho</button>';
-  h+='</div><button class="btn sec bolsobtn" data-act="bolso">Escurecer tela</button><p class="pbolso">Pode guardar no bolso,<br>só não bloqueia a tela.</p>';
+  h+='</div><button class="btn sec bolsobtn" data-act="bolso">Escurecer tela</button><p class="pbolso"><span>Pode guardar no bolso,</span><span>só não bloqueia a tela.</span></p>';
   return h+'</div>';
 };
 
