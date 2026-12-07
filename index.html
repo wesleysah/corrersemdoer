@@ -449,6 +449,11 @@ footer .note{font-size:12.5px}
 .fk-tela video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .fk-moldura{position:relative;display:block;width:100%;height:auto;pointer-events:none}
 .flick-item img:not(.fk-moldura){filter:none}
+
+/* logo oficial: proporções medidas da marca */
+.lgo{position:relative;padding-top:1.02em}
+.lgo .bal{position:absolute;top:0;left:50%;margin:0;font-size:.34em;width:7.26em;height:2.95em;padding:0 0 .08em;display:flex;align-items:center;justify-content:center;transform:translateX(calc(-50% - .49em)) rotate(-2.5deg);border:3px solid var(--azul);border-radius:999px;letter-spacing:-.03em;line-height:1}
+.lgo .bal:after{content:"";position:absolute;background:#FFFDF8;left:46%;margin-left:-.34em;bottom:-.5em;width:.7em;height:.7em;border-right:3px solid var(--azul);border-bottom:3px solid var(--azul);transform:rotate(45deg)}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1696725875376718');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1696725875376718&ev=PageView&noscript=1" alt=""></noscript>
@@ -464,7 +469,7 @@ footer .note{font-size:12.5px}
 <section class="bg-amarelo center">
 <div class="wrap">
 <h2>Aperta o play.<br><span class="k">O Joelho&nbsp;explica.</span></h2>
-<div class="tel-video"><div class="tel-tela" style="left:4.95%;top:2.04%;width:90.42%;height:96.05%"><video id="vj" src="video/joelho-explica.mp4" poster="video/joelho-explica-capa.jpg" playsinline muted preload="metadata" aria-label="Vídeo: o Joelho mostra como o app funciona por dentro"></video></div><img class="tel-moldura" src="img/app/moldura-iphone.webp" width="496" height="1000" alt="" aria-hidden="true"><button class="vsom" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Toque pra ouvir</button></div>
+<div class="tel-video"><div class="tel-tela" style="left:4.95%;top:2.04%;width:90.42%;height:96.05%"><video id="vj" loop autoplay src="video/joelho-explica.mp4" poster="video/joelho-explica-capa.jpg" playsinline muted preload="metadata" aria-label="Vídeo: o Joelho mostra como o app funciona por dentro"></video></div><img class="tel-moldura" src="img/app/moldura-iphone.webp" width="496" height="1000" alt="" aria-hidden="true"><button class="vsom" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Toque pra ouvir</button></div>
 </div>
 </section>
 
@@ -553,23 +558,18 @@ footer .note{font-size:12.5px}
 (function(){
   var v=document.getElementById('vj'); if(!v) return;
   var bt=document.querySelector('.vsom'), comSom=false, visivel=false;
-  function tocar(){
-    if(comSom){ v.play().catch(function(){}); return; }
-    v.muted=false;
-    v.play().then(function(){ comSom=true; bt.hidden=true; v.controls=true; })
-      .catch(function(){ v.muted=true; bt.hidden=false; v.play().catch(function(){}); });
-  }
+  function tocar(){ v.play().catch(function(){}); }
   function ligarSom(e){
     if(e) e.preventDefault();
-    comSom=true; bt.hidden=true; v.muted=false; v.currentTime=0; v.controls=true; v.play().catch(function(){});
+    comSom=!comSom; v.muted=!comSom; v.play().catch(function(){});
   }
-  bt.addEventListener('click',ligarSom);
-  v.addEventListener('click',function(e){ if(!comSom) ligarSom(e); });
+  if(bt) bt.remove();
+  v.addEventListener('click',ligarSom);
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
       es.forEach(function(x){ visivel=x.isIntersecting; if(visivel) tocar(); else if(!v.paused) v.pause(); });
     },{threshold:0.55}).observe(v);
-  } else { v.controls=true; }
+  } else { tocar(); }
 })();
 </script>
 <script>
