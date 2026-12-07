@@ -462,6 +462,12 @@ footer .note{font-size:12.5px}
 .hero-cel{width:min(48vw,calc((100svh - 350px) * .496),205px);margin:clamp(14px,3svh,26px) auto clamp(18px,3.5svh,30px)}
 .som-btn{display:inline-flex;align-items:center;gap:8px;margin:18px auto 0;padding:10px 20px;border:2.5px solid var(--azul);border-radius:999px;background:var(--creme);color:var(--azul);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
 .tel-moldura{pointer-events:none}
+
+/* semáforo: os dois celulares pulsam de leve */
+@keyframes pulsaCel{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.03) translateY(-4px)}}
+.duo .cel{animation:pulsaCel 2.6s ease-in-out infinite;transform-origin:50% 85%}
+.duo figure:nth-child(2) .cel{animation-delay:-1.3s}
+@media (prefers-reduced-motion:reduce){.duo .cel{animation:none}}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1696725875376718');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1696725875376718&ev=PageView&noscript=1" alt=""></noscript>
