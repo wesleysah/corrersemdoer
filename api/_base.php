@@ -5,6 +5,16 @@ define('CSD_PRODUTO', '3bb3e75a-755e-4db8-80bb-3b6059a90e47');
 define('CSD_WEBHOOK_HASH', '9772e202b36ce444e343f09c51022faede2f3ced7ce8738b0ee65826dce2789e');
 // Link de convite (app sem bloqueio para testes). Para cancelar todos os convites, troque este hash.
 define('CSD_CONVITE_HASH', '011f92d043a19d8ecd5e6536f3f28d7d69cc8a399d70c82fada8a347aa92ec81');
+// Demonstração pelo link de convite. Data de fim no formato 'AAAA-MM-DD' (vazio = sem fim).
+define('CSD_DEMO_FIM', '');
+define('CSD_DEMO_LINK', '/?utm_source=demo&utm_medium=app&utm_campaign=fim_demo');
+function csd_demo_acabou() { return CSD_DEMO_FIM !== '' && time() >= strtotime(CSD_DEMO_FIM . ' 00:00:00 America/Fortaleza'); }
+// Robôs e agentes de IA que leem páginas (ChatGPT, Claude, Manus, Perplexity etc.).
+function csd_robo_ia() {
+  $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+  if ($ua === '') return true;
+  return (bool)preg_match('/GPTBot|ChatGPT|OAI-SearchBot|OpenAI|Claude|anthropic|Perplexity|Manus|Google-Extended|GoogleOther|Gemini|CCBot|Bytespider|meta-externalagent|FacebookBot|Applebot-Extended|cohere|Diffbot|YouBot|DuckAssistBot|MistralAI|PetalBot|Amazonbot|python-requests|python-httpx|aiohttp|axios|node-fetch|undici|Go-http-client|curl|Wget|HeadlessChrome|Playwright|Puppeteer|Scrapy/i', $ua);
+}
 function csd_convite_ok($c) { $c = (string)$c; return $c !== '' && strlen($c) < 80 && hash_equals(CSD_CONVITE_HASH, hash('sha256', $c)); }
 if (!is_dir(CSD_DADOS)) { @mkdir(CSD_DADOS, 0700, true); }
 function csd_segredo() {
