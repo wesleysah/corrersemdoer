@@ -675,7 +675,7 @@ function bolsoEl(){
 function entraBolso(){ clearTimeout(bolsoT); if(!PL || PL.fim) return; const b=bolsoEl(); bolsoOn=true; b.classList.add('on'); atualizaBolso(); }
 function escondeBolso(){ clearTimeout(bolsoT); bolsoOn=false; const b=document.getElementById('bolso'); if(b) b.classList.remove('on'); }
 function saiBolso(){ escondeBolso(); armaBolso(); }
-function armaBolso(){ clearTimeout(bolsoT); if(!PL || PL.fim || PL.pausado || tela!=='player') return; bolsoT=setTimeout(entraBolso, BOLSO_ESPERA); }
+function armaBolso(){ clearTimeout(bolsoT); if(!PL || PL.fim || PL.pausado || PL.tipo==='forca' || tela!=='player') return; bolsoT=setTimeout(entraBolso, BOLSO_ESPERA); }
 function atualizaBolso(){
   if(!bolsoOn || !PL || PL.fim) return;
   const el=decorrido(), sg=PL.segs[PL.i]; if(!sg) return;
@@ -1073,7 +1073,7 @@ T.player = function(){
   h+=(pl.tipo==='corrida'?'<p class="pnext">'+proxTxt+'</p>':'<p class="pnext"></p>')+'<div class="pctl">';
   if(sg.open) h+='<button class="btn verde" data-act="cheguei">Terminei os '+(sg.dez?'10':'5')+' km</button>';
   else h+='<button class="btn sec" data-act="pausa">'+(pl.pausado?'Continuar':'Pausar')+'</button><button class="btn sec" data-act="pular">Pular trecho</button>';
-  h+='</div><button class="btn sec bolsobtn" data-act="bolso">Escurecer tela</button><p class="pbolso"><span>Pode guardar no bolso,</span><span>só não bloqueia a tela.</span></p>';
+  h+='</div>'+(pl.tipo==='forca' ? '' : '<button class="btn sec bolsobtn" data-act="bolso">Escurecer tela</button><p class="pbolso"><span>Pode guardar no bolso,</span><span>só não bloqueia a tela.</span></p>');
   return h+'</div>';
 };
 
