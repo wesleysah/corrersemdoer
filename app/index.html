@@ -885,7 +885,7 @@ T.plano = function(){
   ov+='<div class="jlarg" style="left:50%;top:'+(ini.y-22)+'px">Largada</div>';
   const pct=Math.round(Math.min(1,(S.week*3+S.sess)/(N*3))*100);
   let h='<div class="scr jorn">'+topo()+'<p class="eyebrow">Sua jornada</p><h1 class="h1">Rumo aos '+metaTxt()+'</h1><p class="sub">Semana '+Math.min(S.week+1,N)+' de '+N+' · '+pct+'% do caminho</p>'
-    +'<div class="jornada" style="height:'+H+'px">'+svg+ov+'</div><p class="vers">Plano em revisão por profissional de Educação Física.</p></div>';
+    +'<div class="jornada" style="height:'+H+'px">'+svg+ov+'</div></div>';
   setTimeout(()=>{ const a=document.getElementById('jAtual'); if(a && tela==='plano' && !P.rolou){ P.rolou=1; a.scrollIntoView({block:'center'}); } },0);
   return h+nav('plano');
 };
