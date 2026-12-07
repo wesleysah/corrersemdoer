@@ -83,6 +83,8 @@ function csd_extras_app($k) {
     'amigo' => csd_tem_extra($l, $k, 'amigo'),
     'amigoEmail' => (string)($l[$k]['amigo_m'] ?? ''),
     'podeConvidar' => true,
+    // Código de indicação de quem compartilha (vai no link do convite como utm_content).
+    'ref' => strtoupper(substr(hash('sha256', 'csd-ref|' . $k), 0, 6)),
   ];
 }
 function csd_mascara($email) {

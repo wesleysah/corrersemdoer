@@ -367,6 +367,13 @@ input[type=file]{display:none}
 .tvplay{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:3px solid var(--azul);background:var(--branco);color:var(--azul);box-shadow:4px 5px 0 var(--azul);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,transform .2s}
 .tvplay svg{width:34px;height:34px;margin-left:4px}
 .tecvid.tocando .tvplay{opacity:0;transform:scale(.8);pointer-events:none}
+
+/* Indique um amigo */
+.card.convite{text-align:center;background:#FFF4B8}
+.card.convite .cv-ico{width:64px;height:64px;margin:0 auto 8px}
+.card.convite .cv-ico svg{width:100%;height:100%}
+.card.convite .ln{display:block}
+.btn.off{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -398,6 +405,8 @@ let TOTAL_SEM = PLANO.length;
 const EXTRAS = Object.assign({'10k':false, amigo:false, amigoEmail:'', podeConvidar:false}, window.CSD_EXTRAS||{});
 /* Links de compra avulsa dos extras na Cakto. Vazio = mostra "em breve". */
 const CHK = {'10k':'https://pay.cakto.com.br/6864tq8', amigo:'https://pay.cakto.com.br/ivo9xj4'};
+/* Indique um amigo: oferta de R$ 39,95 (15% off), só por convite. Vazio = botão inativo até a oferta existir na Cakto. */
+const CONVITE = {link:'', preco:'39,95', de:'47'};
 function eh10(){ return S && S.plano==='10k'; }
 function usaPlano(){ PLANO = eh10() ? PLANO10 : PLANO5; TOTAL_SEM = PLANO.length; }
 function metaTxt(){ return eh10() ? '10K' : '5K'; }
@@ -825,6 +834,7 @@ T.hoje = function(){
   h+='<button class="btn azul mt16" data-act="verForca">Começar fortalecimento</button>'+avisoSom()+'';
   h+='</div>';
   h+='</div>';
+  h+=cardConvite();
   return h+nav('hoje');
 };
 
@@ -937,6 +947,20 @@ function botaoCompra(x, txt){
 function msgAmigo(email){
   return 'Te dei um acesso ao Correr Sem Doer, o app que leva a gente do zero aos 5 km sem dor! Entra em https://corrersemdoer.com.br/app e digita '+(email?'este e-mail: '+email:'o seu e-mail')+'. Bora correr junto?';
 }
+function cardConvite(){
+  const ok=!!CONVITE.link;
+  return '<div class="card convite"><div class="cv-ico">'+ART.joelho+'</div><h3 class="h3">Indique um amigo</h3><p class="small mt8"><span class="ln">Ele ganha 15% de desconto</span><span class="ln">pra correr com você.</span></p>'
+    +'<button class="btn mt16'+(ok?'':' off')+'" data-act="convidar"'+(ok?'':' disabled')+'>Mandar convite</button>'+(ok?'':'<p class="small mt8 center" style="opacity:.7">Disponível em breve</p>')+'</div>';
+}
+function enviaConvite(){
+  if(!CONVITE.link) return;
+  const cod=EXTRAS.ref||'APP';
+  const url=CONVITE.link+(CONVITE.link.includes('?')?'&':'?')+'utm_source=convite&utm_medium=app&utm_campaign=indique&utm_content='+encodeURIComponent(cod);
+  const txt='Tô usando o Correr Sem Doer, um app que me leva do zero aos 5K sem dor, com o Joelho falando no meu ouvido em cada treino. 🏃\n\nCom o meu convite você ganha 15% de desconto: de R$ '+CONVITE.de+' por R$ '+CONVITE.preco+'.\n\n👉 '+url;
+  if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); return; }
+  try{ navigator.clipboard.writeText(txt); }catch(e){}
+  modal('<h2 class="h2">Convite copiado!</h2><p class="sub">Cole no WhatsApp ou onde quiser mandar.</p><button class="btn mt20" data-act="fecha">Beleza</button>');
+}
 T.extras = function(){
   let h='<div class="scr">'+topo()+'<p class="eyebrow">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
   // 10K
@@ -968,6 +992,7 @@ T.extras = function(){
   }
   h+='</div>';
   h+='<p class="small center mt24">Dúvida? Chama no Instagram <b>@correrSemDoer</b></p>';
+  h+=cardConvite();
   return h+'</div>'+nav('extras');
 };
 
@@ -1303,6 +1328,7 @@ A.iniciarEx=el=>{ const letra=S.forcaN%2===0?'A':'B', e=FORCA[letra].ex[+el.data
   iniciaPlayer({titulo:'Fortalecimento '+letra, nomeEx:e.n, desc:'', segs, dur:110, letra, avulso:true},'forca'); };
 A.pausa=()=>{ if(!PL) return; if(PL.pausado){ PL.pausaTot+=Date.now()-PL.pausado; PL.pausado=0; fala('continua'); acorda(); } else { PL.pausado=Date.now(); fala('pausado'); } render(); armaBolso(); };
 A.bolso=()=>{ entraBolso(); };
+A.convidar=()=>{ enviaConvite(); };
 A.tecPlay=()=>{ const v=document.getElementById('tv'); if(!v) return; const box=v.parentNode;
   if(!v.dataset.ok){ v.dataset.ok=1;
     v.addEventListener('ended',()=>{ box.classList.remove('tocando'); try{ v.currentTime=0; }catch(e){} });
