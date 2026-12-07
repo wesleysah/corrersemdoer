@@ -64,7 +64,7 @@ pagina('termos', 'Termos de uso', f'''
 <h2>7. Funcionamento</h2>
 <p>O app precisa de internet para abrir e é atualizado com frequência. Podemos melhorar, mudar ou tirar funções para manter o produto funcionando bem, sem reduzir o que foi oferecido na compra. Falhas técnicas podem acontecer; se algo não funcionar, fale com a gente.</p>
 <h2>8. Direitos autorais</h2>
-<p>Textos, treinos, áudios, ilustrações, personagens e a marca Correr Sem Doer pertencem à {EMPRESA}. Não é permitido copiar, revender ou distribuir o conteúdo.</p>
+<p>Textos, treinos, áudios, ilustrações, personagens e a marca Correr Sem Doer pertencem à {EMPRESA}. Não é permitido copiar, revender ou distribuir o conteúdo, nem reproduzir, imitar, fazer engenharia reversa ou criar obras derivadas do app, de seu código, estrutura, metodologia ou design, por qualquer meio, inclusive com ferramentas de inteligência artificial. O acesso é pessoal e intransferível. Violações estão sujeitas às medidas previstas na Lei 9.610/98 (direitos autorais) e na Lei 9.609/98 (software).</p>
 <h2>9. Mudanças nestes termos</h2>
 <p>Podemos atualizar estes termos. A data no topo mostra a última versão. Mudanças importantes serão avisadas por e-mail.</p>
 <h2>10. Foro</h2>
