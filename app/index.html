@@ -358,7 +358,7 @@ input[type=file]{display:none}
 #bolso .anel{width:76px;height:76px;margin-top:34px}
 #bolso .bd{font-size:13.5px;color:#4d4d4d;margin-top:12px;line-height:1.4}
 .pbolso{font-size:13px;line-height:1.4;opacity:.85;text-align:center;margin:14px auto 0;max-width:280px}
-.pbolso button{display:inline-block;margin-top:8px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;font-weight:800;font-size:13px;padding:6px 14px;cursor:pointer}
+.player .bolsobtn{margin-top:12px;width:100%;font-size:15px;padding:12px 10px}
 </style>
 </head>
 <body>
@@ -584,11 +584,17 @@ function ultimaAtividade(){ return S.hist.length ? S.hist[S.hist.length-1].ts : 
 /* ---------- Áudio e voz ---------- */
 let AC=null, vozPt=null, metroT=null, metroBpm=0;
 function audio(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} }
-function bip(f, d, quando){ if(!AC) return; const t=(quando||AC.currentTime); const o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.35,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+0.02); }
+/* Saída mais alta para a voz e os bips (para vencer a música): ganho + limitador, sem distorcer. */
+let SAIDA=null;
+function saida(){ if(!AC) return null; if(SAIDA) return SAIDA;
+  try{ const lim=AC.createDynamicsCompressor(); lim.threshold.value=-10; lim.knee.value=2; lim.ratio.value=16; lim.attack.value=0.002; lim.release.value=0.2;
+    const g=AC.createGain(); g.gain.value=2.3; g.connect(lim); lim.connect(AC.destination); SAIDA=g; }catch(e){ SAIDA=AC.destination; }
+  return SAIDA; }
+function bip(f, d, quando){ if(!AC) return; const t=(quando||AC.currentTime); const o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.5,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(saida()||AC.destination); o.start(t); o.stop(t+d+0.02); }
 function vib(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 function pegaVoz(){ try{ const vs=speechSynthesis.getVoices(); vozPt = vs.find(v=>/pt[-_]BR/i.test(v.lang)) || vs.find(v=>/^pt/i.test(v.lang)) || null; }catch(e){} }
 if('speechSynthesis' in window){ pegaVoz(); speechSynthesis.onvoiceschanged=pegaVoz; }
-function falaTxt(t){ try{ if(!t || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; if(vozPt) u.voice=vozPt; u.rate=1.05; speechSynthesis.speak(u); }catch(e){} }
+function falaTxt(t){ try{ if(!t || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; if(vozPt) u.voice=vozPt; u.rate=1.05; u.volume=1; speechSynthesis.speak(u); }catch(e){} }
 /* Voz do Joelho: falas gravadas (ElevenLabs, voz Luciano) em audio/<id>.mp3. A voz do celular fica só de reserva. */
 const VOZ_TXT={
   boas:'Oi! Eu sou o Joelho. Vou te levar até os cinco quilômetros sem dor.',
@@ -618,7 +624,7 @@ function fala(id, fila){
     const agora=AC.currentTime; let ini=agora+0.02;
     if(fila && vozFim>agora) ini=vozFim+0.35;
     else if(vozFonte){ try{ vozFonte.stop(); }catch(e){} }
-    const s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); s.start(ini);
+    const s=AC.createBufferSource(); s.buffer=b; s.connect(saida()||AC.destination); s.start(ini);
     vozFonte=s; vozFim=ini+b.duration;
   }catch(e){ falaTxt(vozTxt(id)); }
 }
@@ -1059,7 +1065,7 @@ T.player = function(){
   h+=(pl.tipo==='corrida'?'<p class="pnext">'+proxTxt+'</p>':'<p class="pnext"></p>')+'<div class="pctl">';
   if(sg.open) h+='<button class="btn verde" data-act="cheguei">Terminei os '+(sg.dez?'10':'5')+' km</button>';
   else h+='<button class="btn sec" data-act="pausa">'+(pl.pausado?'Continuar':'Pausar')+'</button><button class="btn sec" data-act="pular">Pular trecho</button>';
-  h+='</div><p class="pbolso">Pode guardar no bolso,<br>só não bloqueia a tela.<br><button data-act="bolso">Escurecer agora</button></p>';
+  h+='</div><button class="btn sec bolsobtn" data-act="bolso">Escurecer tela</button><p class="pbolso">Pode guardar no bolso,<br>só não bloqueia a tela.</p>';
   return h+'</div>';
 };
 
