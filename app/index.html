@@ -360,6 +360,13 @@ input[type=file]{display:none}
 .pbolso{font-size:13px;line-height:1.4;opacity:.85;text-align:center;margin:12px auto 0}
 .pbolso span{display:block;white-space:nowrap}
 .player .bolsobtn{margin-top:12px;width:100%;font-size:15px;padding:12px 10px}
+
+/* Vídeo da técnica (errado x certo, com o Joelho) */
+.tecvid{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;border:3px solid var(--azul);box-shadow:5px 6px 0 var(--azul);margin-top:4px;background:var(--azul)}
+.tecvid video{width:100%;height:100%;display:block;object-fit:cover}
+.tvplay{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:3px solid var(--azul);background:var(--branco);color:var(--azul);box-shadow:4px 5px 0 var(--azul);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,transform .2s}
+.tvplay svg{width:34px;height:34px;margin-left:4px}
+.tecvid.tocando .tvplay{opacity:0;transform:scale(.8);pointer-events:none}
 </style>
 </head>
 <body>
@@ -860,7 +867,7 @@ T.tecnica = function(){
 };
 T.tecItem = function(){
   const t=TEC.find(x=>x.id===P.id);
-  let h='<div class="scr">'+topo(true)+art('tec_'+t.id)+'<h1 class="h1 mt16 center">'+t.t+'</h1><p class="sub center">'+t.s+'</p><div class="card mt20"><ul style="margin:0;padding-left:20px;display:grid;gap:10px">'+t.b.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
+  let h='<div class="scr">'+topo(true)+'<div class="tecvid"><video id="tv" src="/video/tec/'+t.id+'.mp4" poster="/video/tec/'+t.id+'.jpg" playsinline preload="metadata"></video><button class="tvplay" data-act="tecPlay" aria-label="Ver o vídeo"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>'+'<h1 class="h1 mt16 center">'+t.t+'</h1><p class="sub center">'+t.s+'</p><div class="card mt20"><ul style="margin:0;padding-left:20px;display:grid;gap:10px">'+t.b.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
   if(t.metro) h+='<div class="card"><h3 class="h3">Ouça a batida</h3><p class="small mt8">Toque para ouvir. No treino, ligue a batida na tela do cronômetro.</p><div class="row mt16">'+[150,160,170].map(b=>'<button class="btn '+(metroBpm===b?'':'sec')+'" style="padding:12px 0;font-size:16px" data-act="metroDemo" data-v="'+b+'">'+b+'</button>').join('')+'</div></div>';
   return h+'<button class="btn sec mt24" data-act="tab" data-t="tecnica">Voltar</button></div>'+nav('tecnica');
 };
@@ -1283,6 +1290,13 @@ A.iniciarEx=el=>{ const letra=S.forcaN%2===0?'A':'B', e=FORCA[letra].ex[+el.data
   iniciaPlayer({titulo:'Fortalecimento '+letra, nomeEx:e.n, desc:'', segs, dur:110, letra, avulso:true},'forca'); };
 A.pausa=()=>{ if(!PL) return; if(PL.pausado){ PL.pausaTot+=Date.now()-PL.pausado; PL.pausado=0; fala('continua'); acorda(); } else { PL.pausado=Date.now(); fala('pausado'); } render(); armaBolso(); };
 A.bolso=()=>{ entraBolso(); };
+A.tecPlay=()=>{ const v=document.getElementById('tv'); if(!v) return; const box=v.parentNode;
+  if(!v.dataset.ok){ v.dataset.ok=1;
+    v.addEventListener('ended',()=>{ box.classList.remove('tocando'); try{ v.currentTime=0; }catch(e){} });
+    v.addEventListener('pause',()=>box.classList.remove('tocando'));
+    v.addEventListener('click',()=>{ if(!v.paused) v.pause(); }); }
+  try{ if(AC && AC.state==='running'){} }catch(e){}
+  box.classList.add('tocando'); const pr=v.play(); if(pr && pr.catch) pr.catch(()=>box.classList.remove('tocando')); };
 A.pular=()=>{ if(!PL) return; const sg=PL.segs[PL.i]; const el=decorrido(); if(sg.t==='corre') PL.runSec+=Math.min(sg.s, el-PL.segIni); PL.segIni=el; PL.i++; PL.ultBip=-1; if(PL.i>=PL.segs.length){ terminaPlayer(true); return; } anuncia(PL.segs[PL.i]); render(); };
 A.cheguei=()=>{ if(!PL) return; const el=decorrido(); PL.runSec+=el-PL.segIni; PL.segIni=el; PL.i++; anuncia(PL.segs[PL.i]); render(); };
 A.sair=()=>{ modal('<h2 class="h2">Encerrar o treino?</h2><p class="sub">Tudo bem parar. Você ainda me conta se doeu.</p><button class="btn mt20" data-act="fecha">Continuar treinando</button><button class="btn sec" data-act="encerra">Encerrar agora</button>'); };
