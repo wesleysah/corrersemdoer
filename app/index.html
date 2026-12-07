@@ -867,7 +867,7 @@ T.tecnica = function(){
 };
 T.tecItem = function(){
   const t=TEC.find(x=>x.id===P.id);
-  let h='<div class="scr">'+topo(true)+'<div class="tecvid"><video id="tv" src="/video/tec/'+t.id+'.mp4" poster="/video/tec/'+t.id+'.jpg" playsinline preload="metadata"></video><button class="tvplay" data-act="tecPlay" aria-label="Ver o vídeo"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>'+'<h1 class="h1 mt16 center">'+t.t+'</h1><p class="sub center">'+t.s+'</p><div class="card mt20"><ul style="margin:0;padding-left:20px;display:grid;gap:10px">'+t.b.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
+  let h='<div class="scr">'+topo(true)+'<div class="tecvid"><video id="tv" src="/video/tec/'+t.id+'.mp4?v=2" poster="/video/tec/'+t.id+'.jpg?v=2" playsinline preload="metadata"></video><button class="tvplay" data-act="tecPlay" aria-label="Ver o vídeo"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>'+'<h1 class="h1 mt16 center">'+t.t+'</h1><p class="sub center">'+t.s+'</p><div class="card mt20"><ul style="margin:0;padding-left:20px;display:grid;gap:10px">'+t.b.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
   if(t.metro) h+='<div class="card"><h3 class="h3">Ouça a batida</h3><p class="small mt8">Toque para ouvir. No treino, ligue a batida na tela do cronômetro.</p><div class="row mt16">'+[150,160,170].map(b=>'<button class="btn '+(metroBpm===b?'':'sec')+'" style="padding:12px 0;font-size:16px" data-act="metroDemo" data-v="'+b+'">'+b+'</button>').join('')+'</div></div>';
   return h+'<button class="btn sec mt24" data-act="tab" data-t="tecnica">Voltar</button></div>'+nav('tecnica');
 };
