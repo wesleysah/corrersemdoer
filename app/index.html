@@ -529,10 +529,16 @@ let tela = S.ok ? 'hoje' : 'ob', P = {}, OB = {passo:0, nome:'', perfil:'', nive
 const SEM_VOLTA=['player','checkin','resultado','forcaFim','ob'];
 let PILHA=[];
 function go(t, params){
-  if(t!==tela && !SEM_VOLTA.includes(tela)) PILHA.push({tela, P});
-  if(['resultado','forcaFim','player'].includes(t)) PILHA=[];
+  let empilhou=false;
+  if(t!==tela && !SEM_VOLTA.includes(tela)){ PILHA.push({tela, P}); empilhou=true; }
+  if(['resultado','forcaFim','player'].includes(t)){ PILHA=[]; empilhou=false; }
   if(PILHA.length>30) PILHA.shift();
-  tela=t; P=params||{}; render(); window.scrollTo(0,0); armaVolta(); }
+  tela=t; P=params||{}; render(); window.scrollTo(0,0);
+  /* Cada tela vira uma entrada no histórico: o gesto de voltar do iPhone mostra a tela anterior de verdade. */
+  if(empilhou){ try{ history.pushState({csd:1, t}, ''); }catch(e){} }
+  armaVolta(); }
+/* Voltar pelo botão ou pelo gesto do app: passa pelo histórico, igual ao gesto do sistema, para não sair de sincronia. */
+function volta(){ try{ if(!modalEl.innerHTML && PILHA.length && history.state && history.state.csd){ history.back(); return; } }catch(e){} if(voltaUnico()) armaVolta(); }
 function podeVoltar(){
   if(modalEl.innerHTML) return true;
   if(tela==='player') return true;
@@ -578,7 +584,8 @@ try{ history.replaceState({csd:0},''); }catch(e){}
   let x0=0, y0=0, ativo=false, dx=0;
   document.addEventListener('touchstart', e=>{ tocando=true; if(swipeNativo) return; const t=e.touches[0]; if(e.touches.length===1 && t.clientX<28 && podeVoltar()){ ativo=true; x0=t.clientX; y0=t.clientY; dx=0; app.style.transition='none'; } }, {passive:true});
   document.addEventListener('touchmove', e=>{ if(!ativo) return; if(swipeNativo){ ativo=false; app.style.transform=''; return; } const t=e.touches[0]; dx=Math.max(0,t.clientX-x0); if(Math.abs(t.clientY-y0)>60 && dx<30){ ativo=false; app.style.transform=''; return; } app.style.transform='translateX('+(dx*0.6)+'px)'; }, {passive:true});
-  const solta=()=>{ setTimeout(()=>{ tocando=false; }, 400); if(!ativo) return; ativo=false; app.style.transition='transform .18s ease-out'; app.style.transform=''; if(dx>80 && !swipeNativo){ if(voltaUnico()) armaVolta(); } };
+  const solta=()=>{ setTimeout(()=>{ tocando=false; }, 400); if(!ativo) return; ativo=false; app.style.transition='transform .18s ease-out'; app.style.transform='';
+    if(dx>80 && !swipeNativo){ const t0=Date.now(); setTimeout(()=>{ if(ultVolta < t0-100 && !swipeNativo) volta(); }, 350); } };
   document.addEventListener('touchend', solta, {passive:true}); document.addEventListener('touchcancel', solta, {passive:true});
 })();
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1259,7 +1266,7 @@ async function desenhaMoldura(M){
 /* ================= AÇÕES ================= */
 const A = {};
 A.fecha=()=>fecha();
-A.volta=()=>{ voltar(); armaVolta(); };
+A.volta=()=>{ volta(); };
 A.fechaFora=(el,ev)=>{ if(ev.target===el) fecha(); };
 A.tab=el=>{ if(PL) return; metro(0); go(el.dataset.t); };
 A.ouveJoelho=()=>{ audio(); preVoz(['boas']); fala('boas'); };
