@@ -973,7 +973,7 @@ T.extras = function(){
   h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem10?' ok':'')+'">'+(tem10?'Liberado ✓':'Plano extra')+'</span>'+(tem10?'':'<span class="preco"><small>R$ </small>'+PRECO['10k']+'</span>')+'</div>';
   h+='<h2 class="h2 mt12">Do 5K aos 10K</h2><p class="small mt8">Chegou nos 5K? O plano continua. Mais 10 semanas, com a mesma voz do Joelho e o mesmo semáforo da dor, até os seus primeiros 10 km.</p>';
   if(!tem10){
-    h+='<ul><li>3 corridas por semana: 2 médias e 1 longa</li><li>Semana mais leve a cada 4, pro corpo assimilar</li><li>Termina com o dia dos 10K</li><li>Pagamento único, acesso vitalício</li></ul>'+botaoCompra('10k','Quero o plano 10K');
+    h+='<ul><li>3 corridas por semana: 2 médias e 1 longa</li><li>Semana mais leve a cada 4, pro corpo assimilar</li><li>Termina com o dia dos 10K</li><li>Pagamento único, sem mensalidade</li></ul>'+botaoCompra('10k','Quero o plano 10K');
   } else if(eh10()){
     h+='<p class="small mt12"><b>Você está no plano 10K.</b> Semana '+Math.min(S.week+1,TOTAL_SEM)+' de '+TOTAL_SEM+'.</p><button class="btn sec" data-act="tab" data-t="hoje">Ver o treino de hoje</button>';
   } else if(fez5){
@@ -985,7 +985,7 @@ T.extras = function(){
   // Amigo
   const temA=EXTRAS.amigo;
   h+='<div class="card xt"><div class="xt-top"><span class="tag'+(temA?' ok':'')+'">'+(temA?'Liberado ✓':'Acesso extra')+'</span>'+(temA?'':'<span class="preco"><small>R$ </small>'+PRECO.amigo+'</span>')+'</div>';
-  h+='<h2 class="h2 mt12">Corra com alguém</h2><p class="small mt8">Mais um acesso vitalício pra um amigo, namorado ou mãe correr com você. Com alguém do lado, o tênis não volta pra caixa.</p>';
+  h+='<h2 class="h2 mt12">Corra com alguém</h2><p class="small mt8">Mais um acesso pra um amigo, namorado ou mãe correr com você. Com alguém do lado, o tênis não volta pra caixa.</p>';
   if(!temA){
     h+='<ul><li>O app completo pra outra pessoa, com o plano dela</li><li>Você libera digitando o e-mail dela aqui</li><li>Pagamento único, sem mensalidade</li></ul>'+botaoCompra('amigo','Quero dar um acesso');
   } else if(EXTRAS.amigoEmail){
