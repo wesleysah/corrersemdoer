@@ -173,6 +173,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 
 **Vídeos finais (`producao/videos/`):**
 - `correr-sem-doer-video-1.mp4` e `correr-sem-doer-video-2-preco.mp4`: anúncios motion mostrando o app por dentro num iPhone, com narração. O 2 termina no cartão de preço.
+- `correr-sem-doer-video-2-preco-v2.mp4` (59 s) e `correr-sem-doer-video-1-v2.mp4` (55 s, sem preço, fecha com "Toca no botão aqui embaixo e começa hoje"): versões de 08/12/2026 com as telas do app atual. Mostram o modo bolso, o fortalecimento com o exercício, a aba Técnica com a pisada errado x certo (frase nova: "E eu te ensino a pisar certo, pra correr leve sem forçar o joelho") e o semáforo novo. A pausa antes do preço foi encurtada. Scripts: `producao/anim/cap_mov3.py` (captura), `cenas3.py`, `render3.py`, `audio3.py`; falas novas em `producao/anim/voz3/`.
 - `tecnica-joelho-reels.mp4`: Reels do bônus de técnica, **aprovado**. Detalhes:
   - Vertical 1080×1920, fundo alternando azul e laranja (azul predominante), logo pequeno no topo.
   - Quadros com 2 bonequinhos lado a lado, errado x certo, com explicação de 2 linhas embaixo. Os quadros pulsam de leve.
