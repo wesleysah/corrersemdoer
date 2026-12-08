@@ -15,9 +15,11 @@ bol = g(le('voz3/bolso.mp3'), 0.5)[:int(5.6 * SR)]
 pis = g(le('voz3/pisada.mp3'), 0.6)[:int(4.1 * SR)]
 pas = g(le('voz3/passada.mp3'), 0.6)
 cta = g(le('voz3/cta.mp3'), 0.4)
-PAS_T = 9.4                                        # a passada começa aos 9,4 s da cena da técnica
-tecv = np.concatenate([sil(0.3), pis]); tecv = np.pad(tecv, (0, int(PAS_T * SR) - len(tecv)))
-tecv = np.concatenate([tecv, pas]); tecv = np.pad(tecv, (0, max(0, int(D2 * SR) - len(tecv))))[:int(D2 * SR)]
+lev = g(le('voz3/leve.mp3'), 0.6)[:int(2.5 * SR)]
+viu = g(le('voz3/viu.mp3'), 0.6)[:int(1.1 * SR)]
+tecv = np.zeros(int(D2 * SR))
+for t0, a in ((0.3, pis), (4.75, lev), (8.0, pas), (11.9, viu)):   # falas na cena da técnica
+    i = int(t0 * SR); n = min(len(a), len(tecv) - i); tecv[i:i + n] += a[:n]
 bolv = np.concatenate([sil(0.2), bol]); bolv = np.pad(bolv, (0, int(D1 * SR) - len(bolv)))
 ini = np.concatenate([seg(voz, 0, 16.1), bolv, seg(voz, 16.1, 33.5), tecv, seg(voz, 33.5, 46.3)])
 
