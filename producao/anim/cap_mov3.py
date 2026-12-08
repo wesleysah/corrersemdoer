@@ -120,12 +120,15 @@ def tap(pg, e, taps, n, chave, tt, t, box, act):
         pg.evaluate(act); e[chave] = 1
 
 def bolso(pg, t, e, taps, n):
-    TT = 0.9
-    tap(pg, e, taps, n, 'b', TT, t, "()=>window.__box('.bolsobtn')", "()=>{entraBolso(); clearTimeout(bolsoT)}")
-    s = 119 - int(t + 14)
+    TT = 2.5                       # a tela escurece sozinha (sem toque)
+    if t >= TT and not e.get('b'):
+        pg.evaluate("()=>{entraBolso(); clearTimeout(bolsoT); document.getElementById('bolso').style.transition='none'}"); e['b'] = 1
+    if t >= TT:
+        pg.evaluate("o=>{document.getElementById('bolso').style.opacity=o}", min(1, (t - TT) / 0.9))
+    s = 119 - int(t + 10)
     clk = f'{s // 60}:{s % 60:02d}'
-    if t < TT: relogio(pg, t + 14, 119, 15, '')
-    else: pg.evaluate("c=>{const f=document.getElementById('bF'), b=document.getElementById('bC'); if(f) f.textContent='Corre'; if(b) b.textContent=c;}", clk)
+    relogio(pg, t + 10, 119, 11, '')
+    if t >= TT: pg.evaluate("c=>{const f=document.getElementById('bF'), b=document.getElementById('bC'); if(f) f.textContent='Corre'; if(b) b.textContent=c;}", clk)
 
 def forca2(pg, t, e, taps, n):
     TR = 2.6
@@ -150,10 +153,33 @@ def tec(pg, t, e, taps, n):
         pg.evaluate("""async vt=>{const v=document.getElementById('tv'); if(!v) return; if(v.readyState<2) await new Promise(r=>v.addEventListener('loadeddata',r,{once:true}));
             if(Math.abs(v.currentTime-vt)>0.001){ await new Promise(r=>{v.addEventListener('seeked',r,{once:true}); v.currentTime=vt;}); } }""", vt)
 
+def tec2(pg, t, e, taps, n):
+    if not e.get('ini'):
+        pg.evaluate("()=>document.head.insertAdjacentHTML('beforeend', `" + BAND + "`)"); e['ini'] = 1
+        e['Y'] = pg.evaluate("()=>{const b=document.querySelector('[data-id=pisada]'); return b.getBoundingClientRect().top + scrollY - 330}")
+    abre = "(id)=>{go('tecItem',{id}); window.scrollTo(0,0); const b=document.getElementById('band'); b&&b.remove(); const v=document.getElementById('tv'); v.removeAttribute('poster'); v.preload='auto'; v.muted=true; v.parentNode.classList.add('tocando');}"
+    if t < 1.2:
+        q = min(1, max(0, (t - 0.25) / 0.8)); q = q * q * (3 - 2 * q)
+        pg.evaluate('y=>window.scrollTo(0,y)', e['Y'] * q)
+    tap(pg, e, taps, n, 'a', 1.2, t, "()=>window.__box('[data-id=pisada]')", "()=>(" + abre + ")('pisada')")
+    tap(pg, e, taps, n, 'v', 7.0, t, "()=>window.__box('.voltar')", "()=>{go('tecnica'); window.scrollTo(0,0)}")
+    tap(pg, e, taps, n, 'b', 7.6, t, "()=>window.__box('[data-id=passada]')", "()=>(" + abre + ")('passada')")
+    vt = None
+    if 1.2 <= t < 7.0:
+        x = t - 1.4
+        vt = 0.9 if x < 0 else (0.9 + x if x < 2.5 else min(8.2, 4.8 + (x - 2.5)))
+    elif t >= 7.6:
+        x = t - 7.8
+        vt = 0.9 if x < 0 else (0.9 + x if x < 2.5 else min(9.3, 5.3 + (x - 2.5)))
+    if vt is not None:
+        pg.evaluate("""async vt=>{const v=document.getElementById('tv'); if(!v) return; if(v.readyState<2) await new Promise(r=>v.addEventListener('loadeddata',r,{once:true}));
+            if(Math.abs(v.currentTime-vt)>0.001){ await new Promise(r=>{v.addEventListener('seeked',r,{once:true}); v.currentTime=vt;}); } }""", vt)
+
 R2 = "{r:{completo:true,tipo:'corrida',dur:1500,runSec:720,week:3,sess:1,leve:false},out:{cor:'verde'},dor:false,esf:''}"
 CENAS = {
- 'n4': (2.6, "iniciaPlayer(treino(3,1,false),'corrida'); PL.i=PL.segs.findIndex(s=>s.t==='corre'); render(); clearInterval(tick); clearTimeout(bolsoT)", bolso),
+ 'n4': (10.0, "iniciaPlayer(treino(3,1,false),'corrida'); PL.i=PL.segs.findIndex(s=>s.t==='corre'); render(); clearInterval(tick); clearTimeout(bolsoT)", bolso),
  'n7': (5.1, "PL=null; iniciaPlayer(treinoForca('A'),'forca'); PL.i=PL.segs.findIndex(s=>s.t==='ex'); render(); clearInterval(tick)", forca2),
+ 'tec2': (13.8, "PL=null; go('tecnica')", tec2),
  'tec': (4.6, "PL=null; go('tecnica')", tec),
  'c1': (6.8, "iniciaPlayer(treino(3,1,false),'corrida'); PL.i=PL.segs.findIndex(s=>s.t==='corre'); render(); clearInterval(tick)", corre1),
  'c2': (2.9, "PL=null; OB.passo=0; go('ob')", None),
