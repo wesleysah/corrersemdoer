@@ -179,6 +179,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - Técnica em velocidade normal (o dono reprovou a versão acelerada): pisada e passada, errado e depois certo, com a câmera aproximando no vídeo. Falas, sem pausa longa: "E eu te ensino a pisar certo, pra correr leve sem forçar o joelho", "Pisada leve, sem bater o pé no chão", "E passo curto, com o pé pousando embaixo do corpo" e "Viu a diferença?".
   - Pausa antes do preço encurtada (0,9 s).
   - Scripts: `producao/anim/cap_mov3.py` (captura), `cenas4.py`, `render4.py`, `audio4.py`; falas em `producao/anim/voz3/`.
+- `correr-sem-doer-stories-60s-37.mp4` (59 s, para Stories, que cortam em 60 s): igual à versão com preço de R$ 37, sem a cena Evolução/Stories e sem a passada (técnica só com a pisada), acelerada 2,2%. Scripts `cenas5.py`, `render5.py`, `audio5.py`.
 - `tecnica-joelho-reels.mp4`: Reels do bônus de técnica, **aprovado**. Detalhes:
   - Vertical 1080×1920, fundo alternando azul e laranja (azul predominante), logo pequeno no topo.
   - Quadros com 2 bonequinhos lado a lado, errado x certo, com explicação de 2 linhas embaixo. Os quadros pulsam de leve.

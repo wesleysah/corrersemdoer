@@ -50,7 +50,7 @@ def monta(com, out):
         pv = globals().get('PRECO_V')
         v = np.concatenate([ini, seg(voz, 47.2, len(voz) / SR) if pv is None else pv]); dur = P0 + globals().get('PRECO_DUR', 8.6)
     else:
-        v = np.concatenate([ini, sil(0.25), cta]); dur = F0 + 4.0
+        v = np.concatenate([ini, sil(0.25), cta]); dur = F0 + globals().get('FIM_DUR', 4.0)
     v = np.pad(v, (0, max(0, int(dur * SR) - len(v))))[:int(dur * SR)]
     sfx = mix(dur, eventos3(com)); mus = musica(dur)
     e = np.convolve(np.abs(v), np.ones(2205) / 2205, 'same')
