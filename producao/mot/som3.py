@@ -5,7 +5,7 @@ src = open('/home/claude/mot/som.py').read()
 src = src[:src.index("ev = []")]                     # só as funções de som
 exec(src)
 D = json.load(open('/home/claude/mot/dicas.json')); FIM = D['fim']; SP = D['SP']; SK = 2.6
-O = 0.4; DUR = round(O + (FIM - SK) + 9.8, 2)
+O = 0.4; DUR = round(O + (FIM - SK) + 14.8, 2)
 def U(u): return O + u - SK                         # relógio das dicas -> tempo do vídeo
 def Vo(v):                                          # tempo antigo -> tempo do vídeo
     if v < 10.95: return U(v)
