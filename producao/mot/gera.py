@@ -1,6 +1,8 @@
+import re
 """Monta a página do motion da Técnica (9:16) a partir das artes do bonequinho."""
 import json, re, pathlib
 ART = json.load(open('/home/claude/anim/ART_tecnica.json'))
+ART = {k: re.sub(r'dur="([0-9.]+)s"', lambda m: f'dur="{float(m.group(1)) * 1.2:.3f}s"', v) for k, v in ART.items()}   # corrida 20% mais calma
 cards = open('/home/claude/mot/cards.html').read()
 tc = open('/home/claude/mot/tc.css').read()
 
