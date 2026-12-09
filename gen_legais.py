@@ -29,7 +29,7 @@ def pagina(slug, titulo, corpo):
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo} · Correr Sem Doer</title><meta name="theme-color" content="#E24A15">
-<link rel="icon" type="image/png" sizes="192x192" href="/app/icones/icone-192.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header class="topo"><a class="logo" href="/" aria-label="Correr Sem Doer"><b>correr</b><span>sem doer</span></a>
