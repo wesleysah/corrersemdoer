@@ -56,7 +56,7 @@ html,body{{margin:0;width:360px;height:640px;overflow:hidden;font-family:'Sora',
 .tc-card{{background:var(--branco);border:3px solid var(--noite);border-radius:22px;padding:16px 14px 18px;color:var(--azul);font-family:'Sora',Arial,sans-serif}}
 .tc-card h3{{font-size:17px;margin:0 0 12px;text-align:center;letter-spacing:-.03em}}
 .tc-card .tc-frase{{text-align:center}}
-#selo{{position:absolute;z-index:10;left:180px;top:322px;transform:translate(-50%,-50%) rotate(-7deg) scale(0);background:var(--amarelo-claro);color:var(--noite);font-weight:800;font-size:40px;letter-spacing:-.04em;padding:10px 26px 12px;border-radius:18px;border:4px solid var(--noite);box-shadow:6px 7px 0 var(--noite)}}
+#selo{{position:absolute;z-index:10;left:180px;top:256px;transform:translate(-50%,-50%) rotate(-7deg) scale(0);background:var(--amarelo-claro);color:var(--noite);font-weight:800;font-size:40px;letter-spacing:-.04em;padding:10px 26px 12px;border-radius:18px;border:4px solid var(--noite);box-shadow:6px 7px 0 var(--noite)}}
 #flash{{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}}
 </style></head><body>
 <div id="bgO"></div><div id="bgA"></div>
