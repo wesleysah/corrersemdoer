@@ -47,7 +47,8 @@ def eventos3(com_preco):
 
 def monta(com, out):
     if com:
-        v = np.concatenate([ini, seg(voz, 47.2, len(voz) / SR)]); dur = P0 + 8.6
+        pv = globals().get('PRECO_V')
+        v = np.concatenate([ini, seg(voz, 47.2, len(voz) / SR) if pv is None else pv]); dur = P0 + globals().get('PRECO_DUR', 8.6)
     else:
         v = np.concatenate([ini, sil(0.25), cta]); dur = F0 + 4.0
     v = np.pad(v, (0, max(0, int(dur * SR) - len(v))))[:int(dur * SR)]

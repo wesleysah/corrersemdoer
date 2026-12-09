@@ -173,7 +173,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 
 **Vídeos finais (`producao/videos/`):**
 - `correr-sem-doer-video-1.mp4` e `correr-sem-doer-video-2-preco.mp4`: anúncios motion mostrando o app por dentro num iPhone, com narração. O 2 termina no cartão de preço.
-- `correr-sem-doer-video-2-preco-v4.mp4` (74 s) e `correr-sem-doer-video-1-v4.mp4` (70 s, sem preço, fecha com "Toca no botão aqui embaixo e começa hoje"): versões de 08/12/2026 com as telas do app atual.
+- `correr-sem-doer-video-2-preco-37.mp4` (75 s, cartão "De R$ 69 por R$ 37" e fala nova do preço, 08/12/2026) e `correr-sem-doer-video-1-v4.mp4` (70 s, sem preço, fecha com "Toca no botão aqui embaixo e começa hoje"): versões de 08/12/2026 com as telas do app atual.
   - Modo bolso: a tela escurece sozinha (sem toque) e o tempo segue na tela preta, com a fala "E a tela escurece sozinha, mostrando o tempo, enquanto eu falo no seu ouvido. Pode guardar no bolso."
   - Fortalecimento com o bonequinho fazendo agachamento e ponte de glúteo.
   - Técnica em velocidade normal (o dono reprovou a versão acelerada): pisada e passada, errado e depois certo, com a câmera aproximando no vídeo. Falas, sem pausa longa: "E eu te ensino a pisar certo, pra correr leve sem forçar o joelho", "Pisada leve, sem bater o pé no chão", "E passo curto, com o pé pousando embaixo do corpo" e "Viu a diferença?".

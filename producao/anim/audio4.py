@@ -47,8 +47,8 @@ def eventos4(com_preco):
     if com_preco:
         P = P0; V = P + 0.3
         E += [(P - 0.05, whoosh(0.5, 300, 4000, 0.45)), (V, pop(620, 0.35)), (V + 1.95, pop(520, 0.35)),
-              (V + 3.25, impact(0.55)), (V + 3.27, bell(1318, 0.3)), (V + 3.35, bell(1975, 0.18)),
-              (V + 4.9, pop(700, 0.35)), (V + 6.0, pop(800, 0.4))]
+              (V + 3.8, impact(0.55)), (V + 3.82, bell(1318, 0.3)), (V + 3.9, bell(1975, 0.18)),
+              (V + 5.25, pop(700, 0.35)), (V + 6.5, pop(800, 0.4))]
     else:
         E += [(F0 - 0.05, whoosh(0.5, 300, 4000, 0.45)), (F0 + 0.1, pop(620, 0.35)), (F0 + 0.55, pop(520, 0.3)),
               (F0 + 0.35, impact(0.45)), (F0 + 0.37, bell(1318, 0.25))]
@@ -56,6 +56,7 @@ def eventos4(com_preco):
 
 audio3.eventos3 = eventos4
 audio3.ini = ini; audio3.P0 = P0; audio3.F0 = F0
+audio3.PRECO_V = np.concatenate([sil(0.13), g(le('voz3/preco37.mp3'), 0.5)]); audio3.PRECO_DUR = 9.2
 if __name__ == '__main__':
     for com, n in ((True, 'preco'), (False, 'sem')):
         audio3.monta(com, f'out4/audio_{n}.m4a')

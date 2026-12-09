@@ -149,7 +149,7 @@ def frame(tg, i):
 # ---------- cartão de preço (vídeo 2) ----------
 P0 = 47.0 + D - CORTE       # começa logo depois da última fala
 PV = 0.3        # a locução do preço entra 0,3 s depois
-PRECO_FIM = P0 + 8.6
+PRECO_FIM = P0 + 9.2
 def txt(d, x, y, s, f, cor, anchor='mm'): d.text((x, y), s, font=f, fill=cor, anchor=anchor)
 def F(p, n): return ImageFont.truetype(p, max(2, int(n)))
 
@@ -172,28 +172,28 @@ def frame_preco(tg):
         txt(d, 540, 601, 'OFERTA POR TEMPO LIMITADO', f, AZE)
     b = pop(PV + 1.95)                                  # "de setenta e nove"
     if b > 0:
-        f = F(SS, 46 * b); s1, s2, s3 = 'De ', 'R$ 79', ' por'
+        f = F(SS, 46 * b); s1, s2, s3 = 'De ', 'R$ 69', ' por'
         w1, w2, w3 = d.textlength(s1, font=f), d.textlength(s2, font=f), d.textlength(s3, font=f)
         x0 = 540 - (w1 + w2 + w3) / 2; y = 720
         d.text((x0, y), s1, font=f, fill=CRM, anchor='lm'); d.text((x0 + w1, y), s2, font=f, fill=CRM, anchor='lm'); d.text((x0 + w1 + w2, y), s3, font=f, fill=CRM, anchor='lm')
         d.line((x0 + w1 - 4, y + 4, x0 + w1 + w2 + 4, y - 6), fill=AMA + (255,), width=7)
-    c = pop(PV + 3.25, 0.5)                              # "por quarenta e sete reais"
+    c = pop(PV + 3.8, 0.5)                              # "por quarenta e sete reais"
     if c > 0:
-        f47 = F(SX, 430 * c); w47 = d.textlength('47', font=f47)
+        f47 = F(SX, 430 * c); w47 = d.textlength('37', font=f47)
         frs = F(SB_, 80 * c)
         y47 = 985
-        txt(d, 540 + 12 + 30, y47 + 14, '47', f47, (20, 40, 120)); txt(d, 540 + 30, y47, '47', f47, AMA)
+        txt(d, 540 + 12 + 30, y47 + 14, '37', f47, (20, 40, 120)); txt(d, 540 + 30, y47, '37', f47, AMA)
         d.text((540 + 30 - w47 / 2 - 14, y47 - 150 * c), 'R$', font=frs, fill=AMA, anchor='rm')
-    e = pop(PV + 4.9)                                  # "pagamento único, sem mensalidade"
+    e = pop(PV + 5.25)                                  # "pagamento único, sem mensalidade"
     if e > 0:
         f = F(SS, 42 * e); txt(d, 540, 1250, 'Pagamento único', f, CRM); txt(d, 540, 1310, 'Sem mensalidade', f, CRM)
-    g = pop(PV + 6.0)
+    g = pop(PV + 6.5)
     if g > 0:
         bw, bh = 660 * g, 128 * g; y0 = 1500
         d.rounded_rectangle((540 - bw / 2 + 10, y0 - bh / 2 + 10, 540 + bw / 2 + 10, y0 + bh / 2 + 10), int(bh / 2), fill=(20, 40, 120, 255))
         d.rounded_rectangle((540 - bw / 2, y0 - bh / 2, 540 + bw / 2, y0 + bh / 2), int(bh / 2), fill=AMA + (255,), outline=(20, 40, 120, 255), width=7)
         txt(d, 540, y0 + 2, 'Toque no botão abaixo', F(SB_, 42 * g), AZE)
-        bounce = abs(math.sin((tl - PV - 6.0) * 4.2)) * 24
+        bounce = abs(math.sin((tl - PV - 6.5) * 4.2)) * 24
         ya = 1615 + bounce; d.polygon([(505, ya), (575, ya), (540, ya + 52)], fill=CRM + (255,))
     return cola_rgba(fr, ov, 0, 0)
 
