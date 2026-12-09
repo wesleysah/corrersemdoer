@@ -4,7 +4,7 @@ import sys, os, shutil
 from playwright.sync_api import sync_playwright
 import json
 D = json.load(open('/home/claude/mot/dicas.json')); FIM = D['fim']
-SK = 2.0; FPS = 30; DUR = round(0.4 + (FIM - SK) + 8.9, 2)
+SK = 2.6; FPS = 30; DUR = round(0.4 + (FIM - SK) + 9.8, 2)
 PROVA = [float(x) for x in sys.argv[1:]]
 OUT = '/home/claude/mot/prova/' if PROVA else os.environ.get('OUTDIR', '/home/claude/mot/f/')
 FAIXA = [int(x) for x in os.environ.get('FAIXA','').split(',') if x]
@@ -44,11 +44,11 @@ FRAME = r'''(tt)=>{
   // ---------- dicas ----------
   const tips=[
    {n:'Passada', s:10.8, x:11.752, sw:15.885, k:16.265, w:'longo', r:'certo'},
-   {n:'Postura', s:19.084, x:19.972, sw:21.824, k:22.204, w:'curvado', r:'certo'},
-   {n:'Pisada', s:24.713, x:25.592, sw:28.889, k:29.269, w:'pesado', r:'certo'},
-   {n:'Braços', s:31.955, x:32.944, sw:35.832, k:36.212, w:'duros', r:'certo'},
-   {n:'Ritmo dos passos', s:38.794, x:40.191, sw:42.706, k:43.086, w:'lento', r:'curto'},
-   {n:'Teste da fala', s:45.395, x:46.538, sw:49.745, k:50.125, w:'ofegante', r:'conversa'}
+   {n:'Postura', s:19.034, x:19.922, sw:21.774, k:22.154, w:'curvado', r:'certo'},
+   {n:'Pisada', s:24.613, x:25.492, sw:28.789, k:29.169, w:'pesado', r:'certo'},
+   {n:'Braços', s:31.805, x:32.794, sw:35.682, k:36.062, w:'duros', r:'certo'},
+   {n:'Ritmo dos passos', s:38.594, x:39.991, sw:42.506, k:42.886, w:'lento', r:'curto'},
+   {n:'Teste da fala', s:45.145, x:46.288, sw:49.495, k:49.875, w:'ofegante', r:'conversa'}
   ];
   let ti=-1; tips.forEach((p,i)=>{ if(vn>=p.s-0.0001) ti=i; });
   const fimDicas=FIM;
@@ -140,7 +140,7 @@ FRAME = r'''(tt)=>{
   document.querySelectorAll('#titulo .w').forEach((s,i)=>{ const q=B((v-tw[i]+0.06)/0.42);
     s.style.opacity=(cl(q*1.6,0,1)*(1-sai)).toFixed(3); s.style.transform=`translateY(${((1-q)*28-18*sai).toFixed(2)}px)`; });
   const dica=$('dica');
-  if(ti>=0 && vn<fimDicas+0.4){ dica.firstChild.textContent=tips[ti].n; dica.style.fontSize=(tips[ti].n.length>12?'28px':'34px');
+  if(ti>=0 && vn<fimDicas+0.4){ const nm=tips[ti].n, dl=nm=='Ritmo dos passos'; dica.firstChild.innerHTML=dl?'Ritmo<br>dos passos':nm; dica.style.fontSize='34px'; dica.style.top=dl?'96px':'118px';
     const q0=ti==0?B((vn-tips[0].s+0.05)/0.45):1; const so=1-E((vn-(FIM-0.1))/0.3);
     dica.style.opacity=(cl(q0*1.5,0,1)*so).toFixed(3);
     dica.style.transform=`translate(${wx.toFixed(2)}px,${((1-q0)*24).toFixed(2)}px)`;
@@ -160,8 +160,9 @@ FRAME = r'''(tt)=>{
   lb.style.opacity=cl(wb*1.6,0,1); lb.style.transform=`translateY(${((1-wb)*40).toFixed(2)}px)`;
   // posição: balão sobre a cabeça -> centro -> topo
   const desce=IO((v-29.3)/0.55), sobe=IO((f-0.0)/0.6);
-  const topo = 112 + (222-112)*desce + (62-222)*sobe;
-  const esc = 1 - 0.38*sobe;
+  const cg=IO((f-5.35)/0.6);                    // no fechamento a logo desce e cresce um pouco
+  const topo = 112 + (222-112)*desce + (62-222)*sobe + 78*cg;
+  const esc = 1 - 0.38*sobe + 0.18*cg;
   lg.style.top=topo.toFixed(2)+'px'; lg.style.transform=`translateX(-50%) scale(${esc.toFixed(4)})`;
   lg.style.display = v>=28.2 ? 'inline-flex' : 'none';
 
@@ -184,6 +185,12 @@ FRAME = r'''(tt)=>{
   const se=$('selo'); const ps=B((f-4.6)/0.4);
   se.style.transform=`translate(-50%,-50%) rotate(-7deg) scale(${(f<4.6?0:(2.3-1.15*ps)).toFixed(4)})`;
   se.style.opacity = f<4.6?0:cl((f-4.6)/0.1,0,1);
+  const sai2=IO((f-5.35)/0.45);                  // cartões e selo descem e somem
+  if(sai2>0){ lq.style.opacity=(1-sai2).toFixed(3); lq.style.transform=`translateY(${(sai2*160).toFixed(1)}px)`;
+    se.style.opacity=(1-sai2).toFixed(3); }
+  const cq=B((f-5.55)/0.5); const ct=$('cta'); ct.style.opacity=cl(cq*1.5,0,1).toFixed(3); ct.style.transform=`translateY(${((1-cq)*26).toFixed(2)}px)`;
+  const bq=B((f-5.8)/0.5), pu=f>6.4?1+0.04*Math.sin((f-6.4)*5):1;
+  $('bot').style.transform=`translateX(-50%) scale(${(bq*pu).toFixed(4)})`;
 }'''
 
 def arg(tn):

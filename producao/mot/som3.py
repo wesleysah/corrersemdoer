@@ -4,8 +4,8 @@ sys.path.insert(0, '/home/claude/anim')
 src = open('/home/claude/mot/som.py').read()
 src = src[:src.index("ev = []")]                     # só as funções de som
 exec(src)
-D = json.load(open('/home/claude/mot/dicas.json')); FIM = D['fim']; SP = D['SP']; SK = 2.0
-O = 0.4; DUR = round(O + (FIM - SK) + 8.9, 2)
+D = json.load(open('/home/claude/mot/dicas.json')); FIM = D['fim']; SP = D['SP']; SK = 2.6
+O = 0.4; DUR = round(O + (FIM - SK) + 9.8, 2)
 def U(u): return O + u - SK                         # relógio das dicas -> tempo do vídeo
 def Vo(v):                                          # tempo antigo -> tempo do vídeo
     if v < 10.95: return U(v)
@@ -35,6 +35,7 @@ ev += [(Vo(27.0), whoosh(0.5, 2500, 400, 0.3)), (Vo(27.1), whoosh(2.3, 300, 900,
        (Vo(29.1), whoosh(0.5, 400, 4000, 0.4)), (Vo(29.35), pop(600, 0.25)), (Vo(29.5), pop(760, 0.25))]
 ev += [(F0n + 0.1, whoosh(0.6, 300, 2500, 0.32)), (F0n + 2.55, whoosh(0.5, 2500, 300, 0.28))]
 for i in range(3): ev.append((F0n + 2.75 + 0.08 * i, tick(0.2)))
+ev += [(F0n + 5.35, whoosh(0.45, 1800, 400, 0.25)), (F0n + 5.6, pop(640, 0.3)), (F0n + 5.85, pop(820, 0.35)), (F0n + 5.9, bell(1568, 0.2, 1.2))]
 ev += [(F0n + 4.6, impact(0.6)), (F0n + 4.6, click(0.45)), (F0n + 4.68, bell(1760, 0.22, 1.6))]
 ev = [(t, x) for t, x in ev if t >= 0]
 sfx = mix(DUR, ev)
@@ -42,7 +43,7 @@ voz = np.zeros(int(DUR * SR))
 def put(x, t):
     i = int(t * SR); n = min(len(x), len(voz) - i); voz[i:i + n] += x[:n]
 a = le('aud/voz.mp3')
-intro = a[int(SK * SR):int(10.7 * SR)].copy(); intro[:int(0.65 * SR)] *= 0.45; intro[-int(.03 * SR):] *= np.linspace(1, 0, int(.03 * SR))
+intro = a[int(SK * SR):int(10.7 * SR)].copy(); intro[-int(.03 * SR):] *= np.linspace(1, 0, int(.03 * SR))
 put(intro, U(SK))
 fim_a = a[int(27.0 * SR):int(29.26 * SR)].copy(); fim_a[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); put(fim_a, Vo(27.0))
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'aud/dicas.mp3', '-af', f'atempo={SP}', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
@@ -57,5 +58,6 @@ envv = np.convolve(np.abs(voz), np.ones(int(.12 * SR)) / int(.12 * SR), 'same')
 duck = 1 - 0.55 * np.clip(envv / (envv.max() * .25), 0, 1)
 s = voz * 1.0 + sfx * 0.6 + m * 0.16 * duck
 s /= np.abs(s).max() * 1.05
+nf = int(0.8 * SR); s[-nf:] *= np.linspace(1, 0, nf) ** 1.5      # fecha suave
 w = wave.open('aud/mix3.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((s * 32767).astype('<i2').tobytes()); w.close(); print('ok', DUR, len(ev))

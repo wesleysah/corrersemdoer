@@ -37,9 +37,11 @@ html,body{{margin:0;width:360px;height:640px;overflow:hidden;font-family:'Sora',
 #dor svg{{position:absolute;left:-60px;top:-60px;width:120px;height:120px;overflow:visible}}
 .badge{{position:absolute;left:262px;top:212px;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:800;border:4px solid var(--noite);box-shadow:4px 5px 0 var(--noite);transform:scale(0)}}
 #bx{{background:var(--vermelho)}} #bk{{background:var(--verde)}}
-#dica{{position:absolute;left:0;right:0;top:118px;text-align:center;color:var(--creme);font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1}}
+#dica{{position:absolute;left:0;right:0;top:118px;text-align:center;color:var(--creme);font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1.05}}
+#cta{{position:absolute;left:0;right:0;top:318px;text-align:center;color:var(--creme);font-weight:600;font-size:24px;letter-spacing:-.03em;line-height:1.25;opacity:0}}
+#bot{{position:absolute;left:50%;top:404px;transform:translateX(-50%) scale(0);background:var(--amarelo-claro);color:var(--noite);font-weight:800;font-size:21px;letter-spacing:-.02em;padding:15px 32px 17px;border-radius:999px;border:3px solid var(--noite);box-shadow:5px 6px 0 var(--noite);white-space:nowrap;z-index:12}}
 #dica span{{display:inline-block}}
-#titulo{{position:absolute;left:0;right:0;top:84px;text-align:center;color:var(--creme);font-weight:800;font-size:31px;letter-spacing:-.045em;line-height:1.12}}
+#titulo{{position:absolute;left:0;right:0;top:58px;text-align:center;color:var(--creme);font-weight:800;font-size:31px;letter-spacing:-.045em;line-height:1.12}}
 #titulo .w{{display:inline-block;opacity:0}}
 #titulo .k{{color:var(--amarelo-claro)}}
 /* logo oficial */
@@ -62,7 +64,7 @@ html,body{{margin:0;width:360px;height:640px;overflow:hidden;font-family:'Sora',
 <div id="bgO"></div><div id="bgA"></div>
 <div id="linhas">{''.join(f'<i style="top:{60+i*47}px;width:{60+(i*37)%90}px"></i>' for i in range(12))}</div>
 <div id="mundo">
- <div id="titulo"><span class="w">Ninguém</span> <span class="w">te</span> <span class="w">ensinou</span><br><span class="w k">a</span> <span class="w k">correr.</span></div>
+ <div id="titulo"><span class="w">Ninguém</span><br><span class="w">te</span> <span class="w">ensinou</span><br><span class="w k">a</span> <span class="w k">correr.</span></div>
  <div id="dica"><span>Passada</span></div>
  <div id="cam">
   <div id="palco"></div>
@@ -76,6 +78,8 @@ html,body{{margin:0;width:360px;height:640px;overflow:hidden;font-family:'Sora',
  <div id="cel"><img src="hoje-hero.webp"></div>
  <div id="leque">{cards}</div>
  <div id="selo">BÔNUS</div>
+ <div id="cta">Do zero aos 5K,<br>sem dor no joelho.</div>
+ <div id="bot">Começar hoje →</div>
 </div>
 <div id="flash"></div>
 </body></html>'''
