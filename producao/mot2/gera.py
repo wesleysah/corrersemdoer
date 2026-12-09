@@ -1,5 +1,6 @@
 import json, re, pathlib
 ART = json.load(open('/home/claude/anim/ART_tecnica.json'))
+ART = {k: re.sub(r'dur="([0-9.]+)s"', lambda m: f'dur="{float(m.group(1)) * 1.25:.3f}s"', v) for k, v in ART.items()}   # passada 25% mais calma
 LAB={'Pé lá na frente':'Pé lá<br>na frente','Pé embaixo do corpo':'Pé embaixo<br>do corpo','Curvado':'Tronco<br>curvado','Corpo alto':'Tronco<br>reto',
  'Batendo forte':'Batendo<br>forte','Pisada leve':'Pisada<br>leve','Duros, cruzando o corpo':'Braço<br>duro','Cotovelo dobrado, ombro solto':'Braço<br>solto',
  'Passos lentos e pesados':'Passos<br>lentos','Curtos e rápidos':'Curtos<br>e rápidos','Sem fôlego pra falar':'Sem fôlego<br>pra falar','Dá pra conversar':'Dá pra<br>conversar'}

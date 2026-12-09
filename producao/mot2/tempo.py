@@ -30,7 +30,9 @@ T['dicas'] = []
 for nome, errado, certo in dicas:
     n0, n1 = bloco([nome], cur)
     e0, e1 = bloco(errado, n1 + 0.8)
+    e1 = max(e1, e0 + 3.0)                         # errado na tela pelo menos 3 s
     c0, c1 = bloco(certo, e1 + 1.0)
+    c1 = max(c1, c0 + 3.4)                         # certo na tela pelo menos 3,4 s
     T['dicas'].append({'nome': n0, 'errado': e0, 'errado_fim': e1, 'certo': c0, 'fim': c1})
     cur = c1 + 1.25
 A0 = cur + 0.2
@@ -42,6 +44,7 @@ y = np.zeros(int(T['dur'] * SR))
 for t, i in out:
     a, b = S[i]; seg = x[max(0, int((a - PAD) * SR)):int((b + PAD) * SR)].copy()
     r = int(.02 * SR); seg[:r] *= np.linspace(0, 1, r); seg[-r:] *= np.linspace(1, 0, r)
+    if i == 0: seg *= 0.35                         # gemido do início mais baixo
     j = int((t - PAD) * SR); y[j:j + len(seg)] += seg
 w = wave.open('aud/voz_pausada.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()); w.close()

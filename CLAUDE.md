@@ -186,6 +186,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - Narração pausada, com efeitos "tadã".
   - Fechamento só com a logomarca e o selo "bônus" (ele diz "eu te ensino tudo isso lá no app, e é só um bônus").
   - Gemido inicial trocado por um mais sutil.
+- `tecnica-joelho-reels-v2.mp4` (88 s, 08/12/2026): errado na tela por pelo menos 3 s e certo por 3,4 s, bonequinhos com passada 25% mais calma (durações das animações SVG × 1,25 em `gera.py`), gemido do início a 35% do volume (`tempo.py`). Passa de 60 s, então não serve para Stories.
 - `tecnica-feed.mp4` e `topo-pagina-animado.mp4`: versões de apoio (feed e topo da página).
 - Os clipes errado x certo da aba Técnica do app estão em `video/tec/`.
 
