@@ -421,7 +421,8 @@ footer .note{font-size:12.5px}
 /* vídeo do app (motion 9:16) */
 .vid-app{width:min(74vw,300px);margin:22px auto 0;border-radius:26px;overflow:hidden;background:#E24A15;box-shadow:0 18px 36px rgba(20,30,80,.22)}
 .vid-app video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
-.vid-cta{margin-top:18px}
+.vid-cta{display:flex;width:min(74vw,300px);margin:26px auto 0;min-height:66px;font-size:21px}
+.vid-som{display:block;font-family:inherit;cursor:pointer;margin:16px auto 0;padding:6px 10px;border:0;background:none;font-size:13px;font-weight:600;color:var(--azul);opacity:.8;text-decoration:underline;text-underline-offset:3px}
 /* vídeo dentro do iPhone */
 .tel-video{position:relative;width:min(54vw,215px);margin:22px auto 0;animation:flutua 3.4s ease-in-out infinite;animation-delay:-1.2s}
 .tel-tela{position:absolute;overflow:hidden;border-radius:12%/5.6%;background:#F6D34A;transition:background-color .4s}
@@ -534,7 +535,7 @@ footer .note{font-size:12.5px}
 <section class="bg-amarelo center">
 <div class="wrap">
 <h2>Veja o app<br><span class="k">funcionando.</span></h2>
-<div class="vid-app"><video id="vj" loop autoplay src="video/app-completo.mp4" poster="video/app-completo-capa.jpg" playsinline muted preload="metadata" width="720" height="1280" aria-label="Vídeo: o Joelho mostra o app por dentro, do treino ao fortalecimento"></video></div><button type="button" class="som-btn" id="somJoelho">Ligue o som</button><a class="btn vid-cta" href="#oferta">Quero começar</a>
+<div class="vid-app"><video id="vj" loop autoplay src="video/app-completo.mp4" poster="video/app-completo-capa.jpg" playsinline muted preload="metadata" width="720" height="1280" aria-label="Vídeo: o Joelho mostra o app por dentro, do treino ao fortalecimento"></video></div><a class="btn vid-cta" href="#oferta">Quero começar</a><button type="button" class="vid-som" id="somJoelho">Ligue o som</button>
 </div>
 </section>
 
