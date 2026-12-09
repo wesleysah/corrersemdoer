@@ -184,9 +184,12 @@ def frame_preco(tg):
         y47 = 985
         txt(d, 540 + 12 + 30, y47 + 14, '37', f47, (20, 40, 120)); txt(d, 540 + 30, y47, '37', f47, AMA)
         d.text((540 + 30 - w47 / 2 - 14, y47 - 150 * c), 'R$', font=frs, fill=AMA, anchor='rm')
-    e = pop(PV + 5.25)                                  # "pagamento único, sem mensalidade"
-    if e > 0:
-        f = F(SS, 42 * e); txt(d, 540, 1250, 'Pagamento único', f, CRM); txt(d, 540, 1310, 'Sem mensalidade', f, CRM)
+    for t0, yy, s_ in ((5.25, 1250, 'PAGAMENTO ÚNICO'), (6.2, 1340, 'SEM MENSALIDADE')):   # caixinhas brancas
+        e = pop(PV + t0)
+        if e > 0:
+            f = F(SB_, 32 * e); tw = d.textlength(s_, font=f)
+            d.rounded_rectangle((540 - tw / 2 - 32, yy - 34 * e, 540 + tw / 2 + 32, yy + 34 * e), int(34 * e), fill=CRM + (255,))
+            txt(d, 540, yy + 1, s_, f, AZE)
     g = pop(PV + 6.5)
     if g > 0:
         bw, bh = 660 * g, 128 * g; y0 = 1500
