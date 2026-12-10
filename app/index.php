@@ -4,7 +4,7 @@ require dirname(__DIR__) . '/api/_base.php';
 header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
 header('CDN-Cache-Control: no-store');
 header('Vary: Cookie');
-function csd_tela($titulo, $texto, $botao = '', $link = '') {
+function csd_tela($titulo, $texto, $botao = '', $link = '', $extra = '') {
   ?><!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Correr Sem Doer</title><meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai"><meta name="theme-color" content="#2547B5">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
@@ -12,10 +12,11 @@ function csd_tela($titulo, $texto, $botao = '', $link = '') {
 .logo{display:inline-flex;flex-direction:column;align-items:center;font-weight:800;line-height:.84;font-size:20px}.logo b{font-size:1.527em;letter-spacing:-0.065em}.logo span{color:#FFE14A;margin-top:-.06em;letter-spacing:-0.065em}
 h1{margin-top:44px;font-size:28px;line-height:1.12;letter-spacing:-0.035em;font-weight:800;max-width:15em}p{margin-top:14px;font-size:16px;line-height:1.5;font-weight:400;opacity:.9;max-width:22em}
 a.b{display:inline-block;margin-top:34px;font:800 18px 'Sora',Arial,sans-serif;color:#2547B5;padding:17px 34px;border-radius:999px;background:#F6DD2B;text-decoration:none}
-small{margin-top:48px;font-size:12px;opacity:.6;line-height:1.5}</style></head><body>
+a.e{margin-top:22px;font-size:14px;font-weight:600;color:#FBF8F0;opacity:.85;text-underline-offset:3px}small{margin-top:48px;font-size:12px;opacity:.6;line-height:1.5}</style></head><body>
 <div class="logo" role="img" aria-label="Correr Sem Doer"><b>correr</b><span>sem doer</span></div>
 <h1><?= $titulo ?></h1><p><?= $texto ?></p>
 <?php if ($botao): ?><a class="b" href="<?= htmlspecialchars($link, ENT_QUOTES) ?>"><?= $botao ?></a><?php endif; ?>
+<?php if ($extra): ?><a class="e" href="/app/?entrar=1"><?= $extra ?></a><?php endif; ?>
 <small>© 2026 Correr Sem Doer.<br>Todos os direitos reservados.</small>
 </body></html><?php
 }
@@ -28,8 +29,8 @@ if (csd_robo_ia()) {
 $erro = '';
 // Convite: /app/?convite=CODIGO libera sem e-mail (para testes). Guarda o código num cookie.
 $conv = (string)($_GET['convite'] ?? ($_COOKIE['csdc'] ?? ''));
-if (csd_convite_ok($conv) && csd_demo_acabou() && !csd_cookie_ok()) {
-  csd_tela('Sua demonstração<br>terminou', 'Gostou de correr com o joelho no ouvido?<br>Garanta o seu acesso e continue.', 'Quero o meu', CSD_DEMO_LINK);
+if (csd_convite_ok($conv) && csd_demo_acabou() && !csd_cookie_ok() && $_SERVER['REQUEST_METHOD'] !== 'POST' && !isset($_GET['entrar'])) {
+  csd_tela('Sua demonstração<br>terminou', 'Gostou de correr com o Joelho?<br>Garanta seu acesso e continue.', 'Quero o meu', CSD_DEMO_LINK, 'Já comprei: entrar com o e-mail');
   exit;
 }
 if (csd_convite_ok($conv) && !csd_demo_acabou()) {

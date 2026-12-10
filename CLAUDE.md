@@ -99,7 +99,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Bloqueio de IA:**
   - `csd_robo_ia()` em `api/_base.php` detecta ChatGPT, Claude, Perplexity, Manus, curl, headless etc. pelo user-agent e responde 403 com a tela "Conteúdo protegido".
   - Não pega agentes que usam um Chrome real, nem prints.
-- **Fim da demonstração (pronto, DESLIGADO):**
+- **Fim da demonstração (LIGADO em 10/12/2026: `CSD_DEMO_FIM = '2027-01-01'`, o convite vale até 31/12/2026 inclusive; `CSD_DEMO_LINK` = checkout da Cakto `pay.cakto.com.br/yxjvbna` com `utm_source=demo`. A tela tem o link "Já comprei: entrar com o e-mail" → `/app/?entrar=1`, que pula o bloqueio e mostra o login):**
   - Para ligar, preencha `CSD_DEMO_FIM` em `api/_base.php` com `'AAAA-MM-DD'` (meia-noite de Fortaleza).
   - A partir dessa data, quem entra pelo convite vê "Sua demonstração terminou" e o botão "Quero o meu", que leva a `CSD_DEMO_LINK` (página de vendas com `utm_source=demo`; pode virar o link do checkout).
   - Quem tem cookie de compra continua entrando.
@@ -212,7 +212,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 ## 7. Pendências e cuidados
 
 1. **Link da oferta de R$ 39,95 (Indique um amigo):** quando o dono mandar, preencha `CONVITE.link` e publique.
-2. **Fim da demonstração:** quando o dono decidir, preencha `CSD_DEMO_FIM` e, se ele quiser, troque `CSD_DEMO_LINK` pelo checkout.
+2. **Fim da demonstração:** ligado para 01/01/2027 00:00 (Fortaleza), com o botão indo direto ao checkout.
 3. **Termos de 1 ano:** recomendado deixar isso claro também na descrição do checkout da Cakto (CDC).
 4. **Convite:** o código de convite libera o app sem login e já circulou. Se precisar cortar antes, troque o `CSD_CONVITE_HASH` ou ligue a data da demo.
 5. **Depois de cada publish:** confira o `versao.txt` e limpe o cache do Hostinger se precisar.

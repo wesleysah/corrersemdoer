@@ -6,8 +6,8 @@ define('CSD_WEBHOOK_HASH', '9772e202b36ce444e343f09c51022faede2f3ced7ce8738b0ee6
 // Link de convite (app sem bloqueio para testes). Para cancelar todos os convites, troque este hash.
 define('CSD_CONVITE_HASH', '011f92d043a19d8ecd5e6536f3f28d7d69cc8a399d70c82fada8a347aa92ec81');
 // Demonstração pelo link de convite. Data de fim no formato 'AAAA-MM-DD' (vazio = sem fim).
-define('CSD_DEMO_FIM', '');
-define('CSD_DEMO_LINK', '/?utm_source=demo&utm_medium=app&utm_campaign=fim_demo');
+define('CSD_DEMO_FIM', '2027-01-01'); // acesso pelo convite vale até 31/12/2026 inclusive
+define('CSD_DEMO_LINK', 'https://pay.cakto.com.br/yxjvbna?utm_source=demo&utm_medium=app&utm_campaign=fim_demo');
 // Chave do painel de uso da demonstração (/api/uso.php?k=...). Só o hash fica no código.
 define('CSD_PAINEL_HASH', 'baf842ce62e5c91b1f90deaf3c417b22bb0a28c16e16fb3ab0aa4278b4aff672');
 define('CSD_PAINEL_HASH2', '95a4554826c4250f8cc00d1c03fa1fafe8fbefd883110b403416fc9fea023b1b'); // segunda chave do painel (10/12/2026)
