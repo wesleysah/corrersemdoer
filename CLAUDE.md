@@ -11,7 +11,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - técnica de corrida, o bônus mais valioso;
   - guia da primeira prova de 5K;
   - moldura para os Stories.
-- **Preço:** de R$ 79 por **R$ 47**. Pagamento único, sem mensalidade.
+- **Preço:** de R$ 69 por **R$ 37** (desde 08/12/2026; antes, de R$ 79 por R$ 47). Pagamento único, sem mensalidade.
 - **Extras vendidos dentro do app:**
   - "Do 5K aos 10K";
   - "Acesso para um amigo" / "Corra com alguém".
@@ -157,11 +157,16 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Bônus:** técnica em destaque, com 6 comparações certo x errado.
 - **Oferta:**
   - selo de tempo limitado;
-  - de R$ 79 por R$ 47;
+  - de R$ 69 por R$ 37;
   - "Pagamento único, sem mensalidade";
   - bloco de preço com bastante respiro e o 47 grande;
   - itens da lista travados em 2 linhas.
-- **Checkout:** a página repassa as UTMs do anúncio para o checkout da Cakto. O pixel da Meta está configurado.
+- **Checkout:** a página repassa as UTMs do anúncio para o checkout da Cakto. O pixel da Meta está configurado (InitiateCheckout no clique para a Cakto, valor 37).
+- **Mudanças de 10/12/2026 (conversão site → checkout):**
+  - Os três botões de compra (topo, vídeo e fim da página) levam direto ao checkout da Cakto; antes desciam até a oferta.
+  - Preço no topo, logo abaixo do botão: "R$ 69 por R$ 37" e "Pagamento único, sem mensalidade" (`.hero-preco`).
+  - Barra fixa de compra no rodapé do celular (`#barraCompra`): aparece depois do topo e some quando a oferta ou outro botão de compra está na tela.
+  - `viewport-fit=cover` para a barra respeitar a área segura do iPhone.
 
 ## 6. Vídeos (tudo em `producao/`)
 
