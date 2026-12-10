@@ -33,7 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Painel
-if (!hash_equals(CSD_PAINEL_HASH, hash('sha256', (string)($_GET['k'] ?? '')))) { http_response_code(404); exit; }
+$hk = hash('sha256', (string)($_GET['k'] ?? ''));
+if (!hash_equals(CSD_PAINEL_HASH, $hk) && !hash_equals(CSD_PAINEL_HASH2, $hk)) { http_response_code(404); exit; }
 header('Content-Type: text/html; charset=utf-8');
 $d = uso_le(); $agora = time(); $hoje = date('Y-m-d');
 $n = ['agora' => 0, 'hoje' => 0, 'sete' => 0, 'total' => count($d), 'voltaram' => 0, 'treinaram' => 0, 'corridas' => 0, 'forca' => 0, 'aberturas' => 0];

@@ -10,6 +10,7 @@ define('CSD_DEMO_FIM', '');
 define('CSD_DEMO_LINK', '/?utm_source=demo&utm_medium=app&utm_campaign=fim_demo');
 // Chave do painel de uso da demonstração (/api/uso.php?k=...). Só o hash fica no código.
 define('CSD_PAINEL_HASH', 'baf842ce62e5c91b1f90deaf3c417b22bb0a28c16e16fb3ab0aa4278b4aff672');
+define('CSD_PAINEL_HASH2', '95a4554826c4250f8cc00d1c03fa1fafe8fbefd883110b403416fc9fea023b1b'); // segunda chave do painel (10/12/2026)
 function csd_demo_acabou() { return CSD_DEMO_FIM !== '' && time() >= strtotime(CSD_DEMO_FIM . ' 00:00:00 America/Fortaleza'); }
 // Robôs e agentes de IA que leem páginas (ChatGPT, Claude, Manus, Perplexity etc.).
 function csd_robo_ia() {
