@@ -12,11 +12,11 @@ function csd_tela($titulo, $texto, $botao = '', $link = '', $extra = '') {
 .logo{display:inline-flex;flex-direction:column;align-items:center;font-weight:800;line-height:.84;font-size:20px}.logo b{font-size:1.527em;letter-spacing:-0.065em}.logo span{color:#FFE14A;margin-top:-.06em;letter-spacing:-0.065em}
 h1{margin-top:44px;font-size:28px;line-height:1.12;letter-spacing:-0.035em;font-weight:800;max-width:15em}p{margin-top:14px;font-size:16px;line-height:1.5;font-weight:400;opacity:.9;max-width:22em}
 a.b{display:inline-block;margin-top:34px;font:800 18px 'Sora',Arial,sans-serif;color:#2547B5;padding:17px 34px;border-radius:999px;background:#F6DD2B;text-decoration:none}
-a.e{margin-top:22px;font-size:14px;font-weight:600;color:#FBF8F0;opacity:.85;text-underline-offset:3px}small{margin-top:48px;font-size:12px;opacity:.6;line-height:1.5}</style></head><body>
+p.n{margin-top:8px;font-size:13px;opacity:.7}a.e{margin-top:22px;font-size:14px;font-weight:600;color:#FBF8F0;opacity:.85;text-underline-offset:3px}small{margin-top:48px;font-size:12px;opacity:.6;line-height:1.5}</style></head><body>
 <div class="logo" role="img" aria-label="Correr Sem Doer"><b>correr</b><span>sem doer</span></div>
 <h1><?= $titulo ?></h1><p><?= $texto ?></p>
 <?php if ($botao): ?><a class="b" href="<?= htmlspecialchars($link, ENT_QUOTES) ?>"><?= $botao ?></a><?php endif; ?>
-<?php if ($extra): ?><a class="e" href="/app/?entrar=1"><?= $extra ?></a><?php endif; ?>
+<?php if ($extra): ?><a class="e" href="/app/?entrar=1"><?= $extra ?></a><p class="n">Entre por aqui pra manter<br>seu progresso.</p><?php endif; ?>
 <small>© 2026 Correr Sem Doer.<br>Todos os direitos reservados.</small>
 </body></html><?php
 }
