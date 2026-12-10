@@ -528,16 +528,15 @@ footer .note{font-size:12.5px}
 .hero-preco b{color:var(--amarelo-claro);font-weight:800;font-size:19px;letter-spacing:-.02em}
 .hero-preco span{display:block;font-size:13px;font-weight:600;opacity:.9}
 .hero-cel{width:min(48vw,calc((100svh - 410px) * .496),205px)}
-/* barra fixa de compra no celular (10/12/2026) */
-.barra-compra{position:fixed;left:50%;bottom:0;z-index:60;width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--azul);color:var(--creme);box-shadow:0 -8px 24px rgba(20,30,80,.28);transform:translate(-50%,115%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden}
-.barra-compra.on{transform:translate(-50%,0);visibility:visible}
+/* barra fixa de compra no celular, sempre visível (10/12/2026) */
+.barra-compra{position:fixed;left:50%;bottom:0;z-index:60;width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--azul);color:var(--creme);box-shadow:0 -8px 24px rgba(20,30,80,.28);transform:translateX(-50%)}
+.barra-espaco{height:calc(80px + env(safe-area-inset-bottom));background:var(--azul)}
 .bc-preco{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;white-space:nowrap}
 .bc-preco .l1{font-size:13px;font-weight:600;opacity:.85}
 .bc-preco .l1 s{text-decoration-thickness:2px}
 .bc-preco .l2{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--amarelo-claro)}
 .barra-compra .bc-btn{min-height:52px;padding:10px 22px;font-size:17px;white-space:nowrap;box-shadow:4px 4px 0 #142A73}
 .barra-compra .bc-btn:hover{box-shadow:2px 2px 0 #142A73}
-@media (prefers-reduced-motion:reduce){.barra-compra{transition:none}}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1696725875376718');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1696725875376718&ev=PageView&noscript=1" alt=""></noscript>
@@ -722,7 +721,6 @@ footer .note{font-size:12.5px}
   window.addEventListener('resize',aplica); aplica();
 })();
 </script>
-<div class="barra-compra" id="barraCompra" aria-hidden="true"><div class="bc-preco"><span class="l1"><s>R$&nbsp;69</s> por</span><span class="l2">R$&nbsp;37</span></div><a class="btn bc-btn" href="https://pay.cakto.com.br/yxjvbna" tabindex="-1">Quero começar</a></div>
-<script>/* Barra de compra: aparece depois do topo e some quando outro botão de compra está na tela. */(function(){var bar=document.getElementById('barraCompra');if(!bar||!('IntersectionObserver' in window))return;var link=bar.querySelector('a'),vis=new Set(),passou=false,hero=document.querySelector('.hero');function upd(){var on=passou&&vis.size===0;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');link.tabIndex=on?0:-1}new IntersectionObserver(function(es){es.forEach(function(e){passou=!e.isIntersecting&&e.boundingClientRect.top<0});upd()}).observe(hero);var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});upd()});document.querySelectorAll('#oferta, a.btn[href*="pay.cakto.com.br"]').forEach(function(el){if(!bar.contains(el))io.observe(el)})})();</script>
+<div class="barra-espaco" aria-hidden="true"></div><div class="barra-compra" id="barraCompra"><div class="bc-preco"><span class="l1"><s>R$&nbsp;69</s> por</span><span class="l2">R$&nbsp;37</span></div><a class="btn bc-btn" href="https://pay.cakto.com.br/yxjvbna">Quero começar</a></div>
 </body>
 </html>

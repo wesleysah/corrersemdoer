@@ -165,7 +165,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Mudanças de 10/12/2026 (conversão site → checkout):**
   - Os três botões de compra (topo, vídeo e fim da página) levam direto ao checkout da Cakto; antes desciam até a oferta.
   - Preço no topo, logo abaixo do botão: "R$ 69 por R$ 37" e "Pagamento único, sem mensalidade" (`.hero-preco`).
-  - Barra fixa de compra no rodapé do celular (`#barraCompra`): aparece depois do topo e some quando a oferta ou outro botão de compra está na tela.
+  - Barra fixa de compra no rodapé do celular (`#barraCompra`), sempre visível (o dono pediu fixa, sem sumir ao rolar). Um espaço azul (`.barra-espaco`) no fim da página evita que o rodapé fique escondido.
   - `viewport-fit=cover` para a barra respeitar a área segura do iPhone.
 
 ## 6. Vídeos (tudo em `producao/`)
