@@ -9,12 +9,19 @@ header('CDN-Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
 define('CSD_USO', CSD_DADOS . '/uso.json');
 
+function uso_ignorado($m) {
+  $p = CSD_DADOS . '/uso-ignorados.json';
+  $r = is_file($p) ? json_decode((string)file_get_contents($p), true) : null; if (!is_array($r)) $r = [];
+  $r[$m] = ($r[$m] ?? 0) + 1; $r['ultimo_' . $m] = time();
+  @file_put_contents($p, json_encode($r), LOCK_EX);
+}
 function uso_le() { $d = is_file(CSD_USO) ? json_decode((string)file_get_contents(CSD_USO), true) : null; return is_array($d) ? $d : []; }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   header('Content-Type: text/plain');
   if (csd_robo_ia()) { http_response_code(204); exit; }
-  if (!csd_convite_ok((string)($_COOKIE['csdc'] ?? '')) || csd_cookie_ok()) { http_response_code(204); exit; }
+  $motivo = !csd_convite_ok((string)($_COOKIE['csdc'] ?? '')) ? 'sem_convite' : (csd_cookie_ok() ? 'comprador' : '');
+  if ($motivo !== '') { uso_ignorado($motivo); http_response_code(204); exit; }
   $id = (string)($_POST['id'] ?? ''); $ev = (string)($_POST['ev'] ?? ''); $t = (string)($_POST['t'] ?? '');
   if (!preg_match('/^[a-z0-9]{6,32}$/', $id) || !in_array($ev, ['abre', 'vivo', 'treino'], true)) { http_response_code(400); exit; }
   $agora = time(); $dia = date('Y-m-d', $agora);
@@ -65,6 +72,8 @@ foreach ($d as $x) {
     if (is_array($v)) { $porDia[$dd]['det']++; foreach (['a', 'm', 'c', 'f'] as $k) $porDia[$dd][$k] += $v[$k] ?? 0; }
   }
 }
+$ult = 0; foreach ($d as $x) $ult = max($ult, $x['u']);
+$ig = is_file(CSD_DADOS . '/uso-ignorados.json') ? (json_decode((string)file_get_contents(CSD_DADOS . '/uso-ignorados.json'), true) ?: []) : [];
 $max = max(1, max(array_column($porDia, 'cel')));
 $medio = $n['total'] ? round($n['min'] / max(1, $n['total'])) : 0;
 $cards = [
@@ -112,5 +121,6 @@ let ini=D.length-1; try{ const s=sessionStorage.getItem('dia'); if(s!==null && D
 mostra(ini);
 setTimeout(()=>location.reload(),60000);
 </script>
+<small>Último sinal contado: <?= $ult ? date('d/m H:i', $ult) : 'nenhum' ?><br>Não contados (logados como comprador): <?= (int)($ig['comprador'] ?? 0) ?><?= !empty($ig['ultimo_comprador']) ? ', último ' . date('d/m H:i', $ig['ultimo_comprador']) : '' ?><br>Sem convite no celular: <?= (int)($ig['sem_convite'] ?? 0) ?><?= !empty($ig['ultimo_sem_convite']) ? ', último ' . date('d/m H:i', $ig['ultimo_sem_convite']) : '' ?></small>
 <small>Cada número é um celular (anônimo), não uma pessoa.<br>Contagem iniciada em 07/12/2026.</small>
 </body></html>
