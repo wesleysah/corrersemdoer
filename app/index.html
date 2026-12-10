@@ -1444,7 +1444,7 @@ function animaEvo(){
 const USO = (function(){
   if(!window.CSD_DEMO) return function(){};
   let id=''; try{ id=localStorage.getItem('csd_uso_id')||''; if(!id){ id=Math.random().toString(36).slice(2,12)+Date.now().toString(36); localStorage.setItem('csd_uso_id',id); } }catch(e){ id='s'+Math.random().toString(36).slice(2,14); }
-  function envia(ev, t){ try{ const f=new FormData(); f.append('id',id); f.append('ev',ev); if(t) f.append('t',t); if(navigator.sendBeacon && navigator.sendBeacon('/api/uso.php', f)) return; fetch('/api/uso.php',{method:'POST',body:f,keepalive:true,credentials:'same-origin'}).catch(()=>{}); }catch(e){} }
+  function envia(ev, t){ try{ const f=new FormData(); f.append('id',id); f.append('ev',ev); if(t) f.append('t',t); try{ if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) f.append('s','1'); }catch(e){} if(navigator.sendBeacon && navigator.sendBeacon('/api/uso.php', f)) return; fetch('/api/uso.php',{method:'POST',body:f,keepalive:true,credentials:'same-origin'}).catch(()=>{}); }catch(e){} }
   envia('abre');
   setInterval(()=>{ if(document.visibilityState==='visible') envia('vivo'); }, 60000);
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') envia('vivo'); });
