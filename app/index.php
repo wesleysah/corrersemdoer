@@ -23,8 +23,8 @@ p.n{margin-top:8px;font-size:13px;opacity:.7}a.e{margin-top:22px;font-size:14px;
 // Tela "Sua demonstração terminou" (aparece a partir da virada, só para quem entrou pelo convite e não comprou).
 // Mostra o preço antes do botão e o progresso que a pessoa já tem gravado neste celular.
 function csd_tela_fim_demo() {
-  $de = '69';      // preço "de" mostrado riscado (o mesmo da página de vendas)
-  $por = '37';     // preço atual (o mesmo da página de vendas e da Cakto)
+  $de = '79';      // preço "de" mostrado riscado (o mesmo da página de vendas)
+  $por = '47';     // preço atual (o mesmo da página de vendas e da Cakto)
   ?><!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Correr Sem Doer</title><meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai"><meta name="theme-color" content="#2547B5">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
