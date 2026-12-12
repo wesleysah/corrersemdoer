@@ -19,7 +19,7 @@ OFF = 0.25
 DUR = OFF + FIM + 1.6
 ENV = json.load(open('/home/user/resp/aud/tl.json'))['env']
 
-ROXO, CEU = '#6B45D1', '#8CCBEF'
+ROXO, CEU = '#6B45D1', '#FF8FA3'  # CEU agora é o rosa do app (pedido dele: feed já está azul demais)
 ROXO_ESC = '#4F2FC0'
 COR = {'P': (CREME, AMARELO_C), 'C': (NOITE, ROXO_ESC)}
 CENAS = [('s1', -1.0, 3.55, 'P'), ('s2', 3.55, 16.62, 'C'), ('s3', 16.62, 26.21, 'P'),
@@ -194,11 +194,13 @@ def cena2(t, v):
     ps = seg(v, w('Aaah', q='sonh') - 0.35, 0.4) * (1 - seg(v, we('finalmente') + 0.05, 0.35))
     if ps > 0:
         son = P.parado(v, 'alivio', True, 0.0, 0.0, 0.4, outra='solta')
-        inner += grp(son, 70 - 60 * (1 - E(ps)), 508, 0.34)
-        bt = text(0, 4.6, 'Aaah... finalmente.', 12.5, 800, AZUL, 'middle', -0.02)
-        bb = balao_fala_c(42, 356, 152, 34, (86, 404), bt, B(seg(v, w('Aaah', q='sonh') - 0.1, 0.35)) * (1 - seg(v, we('finalmente') + 0.05, 0.3)))
-        inner += bb
+        fora = grp(son, SX - 70 * (1 - E(ps)), SY, 0.34)
+        bt = text(0, 4.4, 'Aaah... finalmente.', 12.5, 800, AZUL, 'middle', -0.02)
+        fora += balao_lado(BX, BY, BW, BH, BT, bt, B(seg(v, w('Aaah', q='sonh') - 0.1, 0.35)) * (1 - seg(v, we('finalmente') + 0.05, 0.3)))
+    else:
+        fora = ''
     s += grp(cartao(PX, PY, PW, PH, inner, 'pn2'), 0, 24 * (1 - pin), lerp(0.92, 1, pin), ox=180, oy=PY + PH / 2)
+    s += fora
     # títulos
     s += tit(v, w('Correndo') - 0.1, w('Quando') - 0.15, [['Correndo,', 'o', 'corpo'], ['pede', '*muito', '*ar.']], 'C')
     s += tit(v, w('Quando') - 0.05, w('Nariz', 9) - 0.15, [['Ritmo', 'subiu?'], ['Só', 'o', 'nariz', '*não', '*dá.']], 'C',
@@ -212,6 +214,28 @@ def cena2(t, v):
     s += tit(v, w('desce', 13) - 0.45, 99, [['O', 'ar', 'desce'], ['e', 'enche', 'os', '*pulmões.']], 'C',
              times=[w('desce', 13) - 0.45, w('enche', 15) - 0.2])
     return s
+
+
+# Sonhador fora do quadro, no canto de baixo, com o balão no rodapé (pedido dele: nada em cima do Fortão)
+SX, SY = 60, 552
+BX, BY, BW, BH, BT = 106, 528, 152, 32, (86, 510)
+
+
+def balao_lado(x, y, w_, h_, tail, inner, sc):
+    """balão com rabinho saindo do lado esquerdo até tail."""
+    if sc <= 0.001: return ''
+    tx, ty = tail
+    my = y + h_ / 2
+    r = min(h_ / 2, 20)
+    tri = f'M {x + 2:.2f} {my - 8:.2f} L {tx:.2f} {ty:.2f} L {x + 2:.2f} {my + 6:.2f}'
+    o = f'<path d="{tri} Z" fill="{NOITE}" transform="translate(4 5)"/>'
+    o += f'<rect x="{x + 4:.2f}" y="{y + 5:.2f}" width="{w_}" height="{h_}" rx="{r:.2f}" fill="{NOITE}"/>'
+    o += f'<rect x="{x:.2f}" y="{y:.2f}" width="{w_}" height="{h_}" rx="{r:.2f}" fill="{BRANCO}" stroke="{NOITE}" stroke-width="3"/>'
+    o += f'<path d="{tri}" fill="{BRANCO}" stroke="{NOITE}" stroke-width="3" stroke-linejoin="round"/>'
+    o += f'<rect x="{x - 0.5:.2f}" y="{my - 7:.2f}" width="4" height="12" fill="{BRANCO}"/>'
+    o += f'<g transform="translate({x + w_ / 2:.2f} {my:.2f})">{inner}</g>'
+    return grp(o, 0, 0, sc, ox=tx, oy=ty)
+
 
 
 def balao_fala_c(x, y, w_, h_, tail, inner, sc):
@@ -353,11 +377,11 @@ def cena4(t, v):
         ac_on = v >= PASSOS[i]
         pp = seg(v, PASSOS[i], 0.35)
         cor = (AMARELO_C if i < 3 else LARANJA_V) if ac_on else CREME
-        op = 1.0 if ac_on else 0.55
+        op = 1.0 if ac_on else 0.8
         yy = 490 + (5 if i % 2 == 0 else -5)
         s += D.pegada(x + (-7 if i % 2 == 0 else 7), yy, 1.0 * (1 + 0.18 * math.sin(math.pi * pp)), -8 if i % 2 == 0 else 8, cor, op)
         num = str(i + 1 if i < 3 else i - 2)
-        s += text(x, 532, num, 17, 800, NOITE if ac_on else 'rgba(20,41,111,0.35)', 'middle', -0.02)
+        s += text(x, 532, num, 17, 800, NOITE if ac_on else 'rgba(20,41,111,0.45)', 'middle', -0.02)
     # chaves "puxa" e "solta" embaixo dos números
     s += tit(v, w('Agora') - 0.1, w('puxa', 27) - 0.25, [['No', '*ritmo'], ['dos', 'passos.']], 'C')
     s += tit(v, w('puxa', 27) - 0.15, 99, [['*Puxa', 'em', '3,'], ['solta', 'em', '2.']], 'C',
@@ -395,7 +419,7 @@ def cena5(t, v):
             if pw_ > 0:
                 bt += text(x, 5 + 6 * (1 - E(pw_)), word, 14, 800, AZUL, 'start', -0.02, op=cl(pw_ * 1.6))
             x += tw(word + ' ', 14, 800, -0.02)
-        s += balao_fala_c(36, 290, 150, 38, (112, 336), bt, B(seg(v, ta - 0.15, 0.3)) * (1 - seg(v, we('ótimo') + 0.25, 0.3)))
+        s += balao_fala_c(36, 268, 150, 34, (108, 316), bt, B(seg(v, ta - 0.15, 0.3)) * (1 - seg(v, we('ótimo') + 0.25, 0.3)))
     # velocímetro e pulmão
     pv = E(seg(v, w('velocidade') - 0.35, 0.45))
     val = lerp(0.84 + 0.04 * math.sin(v * 9), 0.3, q)
@@ -436,7 +460,7 @@ def botao(v, t0):
 
 
 def fecho(t, v):
-    s = logo(180, LOGO_TOP, 34, LARANJA, NOITE, t=v, t0=FECHO + 0.05)
+    s = logo(180, LOGO_TOP, 34, ROXO_ESC, NOITE, t=v, t0=FECHO + 0.05)
     pcel = seg(v, Bs.CTA2 - 0.15, 0.5)
     s += Bs.celular(180, CEL_Y, CEL_SC * B(pcel), t, v)
     s += botao(v, w('Começa', 46) - 0.2)
@@ -448,7 +472,7 @@ FUN = {'s1': cena1, 's2': cena2, 's3': cena3, 's4': cena4, 's5': cena5, 'fecho':
 
 def mini(kind, op=1.0, dy=0.0):
     if op <= 0: return ''
-    cb, ca = (AMARELO_C, CREME) if kind == 'P' else (LARANJA, NOITE)
+    cb, ca = (AMARELO_C, CREME) if kind == 'P' else (ROXO_ESC, NOITE)
     return f'<g opacity="{op:.3f}">{logo(180, MINI_TOP + dy, 23, cb, ca, sw=2)}</g>'
 
 

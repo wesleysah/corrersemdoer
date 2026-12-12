@@ -23,13 +23,13 @@ Catálogo dos motions do Correr Sem Doer, com tema, paleta e duração. As fonte
 | correr-deixa-magrelo | Correr deixa magrelo? Força e corrida não brigam (estreia do maratonista fortão) | laranja e azul intercalando | 33,9 s |
 | novela-42k | Cada um tem o seu 42K: a Maratonista quer os 42, o Sonhador só quer 5K sem parar | laranja e azul intercalando | 67,9 s |
 | inclina-mas-nao-deita | Inclinar o corpo: pouquinho e do tornozelo, não da cintura (Sonhador cheirando o asfalto) | amarelo #F6DD2B e azul royal #2F6BEA chapados | 51,8 s |
-| respiracao-fortao | Respirar correndo: nariz e boca liberados, barriga enche e o ombro fica quieto, puxa em 3 e solta em 2, teste da fala (o Fortão ensina, com desenhos do caminho do ar) | roxo #6B45D1 e céu #8CCBEF chapados | 50,2 s |
+| respiracao-fortao | Respirar correndo: nariz e boca liberados, barriga enche e o ombro fica quieto, puxa em 3 e solta em 2, teste da fala (o Fortão ensina, com desenhos do caminho do ar) | roxo #6B45D1 e rosa #FF8FA3 chapados | 50,2 s |
 
 Os 10 roteiros do PDF dele viraram motion (1 a 10). O 11 e os outros seis foram roteiros novos, aprovados por ele.
 
 ## O que ele aprovou e reprovou nas paletas
 
-- Reprovado: verde mata no pace (refeito em turquesa); grafite (escuro demais, sem contraste); vermelho e céu no roteiro 2 (voltou ao laranja e azul).
+- Reprovado: verde mata no pace (refeito em turquesa); céu na respiração (12/12: o feed já estava azul demais, trocado por rosa); grafite (escuro demais, sem contraste); vermelho e céu no roteiro 2 (voltou ao laranja e azul).
 - Aprovado: café e amarelo (roteiro 3), rosa e areia (roteiro 4), amarelo e azul royal (inclinar o corpo), laranja e azul intercalando como padrão.
 - No remake da corrida, a largada foi para fundo amarelo porque ele achou o azul escuro demais ali.
 
