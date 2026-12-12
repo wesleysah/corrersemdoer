@@ -14,7 +14,8 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Preço:** de R$ 79 por **R$ 47** (desde 11/12/2026; de 08/12 a 11/12/2026 foi de R$ 69 por R$ 37). Pagamento único, sem mensalidade.
 - **Extras vendidos dentro do app:**
   - "Do 5K aos 10K";
-  - "Acesso para um amigo" / "Corra com alguém".
+  - "Acesso para um amigo" / "Corra com alguém";
+  - guias curtos (PR de 12/12/2026, ainda sem produto na Cakto): "Seu primeiro tênis" (R$ 9,90), "Comer pra correr" (R$ 14,90) e "Playlist no ritmo" (R$ 7,90). Chaves `tenis`, `comida` e `playlist`; conteúdo em `GUIAS` e tela `T.guia` no `app/index.html`. O botão de compra mostra "Em breve" até o link entrar em `CHK` e o ID do produto em `CSD_EXTRAS_PROD`.
   - Os IDs desses produtos na Cakto estão em `CSD_EXTRAS_PROD`, em `api/_base.php`.
 - **Acesso:**
   - Válido por **1 ano** a partir da compra.

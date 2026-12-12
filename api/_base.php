@@ -51,6 +51,9 @@ const CSD_TESTADORES = [
 const CSD_EXTRAS_PROD = [
   '10k'   => 'd4450aaf-63b6-4bb5-a111-aae2ef7a751b', // Do 5K aos 10K
   'amigo' => 'cc0bbfa1-3056-4067-b3d6-45139a864a5d', // Acesso para um amigo
+  'tenis'    => '', // Guia do primeiro tênis (R$ 9,90). Preencher quando o produto existir na Cakto.
+  'comida'   => '', // Alimentação do corredor iniciante (R$ 14,90). Idem.
+  'playlist' => '', // Playlist de cadência (R$ 7,90). Idem.
 ];
 function csd_extra_do_produto($prod) { foreach (CSD_EXTRAS_PROD as $x => $id) { if ($id !== '' && $id === $prod) return $x; } return ''; }
 function csd_ativo($l, $k) {
@@ -89,11 +92,14 @@ function csd_cookie_ok() {
 }
 // O que o app recebe sobre os extras de quem está usando ($k vazio = entrou pelo link de teste: tudo liberado para ver).
 function csd_extras_app($k) {
-  if ($k === '') return ['10k' => true, 'amigo' => true, 'amigoEmail' => '', 'podeConvidar' => false];
+  if ($k === '') return ['10k' => true, 'amigo' => true, 'tenis' => true, 'comida' => true, 'playlist' => true, 'amigoEmail' => '', 'podeConvidar' => false];
   $l = csd_lista();
   return [
     '10k' => csd_tem_extra($l, $k, '10k'),
     'amigo' => csd_tem_extra($l, $k, 'amigo'),
+    'tenis' => csd_tem_extra($l, $k, 'tenis'),
+    'comida' => csd_tem_extra($l, $k, 'comida'),
+    'playlist' => csd_tem_extra($l, $k, 'playlist'),
     'amigoEmail' => (string)($l[$k]['amigo_m'] ?? ''),
     'podeConvidar' => true,
     // Código de indicação de quem compartilha (vai no link do convite como utm_content).
