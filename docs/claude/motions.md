@@ -98,6 +98,7 @@ Troca de fundo: círculo que cresce a partir de (180, 352), 0,6 s, easeOutCubic.
 - Balões de fala: seta curta e triangular (cerca de 13 px), balão logo acima da cabeça de quem fala ou ao lado da boca. Nada de seta longa, fina ou torta. Quando duas falas se seguem, a pergunta sai antes da resposta para os balões não se sobreporem.
 - Telas reais do app: `video/app/*.mp4` e as telas do `app/index.html`, dentro de um celular simples (borda #10183A, raio 26). Mostrar a tela inteira, com os botões (ex.: Pausar e Pular trecho).
 - Arquivos do app, fontes, personagens e elementos sempre tirados deste repositório.
+- Desenho explicativo (ele gostou do fluxo coração, veia e músculo do roteiro 8 e pediu de novo na respiração): painel creme com o corpo em corte simples, etiquetas com linha pontilhada até a parte, caminhos que se desenham aos poucos e bolinhas correndo por eles no tempo da fala. Chapado e colorido, nunca raio-x de verdade (fundo preto com osso branco foi descartado por ele). Referência: `producao/motions/respiracao-fortao/fonte/tools/desenho.py` (pulmões que enchem, diafragma, traqueia, fluxo pelo nariz e pela boca, velocímetro, pegadas).
 
 ## 9. Movimento
 
