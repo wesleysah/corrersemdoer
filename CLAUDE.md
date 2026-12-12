@@ -48,7 +48,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Vídeos de anúncio:**
   - **sem legenda**;
   - logo pequeno no topo;
-  - fechamento só com a logomarca.
+  - fechamento só com a logomarca (nos motions novos, desde 10/12/2026, o fecho tem logo, tela real do app e botão pequeno: ver `docs/claude/motions.md`).
 - **Público:** só mobile. A página de vendas é pensada só para celular.
 
 ## 3. Repositório e publicação
@@ -227,3 +227,24 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Idioma e tom:** português, direto, objetivo, sem elogios nem enrolação. Aponte erros com honestidade.
 - **Publicação:** ele aprova publicar direto. Testa no próprio iPhone e manda prints.
 - **Ao mudar layout:** respeite as regras da seção 2 (2 linhas, centralizado, respiro, Sora).
+
+## 9. Motions, personagens e preferências (atualizado em 12/12/2026)
+
+Antes de criar ou mexer em qualquer motion, vídeo, Reels, Stories ou peça com texto, leia os guias em `docs/claude/`:
+
+| Arquivo | O que tem |
+|---|---|
+| [docs/claude/motions.md](docs/claude/motions.md) | Regras visuais: formato, respiro, centralização, fecho com CTA, cores, fonte, logo, elementos, movimento e regras de saúde da Meta |
+| [docs/claude/personagens-e-vozes.md](docs/claude/personagens-e-vozes.md) | Sonhador, Corredor, Maratonista, maratonista fortão e Joelho; papel de cada um; vozes do ElevenLabs |
+| [docs/claude/fluxo-de-producao.md](docs/claude/fluxo-de-producao.md) | Do roteiro ao MP4: aprovação, voz, pasta do Drive, scripts de render e de som, áudio sem eco, entrega |
+| [docs/claude/motions-feitos.md](docs/claude/motions-feitos.md) | Os 17 motions feitos, com tema, paleta e duração; paletas aprovadas e reprovadas; desempenho no Instagram; temas que viralizam |
+| [docs/claude/preferencias.md](docs/claude/preferencias.md) | Como o Wesley gosta de trabalhar: escrita, qualidade, aprovação e análise de Meta Ads |
+
+- Fontes dos motions (scripts, marcas de tempo, legendas): `producao/motions/<nome>/`. Os MP4, MP3 e capas não ficam no repositório.
+- O resumo das regras que mais pesam:
+  - O personagem de laranja se chama **Sonhador**, nunca "cheinho". Ele é o que não sabe nada; o de amarelo é o sabichão.
+  - Todo motion fecha com CTA suave do app, tela real do app e botão pequeno. Nunca o selo "@corrersemdoer".
+  - Conjunto da tela centralizado na altura do Reels, texto nunca de ponta a ponta, cores chapadas com contraste e variadas no feed.
+  - Mostrar o roteiro e esperar o sim dele antes de gerar voz (gasta créditos).
+  - Nunca usar travessão nem emoji nas respostas para ele.
+
