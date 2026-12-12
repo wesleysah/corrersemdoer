@@ -43,6 +43,7 @@ Do pedido ao MP4, como foi feito nos 17 motions de dezembro de 2026. As fontes d
   - Trilha `musica.py` "calma" (`producao/mot2/`), abaixando sob a voz.
   - Mix: voz 1,0, efeitos 0,55, trilha 0,12 a 0,15. Master em -14 LUFS e -1 dBTP, fade-out de 0,8 s.
 - **Sem eco** (ele reclamou de eco em 12/12): as vozes do ElevenLabs vêm com cauda de sala. Passar `dereverb.py` (gera as vozes secas), filtrar abaixo de 80 Hz e baixar 2,5 dB em 320 Hz (a região que embola a sala), não deixar o compressor subir a cauda e cortar os efeitos curtos (pop em 0,2 s, certo e erro em 0,45 s). Referência: `producao/motions/inclina-mas-nao-deita/fonte/tools/`.
+- A Zel (Sonhador) vem com eco forte, "falando dentro de uma garrafa" (reclamou duas vezes). Ele escolheu manter a voz e tirar o eco: `dereverb.py` com t60 0,55 e força 1,45, depois highpass 90 Hz, -4,5 dB em 480 Hz, -1,5 dB em 1 kHz e +2 dB em 3,2 kHz. Ver `producao/motions/correr-no-calor/fonte/`.
 - Bip da batida de cadência igual ao do app: seno 1400 Hz, curto, no bpm escolhido.
 
 ## 6. Kit para começar um motion novo

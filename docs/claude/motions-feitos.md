@@ -24,6 +24,7 @@ Catálogo dos motions do Correr Sem Doer, com tema, paleta e duração. As fonte
 | novela-42k | Cada um tem o seu 42K: a Maratonista quer os 42, o Sonhador só quer 5K sem parar | laranja e azul intercalando | 67,9 s |
 | inclina-mas-nao-deita | Inclinar o corpo: pouquinho e do tornozelo, não da cintura (Sonhador cheirando o asfalto) | amarelo #F6DD2B e azul royal #2F6BEA chapados | 51,8 s |
 | respiracao-fortao | Respirar correndo: nariz e boca liberados, barriga enche e o ombro fica quieto, puxa em 3 e solta em 2, teste da fala (o Fortão ensina, com desenhos do caminho do ar) | roxo #6B45D1 e rosa #FF8FA3 chapados | 50,2 s |
+| correr-no-calor | Correr no calor de Mossoró: Lampião correu do sol; horário (cedinho ou fim da tarde), roupa leve e clara, água antes, durante e depois, diminuir o ritmo e sinais de alerta (192) | amarelo #F6DD2B e laranja #E24A15 chapados (cores de calor, pedido dele) | 77,3 s |
 
 Os 10 roteiros do PDF dele viraram motion (1 a 10). O 11 e os outros seis foram roteiros novos, aprovados por ele.
 
@@ -31,6 +32,7 @@ Os 10 roteiros do PDF dele viraram motion (1 a 10). O 11 e os outros seis foram 
 
 - Reprovado: verde mata no pace (refeito em turquesa); céu na respiração (12/12: o feed já estava azul demais, trocado por rosa); grafite (escuro demais, sem contraste); vermelho e céu no roteiro 2 (voltou ao laranja e azul).
 - Aprovado: café e amarelo (roteiro 3), rosa e areia (roteiro 4), amarelo e azul royal (inclinar o corpo), laranja e azul intercalando como padrão.
+- Pedido dele (12/12): amarelo e laranja chapados, cores de calor, no motion do calor (entregue, aguardando revisão).
 - No remake da corrida, a largada foi para fundo amarelo porque ele achou o azul escuro demais ali.
 
 ## Desempenho no Instagram (prints dele até 12/12/2026)

@@ -237,7 +237,7 @@ Antes de criar ou mexer em qualquer motion, vídeo, Reels, Stories ou peça com 
 | [docs/claude/motions.md](docs/claude/motions.md) | Regras visuais: formato, respiro, centralização, fecho com CTA, cores, fonte, logo, elementos, movimento e regras de saúde da Meta |
 | [docs/claude/personagens-e-vozes.md](docs/claude/personagens-e-vozes.md) | Sonhador, Corredor, Maratonista, maratonista fortão e Joelho; papel de cada um; vozes do ElevenLabs |
 | [docs/claude/fluxo-de-producao.md](docs/claude/fluxo-de-producao.md) | Do roteiro ao MP4: aprovação, voz, pasta do Drive, scripts de render e de som, áudio sem eco, entrega |
-| [docs/claude/motions-feitos.md](docs/claude/motions-feitos.md) | Os 17 motions feitos, com tema, paleta e duração; paletas aprovadas e reprovadas; desempenho no Instagram; temas que viralizam |
+| [docs/claude/motions-feitos.md](docs/claude/motions-feitos.md) | Os 18 motions feitos, com tema, paleta e duração; paletas aprovadas e reprovadas; desempenho no Instagram; temas que viralizam |
 | [docs/claude/preferencias.md](docs/claude/preferencias.md) | Como o Wesley gosta de trabalhar: escrita, qualidade, aprovação e análise de Meta Ads |
 
 - Fontes dos motions (scripts, marcas de tempo, legendas): `producao/motions/<nome>/`. Os MP4, MP3 e capas não ficam no repositório.

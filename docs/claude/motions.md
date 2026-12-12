@@ -30,6 +30,8 @@ Leia junto: [personagens-e-vozes.md](personagens-e-vozes.md), [fluxo-de-producao
 
 ## 4. Fecho e CTA
 
+- Direção de conteúdo (pedido dele, 12/12/2026): focar em motions informativos (respiração, postura, posição, técnica, calor), porque são os que a galera salva e manda por direct; os de venda forte não engajam. Fórmula: 90% educativo, humor só se ajudar; no fim, um detalhe de que aquilo tem no app, CTA do Correr Sem Doer e gancho para tocar no link.
+
 - Todo motion termina com CTA suave do app, mesmo os educativos. Nunca fecho mudo: sempre uma narração curta de CTA (ex.: "Corre no seu ritmo, com o Correr Sem Doer. Começa hoje.").
 - O fecho mostra o logo grande, uma tela real do app (dentro de um celular simples) e um botão pequeno.
 - Botão de CTA pequeno e discreto ("Começar hoje", "Monte o seu"): o anúncio já tem o botão da Meta. Texto 13 a 14 px, altura cerca de 34 px, largura justa ao texto.
@@ -96,6 +98,7 @@ Troca de fundo: círculo que cresce a partir de (180, 352), 0,6 s, easeOutCubic.
 - Selos de certo e errado: círculo verde ou vermelho, borda noite 3 px, sombra 3x4.
 - Pílulas: branco ou amarelo claro, borda noite 2,5 a 3 px, sombra 3x4.
 - Balões de fala: seta curta e triangular (cerca de 13 px), balão logo acima da cabeça de quem fala ou ao lado da boca. Nada de seta longa, fina ou torta. Quando duas falas se seguem, a pergunta sai antes da resposta para os balões não se sobreporem. Balão nunca em cima de outro personagem nem do desenho explicativo: se o quadro estiver cheio, o personagem sai do quadro e o balão vai para o rodapé (pedido dele na respiração, 12/12).
+- Balões pequenos, com letra menor: o balão é só complemento, porque a narração já diz o texto. Balão justo ao texto, sem sobra de espaço, e nunca dominando a tela (pedido dele no motion do calor, 12/12; no código, escala 0,8 do tamanho antigo).
 - Telas reais do app: `video/app/*.mp4` e as telas do `app/index.html`, dentro de um celular simples (borda #10183A, raio 26). Mostrar a tela inteira, com os botões (ex.: Pausar e Pular trecho).
 - Arquivos do app, fontes, personagens e elementos sempre tirados deste repositório.
 - Desenho explicativo (ele gostou do fluxo coração, veia e músculo do roteiro 8 e pediu de novo na respiração): painel creme com o corpo em corte simples, etiquetas com linha pontilhada até a parte, caminhos que se desenham aos poucos e bolinhas correndo por eles no tempo da fala. Chapado e colorido, nunca raio-x de verdade (fundo preto com osso branco foi descartado por ele). Referência: `producao/motions/respiracao-fortao/fonte/tools/desenho.py` (pulmões que enchem, diafragma, traqueia, fluxo pelo nariz e pela boca, velocímetro, pegadas).

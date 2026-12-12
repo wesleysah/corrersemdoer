@@ -10,6 +10,7 @@ Os personagens vêm da biblioteca `ART` do app (`app/index.html`), em SVG animad
 | **Corredor** | roupa amarela | o sabichão: o lado certo, o que entende e explica | `corre`, `amarelo` |
 | **Maratonista** | roupa oficial sempre: top verde e 3 medalhas | a experiente, tem o desafio dela (ex.: só chega a 28 km e quer os 42) | `verde`, `base.boneco(mara)` |
 | **Maratonista fortão** | branco, loiro, franjinha caindo à esquerda (de quem olha) sobre a fita vermelha na testa, sem camisa, sarado de corredor (não de musculação), 3 medalhas iguais às da Maratonista, desenho simétrico como o dela; short noite com friso laranja; sem barba, número ou relógio | o que ensina o jeito certo em temas de corpo, força e técnica (ex.: "Correr deixa magrelo?", "Respiração com o Fortão") | `producao/motions/personagens/maratonista-fortao/` |
+| **Lampião** | cangaceiro de desenho: chapéu de couro de meia-lua com estrela, óculos redondos, cartucheiras cruzadas e bornais coloridos | personagem convidado do motion do calor (Mossoró, junho de 1927): aparece só na abertura e num tirar de chapéu calado no último segundo, para não encher a cena | `producao/motions/correr-no-calor/fonte/lampiao.py` |
 | **Joelho** | o mascote do app | reclama, avisa, faz piada ("Eu avisei", "Dessa vez não fui eu") | `joelho`, `joelhoDor`, `joelhoPlaca` |
 
 Regras fixas:
@@ -22,6 +23,7 @@ Regras fixas:
 
 - Ele gosta de humor e de personagens que falam entre si (diálogo, cada um com a própria voz), como em "Cada um tem o seu 42K" e "Inclinar o corpo".
 - Humor brasileiro e nordestino funciona (ex.: a lista "sarapatel, buchada de bode, torresmo, dois litros de refrigerante... PROIBIDO!").
+- Humor da terra dele (Mossoró, RN): Lampião correndo do sol, asfalto fritando ovo, moletom "pra suar mais". Ele pediu para pesquisar a cidade e a região antes de escrever, para não ficar aleatório.
 - A piada é sempre sobre a pressa, a compra exagerada ou a falta de plano, nunca sobre o corpo.
 
 ## Vozes (ElevenLabs, modelo eleven_v4)
@@ -33,6 +35,7 @@ Regras fixas:
 | Corredor | Luiz | td1pAqucJKi0fIG1UBXD |
 | Joelho (nos diálogos) | Sergio | RGbeQtiShYRDVCrd9b9w |
 | Maratonista | Angela | JgC47uWQV1gKpJtcT73r |
+| Lampião | "Lampiao", criada no ElevenLabs (senhor nordestino, "caba da peste", sotaque forte; ele escolheu a amostra 1) | Qlxep9a4lknZLl7cAReW |
 | Maratonista fortão | Bruno (galã de novela, galanteador, pedido dele) | HDNjMGNzhjXlh3sYMYQI |
 
 - Nos motions só com narração, o Luciano faz tudo, inclusive as falas do Joelho.
