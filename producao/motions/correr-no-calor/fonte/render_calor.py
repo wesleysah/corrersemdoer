@@ -110,11 +110,23 @@ def btxt(lines, size, times=None, v=0.0, cor=NOITE, ac=LARANJA, lh=1.25):
     return out
 
 
+BAL_ESC = 0.8   # regra dele (12/12): balão é só complemento da narração, então pequeno e com letra menor
+
+
 def balao(v, t0, t1, x, y, w_, h_, tail, lines, size=14, times=None):
+    """balão de fala justo ao texto. (x,y,w_,h_) é a área máxima: o balão encolhe para o tamanho do texto,
+    fica centrado nessa área na horizontal e mantém a base (perto de quem fala)."""
     p = B(seg(v, t0, 0.32)) * (1 - seg(v, t1, 0.25))
     if p <= 0.001: return ''
-    inner = f'<g transform="translate({x + w_ / 2:.2f} {y + h_ / 2:.2f})">{btxt(lines, size, times, v)}</g>'
-    return Bs.balao_fala(x, y, w_, h_, tail, inner, p)
+    fs = size * BAL_ESC
+    sp = tw(' ', fs, 800) - 0.03 * fs
+    lw = max(sum(tw(w.strip('*'), fs, 800, -0.03) for w in ln) + sp * (len(ln) - 1) for ln in lines)
+    nw = lw + 26
+    nh = len(lines) * fs * 1.25 + 13
+    nx = cl(x + w_ / 2 - nw / 2, 22, W - 22 - nw)
+    ny = y + h_ - nh
+    inner = f'<g transform="translate({nx + nw / 2:.2f} {ny + nh / 2:.2f})">{btxt(lines, fs, times, v)}</g>'
+    return Bs.balao_fala(nx, ny, nw, nh, tail, inner, p)
 
 
 def entra(v, t0, d=0.4):
@@ -165,7 +177,7 @@ def cena1(t, v):
         pf = seg(v, M['mossoro'] + 0.1, 0.25)
         s += grp(L.frente('bravo'), xl, gy, sc * (1 + 0.06 * math.sin(math.pi * pf)))
     # títulos
-    s += tit(v, -0.25, M['bando'] - 0.15, [['Junho', 'de'], ['*1927.*']], 'Y', 40, 168, times=[-0.25, 0.15])
+    s += tit(v, -0.25, M['bando'] - 0.15, [['Junho'], ['de', '*1927*']], 'Y', 40, 168, times=[-0.25, 0.15])
     s += tit(v, M['bando'] - 0.05, 99, [['O', 'bando', 'de', '*Lampião*'], ['chegou', 'em', '*Mossoró...*']], 'Y', 27, 176,
              times=[M['bando'] - 0.05, M['mossoro'] - 0.05])
     return s
@@ -360,6 +372,7 @@ def cena6(t, v):
 
 
 # ------------------------------------------------------------------ s7: sinais de alerta
+Y192_T, Y192 = 256, 430   # tela do 192: texto em 3 linhas e pílula mais perto, bloco centralizado
 SINAIS = [('tontura', 'tontura'), ('enjoo', 'enjoo'), ('cabeca', 'dor de cabeça'), ('caibra', 'cãibra')]
 
 
@@ -386,8 +399,8 @@ def cena7(t, v):
     pC = entra(v, M['procura'] - 0.05, 0.4) * (1 - seg(v, M['confusao'] - 0.3, 0.3))
     if pC > 0:
         s += grp(PC.cruz(0, 0, 1.0), 180, 410, 1.8 * pC)
-    s += tit(v, M['confusao'] - 0.1, 99, [['Confusão', 'ou', 'desmaio'], ['é', '*emergência.*']], 'Y',
-             times=[M['confusao'] - 0.1, M['emergencia'] - 0.1])
+    s += tit(v, M['confusao'] - 0.1, 99, [['Confusão'], ['ou', 'desmaio'], ['é', '*emergência.*']], 'Y', 34, Y192_T,
+             times=[M['confusao'] - 0.1, M['confusao'] + 0.45, M['emergencia'] - 0.1])
     pD = entra(v, M['liga'] - 0.1, 0.45)
     if pD > 0:
         fs = 30
@@ -398,13 +411,13 @@ def cena7(t, v):
         pl += PC.telefone(-ww / 2 + 38, 0, 1.0, VERMELHO)
         pl += text(-ww / 2 + 70, fs * 0.36, 'Liga 192', fs, 800, BRANCO, 'start', -0.03)
         pulse = 1 + 0.04 * max(0, math.sin((v - M['liga']) * 6)) if v > M['liga'] + 0.4 else 1
-        s += grp(pl, 180, 410, pD * pulse)
+        s += grp(pl, 180, Y192, pD * pulse)
     # sirene: ondas em volta do 192
     if v > M['liga'] + 0.2:
         for i in range(2):
             q = ((v - M['liga']) * 0.9 + i * 0.5) % 1
             hw = (tw('Liga 192', 30, 800, -0.03) + 92) / 2 + 6
-            s += f'<rect x="{180 - hw - 30 * q:.2f}" y="{410 - 41 - 12 * q:.2f}" width="{2 * hw + 60 * q:.2f}" height="{82 + 24 * q:.2f}" rx="{41 + 12 * q:.2f}" fill="none" stroke="{VERMELHO}" stroke-width="3" opacity="{0.7 * (1 - q):.3f}"/>'
+            s += f'<rect x="{180 - hw - 30 * q:.2f}" y="{Y192 - 41 - 12 * q:.2f}" width="{2 * hw + 60 * q:.2f}" height="{82 + 24 * q:.2f}" rx="{41 + 12 * q:.2f}" fill="none" stroke="{VERMELHO}" stroke-width="3" opacity="{0.7 * (1 - q):.3f}"/>'
     return s
 
 
