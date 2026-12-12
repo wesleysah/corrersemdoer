@@ -15,7 +15,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Extras vendidos dentro do app:**
   - "Do 5K aos 10K";
   - "Acesso para um amigo" / "Corra com alguém";
-  - guias curtos (PR de 12/12/2026, ainda sem produto na Cakto): "Seu primeiro tênis" (R$ 9,90), "Comer pra correr" (R$ 14,90) e "Playlist no ritmo" (R$ 7,90). Chaves `tenis`, `comida` e `playlist`; conteúdo em `GUIAS` e tela `T.guia` no `app/index.html`. O botão de compra mostra "Em breve" até o link entrar em `CHK` e o ID do produto em `CSD_EXTRAS_PROD`.
+  - guias curtos (PR de 12/12/2026; produtos na Cakto criados em 12/12/2026: tênis 1f29b33d, comida 534a98bb, playlist 2dd4f022; o do tênis é order bump do checkout no lugar do 10K): "Seu primeiro tênis" (R$ 9,90), "Comer pra correr" (R$ 14,90) e "Playlist no ritmo" (R$ 7,90). Chaves `tenis`, `comida` e `playlist`; conteúdo em `GUIAS` e tela `T.guia` no `app/index.html`. Imagens e textos do checkout em `docs/extras/bumps/`. Um extra novo só vende com o link em `CHK` e o ID do produto em `CSD_EXTRAS_PROD`; sem isso o botão mostra "Em breve".
   - Os IDs desses produtos na Cakto estão em `CSD_EXTRAS_PROD`, em `api/_base.php`.
 - **Acesso:**
   - Válido por **1 ano** a partir da compra.

@@ -51,9 +51,9 @@ const CSD_TESTADORES = [
 const CSD_EXTRAS_PROD = [
   '10k'   => 'd4450aaf-63b6-4bb5-a111-aae2ef7a751b', // Do 5K aos 10K
   'amigo' => 'cc0bbfa1-3056-4067-b3d6-45139a864a5d', // Acesso para um amigo
-  'tenis'    => '', // Guia do primeiro tênis (R$ 9,90). Preencher quando o produto existir na Cakto.
-  'comida'   => '', // Alimentação do corredor iniciante (R$ 14,90). Idem.
-  'playlist' => '', // Playlist de cadência (R$ 7,90). Idem.
+  'tenis'    => '1f29b33d-e6a2-4245-bb2a-e0446000990c', // Guia do primeiro tênis (R$ 9,90)
+  'comida'   => '534a98bb-ad15-4bcb-8465-408f938461b5', // Alimentação do corredor iniciante (R$ 14,90)
+  'playlist' => '2dd4f022-1f76-464a-8b99-8fabc72139bc', // Playlist de cadência (R$ 7,90)
 ];
 function csd_extra_do_produto($prod) { foreach (CSD_EXTRAS_PROD as $x => $id) { if ($id !== '' && $id === $prod) return $x; } return ''; }
 function csd_ativo($l, $k) {
