@@ -30,6 +30,8 @@ Leia junto: [personagens-e-vozes.md](personagens-e-vozes.md), [fluxo-de-producao
 
 ## 4. Fecho e CTA
 
+- Direção de conteúdo (pedido dele, 12/12/2026): focar em motions informativos (respiração, postura, posição, técnica, calor), porque são os que a galera salva e manda por direct; os de venda forte não engajam. Fórmula: 90% educativo, humor só se ajudar; no fim, um detalhe de que aquilo tem no app, CTA do Correr Sem Doer e gancho para tocar no link.
+
 - Todo motion termina com CTA suave do app, mesmo os educativos. Nunca fecho mudo: sempre uma narração curta de CTA (ex.: "Corre no seu ritmo, com o Correr Sem Doer. Começa hoje.").
 - O fecho mostra o logo grande, uma tela real do app (dentro de um celular simples) e um botão pequeno.
 - Botão de CTA pequeno e discreto ("Começar hoje", "Monte o seu"): o anúncio já tem o botão da Meta. Texto 13 a 14 px, altura cerca de 34 px, largura justa ao texto.
