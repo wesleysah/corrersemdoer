@@ -45,6 +45,7 @@ function csd_salva($l) {
 const CSD_TESTADORES = [
   'b8bcf31ef42a40393c9ccc5c0684c47e60b6e3a0e810fc39f8a45f158b55aa15', // amigo 1 (29/11/2026)
   '919e4aae54ff9d9108a44c1be39a82310bb3eb16fe9678625c638d9c9a767602', // amigo 2 (29/11/2026)
+  'a4d07cd4247485bc60f487c1361022fe18385d140cc30699d842930a2c2b7d2b', // Wesley, dono do app: acesso e todos os extras (13/12/2026)
 ];
 // Extras vendidos como order bump (ou avulsos, pela aba Extras do app). Cada um é um produto na Cakto.
 // Preencha com o ID do produto na Cakto. Vazio = extra ainda não está à venda.
