@@ -442,7 +442,7 @@ let TOTAL_SEM = PLANO.length;
 const EXTRAS = Object.assign({'10k':false, amigo:false, tenis:false, comida:false, playlist:false, amigoEmail:'', podeConvidar:false}, window.CSD_EXTRAS||{});
 /* Links de compra avulsa dos extras na Cakto. Vazio = mostra "em breve". */
 const CHK = {'10k':'https://pay.cakto.com.br/6864tq8', amigo:'https://pay.cakto.com.br/ivo9xj4', tenis:'https://pay.cakto.com.br/w3mddik', comida:'https://pay.cakto.com.br/3b2xp4n', playlist:'https://pay.cakto.com.br/weo7ycg'};
-/* Indique um amigo: oferta de R$ 39,95 (15% off), só por convite. Vazio = botão inativo até a oferta existir na Cakto. */
+/* Indique um amigo: sem cupom por enquanto. Vazio = botão inativo (Disponível em breve). Quando o cupom existir na Cakto, voltar o selo e a frase do desconto no card. */
 const CONVITE = {link:'', preco:'39,95', de:'47'};
 function eh10(){ return S && S.plano==='10k'; }
 function usaPlano(){ PLANO = eh10() ? PLANO10 : PLANO5; TOTAL_SEM = PLANO.length; }
@@ -1079,8 +1079,8 @@ function msgAmigo(email){
 }
 function cardConvite(){
   const ok=!!CONVITE.link;
-  return '<div class="card next convite mt20"><div class="hero cv"><span class="chip">Convite</span><span class="chip dur">15% off</span><div class="hfig cvj">'+ART.joelho+'</div></div>'
-    +'<h3>Indique um amigo</h3><p class="cv-txt"><span class="ln">Ele ganha 15% de desconto</span><span class="ln">pra correr com você.</span></p>'
+  return '<div class="card next convite mt20"><div class="hero cv"><span class="chip">Convite</span><div class="hfig cvj">'+ART.joelho+'</div></div>'
+    +'<h3>Indique um amigo</h3><p class="cv-txt"><span class="ln">Chame alguém</span><span class="ln">pra correr com você.</span></p>'
     +'<button class="btn mt12'+(ok?'':' off')+'" data-act="convidar"'+(ok?'':' disabled')+'>Mandar convite</button>'+(ok?'':'<p class="cv-breve">Disponível em breve</p>')+'</div>';
 }
 function enviaConvite(){
@@ -1099,7 +1099,15 @@ const XT_GUIAS = [
   ['playlist','Guia','Playlist no ritmo','A batida certa pra cada fase do plano, pra montar no seu app de música.',['BPM de cada fase, do 1º treino aos 5K','Exemplos conferidos pra começar','Teste com a batida do app'],'Quero o guia da playlist']
 ];
 T.extras = function(){
-  let h='<div class="scr">'+topo()+cardConvite()+'<p class="eyebrow mt24">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
+  let h='<div class="scr">'+topo()+'<p class="eyebrow">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
+  // Guias curtos (tênis, comida, playlist)
+  XT_GUIAS.forEach(([x,tag,tit,txt,itens,cta])=>{
+    const tem=EXTRAS[x];
+    h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem?' ok':'')+'">'+(tem?'Liberado ✓':tag)+'</span>'+(tem?'':'<span class="preco"><small>R$ </small>'+PRECO[x]+'</span>')+'</div>';
+    h+='<h2 class="h2 mt12">'+tit+'</h2><p class="small mt8">'+txt+'</p>';
+    h+= tem ? '<button class="btn" data-act="abreGuia" data-g="'+x+'">Abrir o guia</button>' : '<ul>'+itens.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+botaoCompra(x,cta);
+    h+='</div>';
+  });
   // 10K
   const tem10=EXTRAS['10k'], fez5=S.ok && !eh10() && S.week>=PLANO5.length;
   h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem10?' ok':'')+'">'+(tem10?'Liberado ✓':'Plano extra')+'</span>'+(tem10?'':'<span class="preco"><small>R$ </small>'+PRECO['10k']+'</span>')+'</div>';
@@ -1128,14 +1136,7 @@ T.extras = function(){
     h+='<p class="small mt12">Pra liberar, entre no app com o e-mail da sua compra.</p>';
   }
   h+='</div>';
-  // Guias curtos (tênis, comida, playlist)
-  XT_GUIAS.forEach(([x,tag,tit,txt,itens,cta])=>{
-    const tem=EXTRAS[x];
-    h+='<div class="card xt"><div class="xt-top"><span class="tag'+(tem?' ok':'')+'">'+(tem?'Liberado ✓':tag)+'</span>'+(tem?'':'<span class="preco"><small>R$ </small>'+PRECO[x]+'</span>')+'</div>';
-    h+='<h2 class="h2 mt12">'+tit+'</h2><p class="small mt8">'+txt+'</p>';
-    h+= tem ? '<button class="btn" data-act="abreGuia" data-g="'+x+'">Abrir o guia</button>' : '<ul>'+itens.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+botaoCompra(x,cta);
-    h+='</div>';
-  });
+  h+=cardConvite();
   h+='<p class="small center mt24">Dúvida? Chama no Instagram <b>@correrSemDoer</b></p>';
   return h+'</div>'+nav('extras');
 };
