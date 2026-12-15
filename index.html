@@ -528,21 +528,14 @@ footer .note{font-size:12.5px}
 .hero-preco b{color:var(--amarelo-claro);font-weight:800;font-size:19px;letter-spacing:-.02em}
 .hero-preco span{display:block;font-size:13px;font-weight:600;opacity:.9}
 .hero-cel{width:min(48vw,calc((100svh - 410px) * .496),205px)}
-/* barra fixa de compra no celular, sempre visível (10/12/2026) */
-.barra-compra{position:fixed;left:50%;bottom:0;z-index:60;width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--azul);color:var(--creme);box-shadow:0 -8px 24px rgba(20,30,80,.28);transform:translateX(-50%)}
-.barra-espaco{height:calc(80px + env(safe-area-inset-bottom));background:var(--azul)}
-.bc-preco{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;white-space:nowrap}
-.bc-preco .l1{font-size:13px;font-weight:600;opacity:.85}
-.bc-preco .l1 s{text-decoration-thickness:2px}
-.bc-preco .l2{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--amarelo-claro)}
-.barra-compra .bc-btn{min-height:52px;padding:10px 22px;font-size:17px;white-space:nowrap;box-shadow:4px 4px 0 #142A73}
-.barra-compra .bc-btn:hover{box-shadow:2px 2px 0 #142A73}
 /* topo com o vídeo real do app; o bloco do celular desce pra 2ª seção (15/12/2026) */
 .hero-vid{min-height:0;display:block;padding:clamp(24px,4svh,40px) 0 40px}
 .hero-vid .lgo{margin-bottom:14px}
 .hero .h1-vid{font-size:clamp(25px,7vw,29px);line-height:1.08;letter-spacing:-.035em;max-width:11.5em;margin:0 auto;color:var(--creme)}
 .hero-vid .vid-app{margin-top:18px;width:min(74vw,300px,max(210px,calc((100svh - 330px) * .5625)))}
-.hero-vid .vid-som{color:var(--creme);opacity:.92}
+.vid-selos{display:flex;flex-direction:column;align-items:center;gap:7px;margin:20px auto 0}
+.vid-selos span{display:inline-block;padding:5px 16px 6px;border-radius:999px;background:var(--branco);color:var(--azul);font-size:13.5px;font-weight:700;line-height:1.2;letter-spacing:-.01em;box-shadow:0 2px 0 rgba(20,30,80,.18)}
+.hero-vid .vid-som{color:var(--creme);opacity:.7;font-size:12px;font-weight:600;margin-top:14px}
 .sec-app h2{max-width:11em}
 .sec-app .hero-cel{width:min(56vw,230px);margin:24px auto 28px}
 .sec-app .hero-preco{color:var(--azul)}
@@ -557,7 +550,7 @@ footer .note{font-size:12.5px}
 
 <!-- 1. Topo: o app funcionando (vídeo real) -->
 <header class="hero hero-vid bg-laranja"> <div class="wrap"> <div class="lgo" role="img" aria-label="Correr Sem Doer"><span class="bal">nem doeu!</span><span class="a">correr</span><span class="b">sem doer</span></div> <h1 class="h1-vid">Veja o app<br><span class="k">funcionando.</span></h1>
-<div class="vid-app"><video id="vj" loop autoplay src="video/app-real.mp4" poster="video/app-real-capa.jpg" playsinline muted preload="metadata" width="720" height="1280" aria-label="Vídeo: o app Correr Sem Doer funcionando de verdade no celular, do treino guiado por voz ao fortalecimento"></video></div><a class="btn vid-cta" href="https://pay.cakto.com.br/yxjvbna">Quero começar</a><button type="button" class="vid-som" id="somJoelho">Ligue o som</button>
+<div class="vid-app"><video id="vj" loop autoplay src="video/app-real.mp4" poster="video/app-real-capa.jpg" playsinline muted preload="metadata" width="720" height="1280" aria-label="Vídeo: o app Correr Sem Doer funcionando de verdade no celular, do treino guiado por voz ao fortalecimento"></video></div><a class="btn vid-cta" href="https://pay.cakto.com.br/yxjvbna">Quero começar</a><div class="vid-selos"><span>Pagamento único</span><span>Sem mensalidade</span></div><button type="button" class="vid-som" id="somJoelho">Ligue o som</button>
 </div> </header>
 
 <!-- 2. O app -->
@@ -728,6 +721,5 @@ footer .note{font-size:12.5px}
   window.addEventListener('resize',aplica); aplica();
 })();
 </script>
-<div class="barra-espaco" aria-hidden="true"></div><div class="barra-compra" id="barraCompra"><div class="bc-preco"><span class="l1"><s>R$&nbsp;79</s> por</span><span class="l2">R$&nbsp;47</span></div><a class="btn bc-btn" href="https://pay.cakto.com.br/yxjvbna">Quero começar</a></div>
 </body>
 </html>
