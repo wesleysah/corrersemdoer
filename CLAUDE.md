@@ -236,6 +236,7 @@ Antes de criar ou mexer em qualquer motion, vídeo, Reels, Stories ou peça com 
 | Arquivo | O que tem |
 |---|---|
 | [docs/claude/motions.md](docs/claude/motions.md) | Regras visuais: formato, respiro, centralização, fecho com CTA, cores, fonte, logo, elementos, movimento e regras de saúde da Meta |
+| [docs/claude/padrao-motions.md](docs/claude/padrao-motions.md) | Padrão de motion aprovado pelo Wesley em 17/12/2026: inegociáveis (respiro, sincronia fala e cena, personagem protagonista, voz V4, SFX e trilha) e padrão flexível (medidas, caixinhas coloridas, paletas). Não é regra absoluta, é o ponto de partida |
 | [docs/claude/personagens-e-vozes.md](docs/claude/personagens-e-vozes.md) | Sonhador, Corredor, Maratonista, maratonista fortão e Joelho; papel de cada um; vozes do ElevenLabs |
 | [docs/claude/fluxo-de-producao.md](docs/claude/fluxo-de-producao.md) | Do roteiro ao MP4: aprovação, voz, pasta do Drive, scripts de render e de som, áudio sem eco, entrega |
 | [docs/claude/motions-feitos.md](docs/claude/motions-feitos.md) | Os 17 motions feitos, com tema, paleta e duração; paletas aprovadas e reprovadas; desempenho no Instagram; temas que viralizam |

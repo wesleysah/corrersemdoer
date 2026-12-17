@@ -2,7 +2,7 @@
 
 Guia para qualquer motion novo (Reels, Stories, anúncio). Junta o padrão visual tirado dos vídeos aprovados e todas as regras que o Wesley foi dando até 12/12/2026. Quando uma regra daqui conflitar com algo mais antigo do CLAUDE.md, vale esta (é mais recente).
 
-Leia junto: [personagens-e-vozes.md](personagens-e-vozes.md), [fluxo-de-producao.md](fluxo-de-producao.md) e [motions-feitos.md](motions-feitos.md).
+Leia junto: [padrao-motions.md](padrao-motions.md) (padrão aprovado pelo Wesley em 17/12/2026, em dois níveis: inegociáveis e padrão flexível; em conflito com este guia, vale o padrão, que é mais recente), [personagens-e-vozes.md](personagens-e-vozes.md), [fluxo-de-producao.md](fluxo-de-producao.md) e [motions-feitos.md](motions-feitos.md).
 
 ## 1. Formato
 
