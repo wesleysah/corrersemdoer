@@ -930,11 +930,15 @@ T.hoje = function(){
   h+='<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<S.sess?'ok':(i===S.sess?'now':''))+'">'+(i<S.sess?'✓':i+1)+'</i>').join('')+'</div>';
   if(!noIcone()) h+='<button class="inst-link" data-act="abreInstalar">'+IC_CEL_LINK+'<span>Coloque o app na tela inicial</span></button>';
   const anda=!t.segs.some(x=>x.t==='corre');
-  const proxDia=(()=>{ if(tipo==='corrida') return ''; for(let k=1;k<=7;k++){ const d=(hoje+k)%7; if(S.dias.includes(d)) return k===1?'amanhã':DIAS_L[d]; } return ''; })();
+  // Já correu hoje (mesmo num dia de corrida)? O card mostra o próximo dia de corrida, não "Hoje".
+  const dia0=ts=>{ const d=new Date(ts); d.setHours(0,0,0,0); return +d; };
+  const correuHoje=S.hist.some(x=>x.tipo==='corrida' && dia0(x.ts)===dia0(Date.now()));
+  const proxDia=(()=>{ if(tipo==='corrida' && !correuHoje) return ''; for(let k=1;k<=7;k++){ const d=(hoje+k)%7; if(S.dias.includes(d)) return k===1?'amanhã':DIAS_L[d]; } return ''; })();
+  const proxTxt=proxDia==='amanhã'?'amanhã':((proxDia==='sábado'||proxDia==='domingo')?'no ':'na ')+proxDia;
   const dur=t.aberto?(eh10()?'80 min':'50 min'):Math.round(t.dur/60)+' min';
-  h+='<div class="card next mt20"><div class="hero'+(anda?' anda':'')+'"><span class="chip">'+(proxDia||'Hoje')+'</span><span class="chip dur">'+dur+'</span><div class="hfig">'+(anda?ART.anda:ART.corre)+'</div></div><h3>'+t.titulo+'</h3><button class="btn mt12" data-act="iniciarCorrida">Começar treino</button>'+avisoSom()+'</div>';
+  h+='<div class="card next mt20"><div class="hero'+(anda?' anda':'')+'"><span class="chip">'+(proxDia||'Hoje')+'</span><span class="chip dur">'+dur+'</span><div class="hfig">'+(anda?ART.anda:ART.corre)+'</div></div><h3>'+t.titulo+'</h3>'+(correuHoje&&proxDia?'<p class="small mt8" style="text-align:center">Hoje você já correu.<br>O próximo é '+proxTxt+'.</p>':'')+'<button class="btn'+(correuHoje?' sec':'')+' mt12" data-act="iniciarCorrida">Começar treino</button>'+avisoSom()+'</div>';
   const tipoTxt={corrida:['Corrida','var(--laranja)','C'],forca:['Fortalecimento','var(--azul-vivo)','F'],descanso:['Descanso','var(--verde)','D']}[tipo];
-  h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><h3 class="h3">Hoje: '+tipoTxt[0].toLowerCase()+'</h3></div>';
+  h+='<div class="card"><div class="daytype"><div class="ico" style="background:'+tipoTxt[1]+';color:var(--creme)">'+tipoTxt[2]+'</div><h3 class="h3">Hoje: '+tipoTxt[0].toLowerCase()+(tipo==='corrida'&&correuHoje?' feita ✓':'')+'</h3></div>';
   const letra=S.forcaN%2===0?'A':'B';
   h+='<div class="exrow" aria-hidden="true">'+FORCA[letra].ex.slice(0,4).map(e=>'<div>'+ART['ex_'+e.id]+'</div>').join('')+'</div>';
   h+='<button class="btn azul mt16" data-act="verForca">Começar fortalecimento</button>'+avisoSom()+'';
