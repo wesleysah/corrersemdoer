@@ -442,8 +442,8 @@ let TOTAL_SEM = PLANO.length;
 const EXTRAS = Object.assign({'10k':false, amigo:false, tenis:false, comida:false, playlist:false, amigoEmail:'', podeConvidar:false}, window.CSD_EXTRAS||{});
 /* Links de compra avulsa dos extras na Cakto. Vazio = mostra "em breve". */
 const CHK = {'10k':'https://pay.cakto.com.br/6864tq8', amigo:'https://pay.cakto.com.br/ivo9xj4', tenis:'https://pay.cakto.com.br/w3mddik', comida:'https://pay.cakto.com.br/3b2xp4n', playlist:'https://pay.cakto.com.br/weo7ycg'};
-/* Indique um amigo: sem cupom por enquanto. Vazio = botão inativo (Disponível em breve). Quando o cupom existir na Cakto, voltar o selo e a frase do desconto no card. */
-const CONVITE = {link:'', preco:'39,95', de:'47'};
+/* Indique um amigo: convite sem cupom por enquanto, link da página de vendas com UTMs de indicação. Se um dia houver cupom na Cakto, trocar o link e voltar a frase do desconto no texto e no card. */
+const CONVITE = {link:'https://corrersemdoer.com.br/'};
 function eh10(){ return S && S.plano==='10k'; }
 function usaPlano(){ PLANO = eh10() ? PLANO10 : PLANO5; TOTAL_SEM = PLANO.length; }
 function metaTxt(){ return eh10() ? '10K' : '5K'; }
@@ -1088,7 +1088,7 @@ function enviaConvite(){
   if(!CONVITE.link) return;
   const cod=EXTRAS.ref||'APP';
   const url=CONVITE.link+(CONVITE.link.includes('?')?'&':'?')+'utm_source=convite&utm_medium=app&utm_campaign=indique&utm_content='+encodeURIComponent(cod);
-  const txt='Tô usando o Correr Sem Doer, um app que me leva do zero aos 5K sem dor, com o Joelho falando no meu ouvido em cada treino. 🏃\n\nCom o meu convite você ganha 15% de desconto: de R$ '+CONVITE.de+' por R$ '+CONVITE.preco+'.\n\n👉 '+url;
+  const txt='Tô usando o Correr Sem Doer, um app que me leva do zero aos 5K sem dor, com o Joelho falando no meu ouvido em cada treino. 🏃\n\nBora correr comigo? Começa pela semana 1:\n\n👉 '+url;
   if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); return; }
   try{ navigator.clipboard.writeText(txt); }catch(e){}
   modal('<h2 class="h2">Convite copiado!</h2><p class="sub">Cole no WhatsApp ou onde quiser mandar.</p><button class="btn mt20" data-act="fecha">Beleza</button>');
