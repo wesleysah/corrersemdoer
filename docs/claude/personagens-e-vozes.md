@@ -9,7 +9,7 @@ Os personagens vêm da biblioteca `ART` do app (`app/index.html`), em SVG animad
 | **Sonhador** | camisa laranja, corpo mais cheio, sempre com fones de ouvido e a etiqueta de tênis novo "R$ 899" no tênis | o que não sabe nada: compra tudo, acelera no começo, quer pular etapas. É o lado errado em toda comparação | `festa` e `boneco(gordo=True)` |
 | **Corredor** | roupa amarela | o sabichão: o lado certo, o que entende e explica | `corre`, `amarelo` |
 | **Maratonista** | roupa oficial sempre: top verde e 3 medalhas | a experiente, tem o desafio dela (ex.: só chega a 28 km e quer os 42) | `verde`, `base.boneco(mara)` |
-| **Maratonista fortão** | branco, loiro, franjinha caindo à esquerda (de quem olha) sobre a fita vermelha na testa, sem camisa, sarado de corredor (não de musculação), 3 medalhas iguais às da Maratonista, desenho simétrico como o dela; short noite com friso laranja; sem barba, número ou relógio | aparece em temas de corpo e força (ex.: "Correr deixa magrelo?") | `producao/motions/personagens/maratonista-fortao/` |
+| **Maratonista fortão** | branco, loiro, franjinha caindo à esquerda (de quem olha) sobre a fita vermelha na testa, sem camisa, sarado de corredor (não de musculação), 3 medalhas iguais às da Maratonista, desenho simétrico como o dela; short noite com friso laranja; sem barba, número ou relógio | o que ensina o jeito certo em temas de corpo, força e técnica (ex.: "Correr deixa magrelo?", "Respiração com o Fortão") | `producao/motions/personagens/maratonista-fortao/` |
 | **Joelho** | o mascote do app | reclama, avisa, faz piada ("Eu avisei", "Dessa vez não fui eu") | `joelho`, `joelhoDor`, `joelhoPlaca` |
 
 Regras fixas:
@@ -33,6 +33,7 @@ Regras fixas:
 | Corredor | Luiz | td1pAqucJKi0fIG1UBXD |
 | Joelho (nos diálogos) | Sergio | RGbeQtiShYRDVCrd9b9w |
 | Maratonista | Angela | JgC47uWQV1gKpJtcT73r |
+| Maratonista fortão | Bruno (galã de novela, galanteador, pedido dele) | HDNjMGNzhjXlh3sYMYQI |
 
 - Nos motions só com narração, o Luciano faz tudo, inclusive as falas do Joelho.
 - Tags de emoção do eleven_v4 funcionam bem no texto: `[curious]`, `[warmly]`, `[laughs]`, `[sussurro]`.
