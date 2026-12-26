@@ -723,10 +723,10 @@ function audio(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioCo
 /* Saída mais alta para a voz e os bips (para vencer a música): ganho + limitador, sem distorcer. */
 let SAIDA=null;
 function saida(){ if(!AC) return null; if(SAIDA) return SAIDA;
-  try{ const lim=AC.createDynamicsCompressor(); lim.threshold.value=-10; lim.knee.value=2; lim.ratio.value=16; lim.attack.value=0.002; lim.release.value=0.2;
-    const g=AC.createGain(); g.gain.value=2.3; g.connect(lim); lim.connect(AC.destination); SAIDA=g; }catch(e){ SAIDA=AC.destination; }
+  try{ const lim=AC.createDynamicsCompressor(); lim.threshold.value=-5; lim.knee.value=2; lim.ratio.value=18; lim.attack.value=0.001; lim.release.value=0.2;
+    const g=AC.createGain(); g.gain.value=3.0; g.connect(lim); lim.connect(AC.destination); SAIDA=g; }catch(e){ SAIDA=AC.destination; }
   return SAIDA; }
-function bip(f, d, quando){ if(!AC) return; const t=(quando||AC.currentTime); const o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.5,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(saida()||AC.destination); o.start(t); o.stop(t+d+0.02); }
+function bip(f, d, quando){ if(!AC) return; const t=(quando||AC.currentTime); const o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.14,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(saida()||AC.destination); o.start(t); o.stop(t+d+0.02); }
 function vib(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 function pegaVoz(){ try{ const vs=speechSynthesis.getVoices(); vozPt = vs.find(v=>/pt[-_]BR/i.test(v.lang)) || vs.find(v=>/^pt/i.test(v.lang)) || null; }catch(e){} }
 if('speechSynthesis' in window){ pegaVoz(); speechSynthesis.onvoiceschanged=pegaVoz; }
