@@ -1088,7 +1088,7 @@ function enviaConvite(){
   if(!CONVITE.link) return;
   const cod=EXTRAS.ref||'APP';
   const url=CONVITE.link+(CONVITE.link.includes('?')?'&':'?')+'utm_source=convite&utm_medium=app&utm_campaign=indique&utm_content='+encodeURIComponent(cod);
-  const txt='Tô usando o Correr Sem Doer, um app que me leva do zero aos 5K sem dor, com o Joelho falando no meu ouvido em cada treino. 🏃\n\nBora correr comigo? Começa pela semana 1:\n\n👉 '+url;
+  const txt='Tô usando o Correr Sem Doer, um app que me leva do zero aos 5K sem dor, com o Joel falando no meu ouvido em cada treino. 🏃\n\nBora correr comigo? Começa pela semana 1:\n\n👉 '+url;
   if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); return; }
   try{ navigator.clipboard.writeText(txt); }catch(e){}
   modal('<h2 class="h2">Convite copiado!</h2><p class="sub">Cole no WhatsApp ou onde quiser mandar.</p><button class="btn mt20" data-act="fecha">Beleza</button>');
