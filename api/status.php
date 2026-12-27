@@ -14,5 +14,7 @@ echo json_encode([
   'email_normalizado_len' => strlen($e), 'email_na_lista' => isset($l[$k]), 'email_ativo' => !empty($l[$k]['ativo'] ?? false), 'registro' => $l[$k] ?? null,
   'hashes' => array_map(fn($h) => substr($h, 0, 12), array_keys($l)),
   'falhas' => is_file(CSD_DADOS . '/tentativas.log') ? array_slice(file(CSD_DADOS . '/tentativas.log', FILE_IGNORE_NEW_LINES), -8) : [],
+  'webhook_log' => is_file(CSD_DADOS . '/webhook.log') ? array_slice(file(CSD_DADOS . '/webhook.log', FILE_IGNORE_NEW_LINES), -15) : [],
+  'alertas' => is_file(CSD_DADOS . '/alertas.log') ? array_slice(file(CSD_DADOS . '/alertas.log', FILE_IGNORE_NEW_LINES), -15) : [],
   'segredo_existe' => is_file(CSD_DADOS . '/segredo.txt'), 'php' => PHP_VERSION, 'dir_script' => __DIR__,
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
