@@ -89,7 +89,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 | `api/_base.php` | Constantes e funções: convite, demo, cookies, lista de compradores, extras |
 | `api/cakto.php` | Webhook da Cakto: compra libera, reembolso/chargeback tira |
 | `api/liberar.php` | Liberação manual (cortesia/teste) com chave |
-| `api/conferir.php` | Conferência automática (agendador, a cada 10 min): vendas pagas na Cakto x liberados; só abre o que falta |
+| `api/conferir.php` | Conferência automática (agendador, a cada 5 min): vendas pagas na Cakto x liberados; só abre o que falta |
 | `api/status.php` | Diagnóstico de acesso |
 | `api/uso.php` | Contador anônimo da demonstração e painel (`?k=CHAVE`) |
 | `api/amigo.php` | Extra "Corra com alguém": libera o app para 1 e-mail de amigo |
