@@ -37,6 +37,7 @@ function cf_lista() {
 }
 function cf_credencial() {
   $f = CSD_DADOS . '/cakto.env'; $c = [];
+  if (is_file($f) && (fileperms($f) & 0777) !== 0600) { @chmod($f, 0600); clearstatcache(); } // só o dono lê a chave
   foreach (is_file($f) ? file($f, FILE_IGNORE_NEW_LINES) : [] as $linha) {
     if (preg_match('/^\s*(CAKTO_CLIENT_ID|CAKTO_CLIENT_SECRET)\s*=\s*(.*?)\s*$/', $linha, $m)) $c[$m[1]] = trim($m[2], " \t\"'");
   }
@@ -63,7 +64,7 @@ function cf_token($novo = false) {
   $t = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
   if (!$novo && is_array($t) && ($t['dono'] ?? '') === $dono && ($t['ate'] ?? 0) > time() + 300) return (string)$t['token'];
   [$cod, $d] = cf_http('/public_api/token/', '', ['client_id' => $cred[0], 'client_secret' => $cred[1]]);
-  if ($cod !== 200 || empty($d['access_token'])) { cf_log(['erro' => 'token', 'http' => $cod]); cf_fim(3, "a Cakto recusou a credencial (http $cod)"); }
+  if ($cod !== 200 || empty($d['access_token'])) { cf_log(['erro' => 'token', 'http' => $cod]); cf_fim(3, in_array($cod, [400, 401, 403], true) ? "a Cakto recusou a credencial (http $cod)" : "a Cakto não respondeu ao pedido de token (http $cod)"); }
   cf_grava($f, json_encode(['dono' => $dono, 'ate' => time() + (int)($d['expires_in'] ?? 3600), 'token' => $d['access_token']]));
   return (string)$d['access_token'];
 }
