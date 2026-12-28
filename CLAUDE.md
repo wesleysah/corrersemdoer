@@ -69,6 +69,13 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - redireciona o domínio antigo `corrersemdoer.dablioagencia.com`;
   - bloqueia `api/_base.php`, scripts `.py`, arquivos `.md` e a pasta `producao/`.
 - **Dados dos compradores:** ficam no servidor, **fora** do repositório, em `../../csd-dados` (lista, segredo, logs). Nunca versionar.
+- **Conferência automática das vendas (28/12/2026):** `api/conferir.php` cobre o app e todos os extras de `CSD_EXTRAS_PROD`.
+  - Existe porque o aviso da Cakto pode não chegar: em 26 e 27/12/2026 a proteção do Hostinger contra robôs respondeu 403 a dois avisos, e a Cakto não tenta de novo quando recebe 403.
+  - Só abre pedido que está `paid` agora, nunca fecha acesso, não mexe em quem foi tirado à mão e não manda mensagem.
+  - Olha os últimos 7 dias a cada rodada e todas as vendas uma vez por dia. `--ensaio` mostra sem gravar; `--tudo` confere tudo.
+  - Credencial da Cakto (chave de API só com `read` e `orders`) em `csd-dados/cakto.env`. Nunca versionar nem mostrar.
+  - Registro em `csd-dados/conferencia.log`; cópia da lista de antes da última abertura em `csd-dados/compradores-antes-da-conferencia.json`.
+- **Extra novo:** além de `CHK` e `CSD_EXTRAS_PROD`, inclua o produto no webhook "Acesso ao app Correr Sem Doer" da Cakto. Comida, tênis e playlist ficaram fora dele até 27/12/2026, e quem comprou não recebeu.
 - **Ferramentas:** não há minificador de JS instalado.
 
 ### Estrutura
@@ -82,6 +89,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 | `api/_base.php` | Constantes e funções: convite, demo, cookies, lista de compradores, extras |
 | `api/cakto.php` | Webhook da Cakto: compra libera, reembolso/chargeback tira |
 | `api/liberar.php` | Liberação manual (cortesia/teste) com chave |
+| `api/conferir.php` | Conferência automática (agendador, a cada 10 min): vendas pagas na Cakto x liberados; só abre o que falta |
 | `api/status.php` | Diagnóstico de acesso |
 | `api/uso.php` | Contador anônimo da demonstração e painel (`?k=CHAVE`) |
 | `api/amigo.php` | Extra "Corra com alguém": libera o app para 1 e-mail de amigo |
