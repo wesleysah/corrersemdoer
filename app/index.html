@@ -1203,7 +1203,7 @@ function spTocaAudio(chave){
   };
   if(window.CSD_SP_AUDIOS){ toca(); return; }
   const sc=document.createElement('script');
-  sc.src='/app/semana-perdida-audios.js'; sc.onload=toca;
+  sc.src='/app/sp-audio-'+chave.slice(0,2)+'.php'; sc.onload=toca;
   sc.onerror=()=>joelhoDiz('Não consegui carregar o áudio agora. Confira a internet e tente de novo.','Ops');
   document.head.appendChild(sc);
 }
