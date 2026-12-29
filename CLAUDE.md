@@ -165,7 +165,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - semáforo com celulares pulsando.
 - **Bônus:** técnica em destaque, com 6 comparações certo x errado.
 - **Oferta:**
-  - selo de tempo limitado;
+  - selo "Só até a virada do ano" em 2 linhas (desde 28/12/2026; antes era "Oferta por tempo limitado"). Trocar em 01/01/2027;
   - de R$ 79 por R$ 47;
   - "Pagamento único, sem mensalidade";
   - bloco de preço com bastante respiro e o 47 grande;
