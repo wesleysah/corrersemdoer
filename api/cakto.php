@@ -15,6 +15,7 @@ const CSD_OFERTAS = [
   'w3mddik' => 'tenis',
   '3b2xp4n' => 'comida',
   'weo7ycg' => 'playlist',
+  '3ug3bvd' => 'semana-perdida', // Protocolo Semana Perdida (29/12/2026, vendido só nos Extras)
 ];
 const CSD_CHECKOUTS = [
   '1385898' => '',
@@ -23,6 +24,7 @@ const CSD_CHECKOUTS = [
   '1457134' => 'tenis',
   '1457135' => 'comida',
   '1457136' => 'playlist',
+  '1584428' => 'semana-perdida',
 ];
 
 function csd_wh_log($arquivo, $o) {
@@ -49,6 +51,7 @@ function csd_resolve_produto($d) {
   if (array_key_exists($prod, CSD_CHECKOUTS)) return CSD_CHECKOUTS[$prod];
   $nome = mb_strtolower((string)($d['product']['name'] ?? ($d['offer']['name'] ?? '')), 'UTF-8');
   if ($nome !== '' && str_contains($nome, 'correr sem doer')) {
+    if (str_contains($nome, 'semana perdida')) return 'semana-perdida';
     if (str_contains($nome, 'playlist')) return 'playlist';
     if (str_contains($nome, 'tênis') || str_contains($nome, 'tenis')) return 'tenis';
     if (str_contains($nome, 'alimenta')) return 'comida';

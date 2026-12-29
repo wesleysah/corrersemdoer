@@ -328,6 +328,14 @@ input[type=file]{display:none}
 .xt-teaser{display:grid;gap:6px;width:100%;margin-top:18px;text-align:left;background:#FFF4B8;border:3px solid var(--azul);border-radius:20px;box-shadow:4px 4px 0 var(--azul);padding:14px 16px;font:inherit;color:var(--azul);cursor:pointer}
 .xt-teaser .tag{justify-self:start;color:var(--creme)}
 .xt-teaser b{font-size:16.5px}
+.xt .tag.novo{background:var(--laranja);color:var(--creme)}
+.sp-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.sp-opt{background:var(--branco);border:3px solid var(--azul);border-radius:16px;box-shadow:4px 4px 0 var(--azul);padding:16px 12px;font:inherit;font-weight:800;font-size:14.5px;color:var(--azul);cursor:pointer;text-align:center}
+.sp-opt span{display:block;font-size:24px;margin-bottom:6px}
+.sp-audio{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--branco);border:3px solid var(--azul);border-radius:16px;box-shadow:4px 4px 0 var(--azul);padding:14px 16px;font:inherit;color:var(--azul);cursor:pointer;margin-top:12px}
+.sp-audio .play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--laranja);color:var(--creme);display:grid;place-items:center;font-size:16px;font-weight:800}
+.sp-audio b{display:block;font-size:15px}
+.sp-audio small{color:var(--azul-txt);font-size:12.5px}
 .xt-teaser span:last-child{font-size:13px;color:var(--azul-txt)}
 .bubble.dir{flex-direction:row-reverse}
 .bubble.dir .msg{border-radius:18px 18px 6px 18px;background:#FFF4B8}
@@ -439,9 +447,9 @@ const PLANO10 = [
 const PLANO5 = PLANO;
 let TOTAL_SEM = PLANO.length;
 /* Extras comprados (order bump ou depois, na aba Extras). Vem do servidor em window.CSD_EXTRAS. */
-const EXTRAS = Object.assign({'10k':false, amigo:false, tenis:false, comida:false, playlist:false, amigoEmail:'', podeConvidar:false}, window.CSD_EXTRAS||{});
+const EXTRAS = Object.assign({'10k':false, amigo:false, tenis:false, comida:false, playlist:false, 'semana-perdida':false, amigoEmail:'', podeConvidar:false}, window.CSD_EXTRAS||{});
 /* Links de compra avulsa dos extras na Cakto. Vazio = mostra "em breve". */
-const CHK = {'10k':'https://pay.cakto.com.br/6864tq8', amigo:'https://pay.cakto.com.br/ivo9xj4', tenis:'https://pay.cakto.com.br/w3mddik', comida:'https://pay.cakto.com.br/3b2xp4n', playlist:'https://pay.cakto.com.br/weo7ycg'};
+const CHK = {'10k':'https://pay.cakto.com.br/6864tq8', amigo:'https://pay.cakto.com.br/ivo9xj4', tenis:'https://pay.cakto.com.br/w3mddik', comida:'https://pay.cakto.com.br/3b2xp4n', playlist:'https://pay.cakto.com.br/weo7ycg', 'semana-perdida':'https://pay.cakto.com.br/3ug3bvd'};
 /* Indique um amigo: convite sem cupom por enquanto, link da página de vendas com UTMs de indicação. Se um dia houver cupom na Cakto, trocar o link e voltar a frase do desconto no texto e no card. */
 const CONVITE = {link:'https://corrersemdoer.com.br/'};
 function eh10(){ return S && S.plano==='10k'; }
@@ -1070,7 +1078,7 @@ T.evolucao = function(){
   return h+nav('evolucao');
 };
 /* ---------- Extras ---------- */
-const PRECO = {'10k':'19,90', amigo:'19,90', tenis:'9,90', comida:'14,90', playlist:'7,90'};
+const PRECO = {'10k':'19,90', amigo:'19,90', tenis:'9,90', comida:'14,90', playlist:'7,90', 'semana-perdida':'14,90'};
 function botaoCompra(x, txt){
   if(!CHK[x]) return '<button class="btn" disabled>Em breve</button>';
   return '<a class="btn" href="'+CHK[x]+'" target="_blank" rel="noopener">'+txt+'</a><p class="nota">Pagamento seguro pela Cakto. Use o mesmo e-mail do app.<br>Já pagou? <button class="link" style="display:inline;margin:0;padding:0;font-size:13px" data-act="xtAtualiza">Toque aqui pra liberar</button></p>';
@@ -1101,6 +1109,13 @@ const XT_GUIAS = [
 ];
 T.extras = function(){
   let h='<div class="scr">'+topo()+'<p class="eyebrow">Extras</p><h1 class="h1">Quer ir mais longe?</h1><p class="sub">Coisas a mais pra sua corrida. Comprou, libera aqui mesmo, no mesmo app.</p>';
+  // Protocolo Semana Perdida: primeiro card, com etiqueta NOVO (pedido do Wesley, 29/12/2026)
+  const temSP=EXTRAS['semana-perdida'];
+  h+='<div class="card xt"><div class="xt-top"><span class="tag '+(temSP?'ok':'novo')+'">'+(temSP?'Liberado ✓':'NOVO')+'</span>'+(temSP?'':'<span class="preco"><small>R$ </small>'+PRECO['semana-perdida']+'</span>')+'</div>';
+  h+='<h2 class="h2 mt12">Protocolo Semana Perdida</h2><p class="small mt8">Perdeu dias? A gente te coloca de volta, sem recomeçar do zero.</p>';
+  h+= temSP ? '<button class="btn" data-act="abreSemana">Abrir o protocolo</button>'
+    : '<ul><li>Plano de retorno na hora, pra sua situação</li><li>Treino de retorno guiado pelo Joel</li><li>Áudios do Joel pros dias difíceis</li></ul><button class="btn" data-act="abreSemana">Conhecer o protocolo</button>';
+  h+='</div>';
   // Guias curtos (tênis, comida, playlist)
   XT_GUIAS.forEach(([x,tag,tit,txt,itens,cta])=>{
     const tem=EXTRAS[x];
@@ -1141,6 +1156,87 @@ T.extras = function(){
   h+='<p class="small center mt24">Dúvida? Chama no Instagram <b>@correrSemDoer</b></p>';
   return h+'</div>'+nav('extras');
 };
+
+/* ---------- Protocolo Semana Perdida (extra vendido só nos Extras) ---------- */
+const SP_PLANOS = {
+  dias:{ic:'📅', rot:'Perdi 1 ou 2 dias', t:'1 ou 2 dias não mudam nada',
+    joel:'Ei, pausa curta não apaga nada do que você construiu. A gente ajusta a semana e segue, sem compensar e sem culpa.',
+    itens:['<b>Hoje:</b> treino de retorno leve, pra recolocar o corpo no ritmo.','<b>Depois:</b> você segue o plano da semana normalmente, de onde parou.','<b>Fortalecimento:</b> continua 2x na semana, nos dias sem corrida, uns 10 minutinhos em casa.']},
+  semana:{ic:'🗓️', rot:'Perdi a semana', t:'Perdeu a semana? Volta uma casa, não pro zero',
+    joel:'Pensa assim: você parou na semana 4 e perdeu uns 10 dias. Não recomeça do zero, não. A gente repete o último treino da semana 3 e depois volta pra semana 4.',
+    itens:['<b>Hoje:</b> treino de retorno leve, sem pressa.','<b>Próximo treino:</b> o último da semana anterior à pausa — um que você já conhece.','<b>Se estiver tudo verde, sem dor:</b> você retoma a semana em que parou.']},
+  doente:{ic:'🤒', rot:'Fiquei doente', t:'Voltando de doença: devagar é o caminho',
+    joel:'Só volta quando estiver se sentindo bem, tá? Se o médico pediu repouso, o repouso é o treino. Sem pressa nenhuma comigo.',
+    itens:['<b>Hoje:</b> só caminhada guiada, sem trote.','<b>Próximos 2 treinos:</b> blocos curtos, abaixo do seu nível atual.','<b>Qualquer dor ou mal-estar:</b> para na hora e me conta no check-in no final.']},
+  viagem:{ic:'✈️', rot:'Viajei', t:'Viajou? O plano te esperou',
+    joel:'Viagem não é desistência. Você só pausou o plano — e ele ficou aqui, te esperando, do jeitinho que você deixou.',
+    itens:['<b>Hoje:</b> treino de retorno leve, pra matar a saudade.','<b>Depois:</b> retoma a semana em que parou.','<b>Sem compensar</b> os dias perdidos — nada de dobrar treino pra “pagar” a viagem.']},
+  chuva:{ic:'🌧️', rot:'Choveu, não deu pra sair', t:'Choveu? Não precisa esperar o sol',
+    joel:'Chuva não precisa virar desistência. Uma sessão curtinha mantém sua sequência viva até o tempo abrir.',
+    itens:['<b>Hoje:</b> caminhada guiada leve, sem impacto.','<b>Na semana:</b> mantém o fortalecimento, 2x, nos dias sem corrida.','<b>Próximo dia seco:</b> treino normal do plano, na rua.']},
+  desanimo:{ic:'😮‍💨', rot:'Só desanimei', t:'Desanimou? Normal. Vamos do menor passo',
+    joel:'Você não precisa de motivação pra treinar hoje. Só precisa calçar o tênis. Um minuto de cada vez, que eu vou com você.',
+    itens:['<b>Hoje:</b> só o treino de retorno mais leve que eu tenho.','<b>A meta é terminar,</b> não render. Ritmo hoje não importa.','<b>Depois</b> a gente decide o próximo dia. Um de cada vez.']}
+};
+const SP_AUDIOS = [
+  ['01-hoje-eu-nao-quero-ir','Hoje eu não quero ir','Joel · 28 seg'],
+  ['02-vergonha-de-voltar','Vergonha de voltar','Joel · 23 seg'],
+  ['03-meu-ritmo-caiu','Meu ritmo caiu','Joel · 21 seg'],
+  ['04-perdi-a-semana-inteira','Perdi a semana inteira','Joel · 23 seg'],
+  ['05-voltei-de-doenca','Voltei de doença','Joel · 24 seg'],
+  ['06-choveu-e-agora','Choveu, e agora?','Joel · 20 seg']
+];
+let spAudioEl=null, spTocando='';
+function spParaAudio(){ if(spAudioEl){ try{spAudioEl.pause();}catch(e){} } spTocando=''; }
+function spTocaAudio(chave){
+  if(spTocando===chave){ spParaAudio(); render(); return; }
+  const toca=()=>{
+    const b64=(window.CSD_SP_AUDIOS||{})[chave]; if(!b64) return;
+    const bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    spParaAudio();
+    spAudioEl=new Audio(URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'})));
+    spTocando=chave;
+    spAudioEl.onended=()=>{ spTocando=''; if(tela==='semanaPerdida') render(); };
+    spAudioEl.play().catch(()=>{ spTocando=''; render(); });
+    render();
+  };
+  if(window.CSD_SP_AUDIOS){ toca(); return; }
+  const sc=document.createElement('script');
+  sc.src='/app/semana-perdida-audios.js'; sc.onload=toca;
+  sc.onerror=()=>joelhoDiz('Não consegui carregar o áudio agora. Confira a internet e tente de novo.','Ops');
+  document.head.appendChild(sc);
+}
+T.semanaPerdida = function(){
+  if(!EXTRAS['semana-perdida']){
+    let h='<div class="scr">'+topo(true)+'<p class="eyebrow">Novo extra</p><h1 class="h1">Protocolo Semana Perdida</h1>'
+      +'<p class="sub">Doença, viagem, chuva, uma semana que desanda… acontece com todo mundo. O problema não é perder dias. É não saber como voltar — e acabar desistindo de vez.</p>';
+    h+='<div class="bubble mt24"><div class="who">'+ART.joelho+'</div><div class="msg">Perdeu dias? Não recomeça do zero, não. Eu te coloco de volta no plano, no seu ritmo. — Joel, seu treinador</div></div>';
+    h+='<div class="card xt"><h3 class="h3">O que você recebe</h3><ul>'
+      +'<li><b>Plano de retorno na hora</b> — você toca no que aconteceu e já sabe como fica sua semana.</li>'
+      +'<li><b>Treino de retorno guiado</b> — mais leve que o seu nível atual, com o Joel falando com você.</li>'
+      +'<li><b>Áudios de incentivo do Joel</b> — pros dias em que a vontade de desistir aparece.</li></ul>'
+      +'<p class="preco mt16"><small>R$ </small>'+PRECO['semana-perdida']+'</p><p class="small">Pagamento único, sem mensalidade. Garantia de 7 dias.</p>'
+      +botaoCompra('semana-perdida','Quero o Protocolo Semana Perdida')+'</div>';
+    return h+'</div>'+nav('extras');
+  }
+  let h='<div class="scr">'+topo(true)+'<p class="eyebrow">Protocolo Semana Perdida</p><h1 class="h1">Perdeu dias? A gente te coloca de volta.</h1><p class="sub">Toca no que aconteceu. Sem culpa, sem recomeçar do zero.</p>';
+  h+='<div class="sp-opts">'+Object.keys(SP_PLANOS).map(k=>'<button class="sp-opt" data-act="spSituacao" data-v="'+k+'"><span>'+SP_PLANOS[k].ic+'</span>'+SP_PLANOS[k].rot+'</button>').join('')+'</div>';
+  h+='<h2 class="h2 mt32">Áudios do Joel pros dias difíceis</h2><p class="small mt8">Toque pra ouvir. Toque de novo pra pausar.</p>';
+  h+=SP_AUDIOS.map(([ch,tit,sub])=>'<button class="sp-audio" data-act="spAudio" data-v="'+ch+'"><span class="play">'+(spTocando===ch?'❚❚':'▶')+'</span><span><b>'+tit+'</b><small>'+sub+(spTocando===ch?' · tocando':'')+'</small></span></button>').join('');
+  return h+'</div>'+nav('extras');
+};
+T.semanaPlano = function(){
+  const pl=SP_PLANOS[P.sit]||SP_PLANOS.semana;
+  if(!EXTRAS['semana-perdida']) return T.semanaPerdida();
+  let h='<div class="scr">'+topo(true)+'<p class="eyebrow">Seu plano de retorno</p><h1 class="h1">'+pl.t+'</h1>';
+  h+='<div class="bubble mt24"><div class="who">'+ART.joelho+'</div><div class="msg">'+pl.joel+' — Joel, seu treinador</div></div>';
+  h+='<div class="card xt"><h3 class="h3">Como fica sua semana</h3><ul>'+pl.itens.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+  h+='<button class="btn verde mt24" data-act="spTreino" data-v="'+(P.sit||'semana')+'">Começar meu treino de retorno</button>';
+  h+='<button class="link" data-act="abreSemana">Agora não, só queria saber</button>';
+  return h+'</div>'+nav('extras');
+};
+
 
 T.dias = function(){
   const d=P.d||S.dias;
@@ -1537,6 +1633,23 @@ A.repetirUltima=()=>{ S.week=TOTAL_SEM-1; S.sess=0; save(); go('hoje'); };
 A.abreTec=el=>go('tecItem',{id:el.dataset.id});
 A.abreProva=()=>go('prova');
 A.abreGuia=el=>go('guia',{g:el.dataset.g});
+A.abreSemana=()=>{ spParaAudio(); go('semanaPerdida'); };
+A.spSituacao=el=>{ spParaAudio(); go('semanaPlano',{sit:el.dataset.v}); };
+A.spAudio=el=>spTocaAudio(el.dataset.v);
+A.spTreino=el=>{
+  if(!EXTRAS['semana-perdida']) return;
+  spParaAudio();
+  const sit=el.dataset.v;
+  let tr;
+  if(sit==='doente'||sit==='chuva'){
+    tr={titulo:'Treino de retorno', desc:'Caminhada leve guiada, sem trote', leve:true, dur:1500,
+        segs:[{t:'aquece',s:AQ},{t:'caminha',s:900,firme:true},{t:'desaquece',s:DQ}]};
+  } else {
+    tr=treino(Math.max(0,Math.min(S.week,TOTAL_SEM-1)),0,true);
+    tr.titulo='Treino de retorno'; tr.leve=true;
+  }
+  iniciaPlayer(tr,'corrida');
+};
 A.guiaCk=el=>{ const k=P.g, i=+el.dataset.i, m=S.guiaCk||(S.guiaCk={}), c=m[k]||[]; m[k]=c.includes(i)?c.filter(x=>x!==i):c.concat(i); save(); render(); };
 A.abreInstalar=()=>go('instalar',{so:soPadrao()});
 A.instSo=el=>{ P.so=el.dataset.v; render(); };
