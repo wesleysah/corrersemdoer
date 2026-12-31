@@ -103,6 +103,9 @@ function cf_abre(&$l, $k, $extra, $o) {
   if ($extra === '') {
     $r['ativo'] = true; $r['em'] = date('c'); $r['pedido'] = (string)$o['id'];
     unset($r['saiu'], $r['motivo'], $r['por']);
+    // Pagou antes da entrada pelo ícone, mas só foi aberto agora: entra também pelo navegador, como quem comprou antes.
+    $pago = strtotime((string)($o['paidAt'] ?? ''));
+    if ($pago && CSD_ICONE_DESDE !== '' && $pago < strtotime(CSD_ICONE_DESDE . ' America/Fortaleza')) $r['navegador'] = true;
   } else { $r['extras'][$extra] = true; $r['pedidos_extras'][$extra] = (string)$o['id']; }
   $l[$k] = $r;
 }

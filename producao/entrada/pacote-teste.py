@@ -36,7 +36,7 @@ d.textContent='Só no teste: '+[E.iphone?'iPhone':E.android?'Android':'computado
 </body></html>"""))
 muda('manifest.webmanifest', ('"name": "Correr Sem Doer",\n "short_name": "Correr Sem Doer"', '"name": "Correr Sem Doer (teste)",\n "short_name": "Teste CSD"'))
 muda('api/_base.php', ("define('CSD_DADOS', dirname(__DIR__, 2) . '/csd-dados');", "define('CSD_DADOS', getenv('CSD_DADOS_TESTE') ?: dirname(__DIR__, 3) . '/csd-dados-teste');"),
-     ("const CSD_ICONE_DESDE = '';", "const CSD_ICONE_DESDE = '2026-12-31 00:00:00';"), ("dirname(__DIR__) . '" + B + "index.html'", "dirname(__DIR__) . '/index.html'"),
+     ("dirname(__DIR__) . '" + B + "index.html'", "dirname(__DIR__) . '/index.html'"),
      ("$_COOKIE['csd']", "$_COOKIE['csd_teste']"),
      ("  if (!is_file($f)) return [];\n", """  if (!is_file($f)) { // compras de mentira, só deste teste
     $c = fn($e) => hash('sha256', $e);
@@ -48,6 +48,7 @@ muda('api/_base.php', ("define('CSD_DADOS', dirname(__DIR__, 2) . '/csd-dados');
   }
 """))
 p = SAI / 'api/_base.php'; s = p.read_text()
+s = re.sub(r"const CSD_ICONE_DESDE = '[^']*';", "const CSD_ICONE_DESDE = '2026-12-31 00:00:00';", s)
 s = re.sub(r"const CSD_TESTADORES = \[.*?\];", "const CSD_TESTADORES = [];", s, flags=re.S)                        # ninguém de verdade no teste
 for n in ['CSD_WEBHOOK_HASH', 'CSD_CONVITE_HASH', 'CSD_PAINEL_HASH', 'CSD_PAINEL_HASH2']: s = re.sub(rf"define\('{n}', '[0-9a-f]+'\)", f"define('{n}', 'desligado-no-teste')", s)
 p.write_text(s)

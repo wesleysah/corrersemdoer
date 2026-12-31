@@ -21,7 +21,7 @@ function csd_robo_ia() {
 function csd_convite_ok($c) { $c = (string)$c; return $c !== '' && strlen($c) < 80 && hash_equals(CSD_CONVITE_HASH, hash('sha256', $c)); }
 // App só pelo ícone na tela do celular: vale para quem comprou deste momento em diante (horário de Fortaleza), ex.: '2027-01-02 10:00:00'.
 // Quem comprou antes continua entrando como sempre, no navegador ou no ícone. '' = ainda não vale para ninguém.
-const CSD_ICONE_DESDE = '';
+const CSD_ICONE_DESDE = '2026-12-31 19:40:00';
 if (!is_dir(CSD_DADOS)) { @mkdir(CSD_DADOS, 0700, true); }
 function csd_segredo() {
   $f = CSD_DADOS . '/segredo.txt';
