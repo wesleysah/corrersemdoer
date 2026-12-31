@@ -76,6 +76,15 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - Credencial da Cakto (chave de API só com `read` e `orders`) em `csd-dados/cakto.env`. Nunca versionar nem mostrar.
   - Registro em `csd-dados/conferencia.log`; cópia da lista de antes da última abertura em `csd-dados/compradores-antes-da-conferencia.json`.
 - **Extra novo:** além de `CHK` e `CSD_EXTRAS_PROD`, inclua o produto no webhook "Acesso ao app Correr Sem Doer" da Cakto. Comida, tênis e playlist ficaram fora dele até 27/12/2026, e quem comprou não recebeu.
+- **Entrada pelo ícone e cópia do progresso (31/12/2026, EM TESTE, ainda não publicada):**
+  - Existe porque o link da Cakto abre dentro do WhatsApp e o treino mora só no celular: uma cliente treinou uma semana no navegador e perdeu tudo.
+  - `app/entrada.js` tem as telas (abrir no navegador, pôr o ícone, ajuda, computador); `app/index.php` decide quem vê; o e-mail só é pedido no ícone. Nas telas, nunca citar Safari ou Chrome.
+  - `CSD_ICONE_DESDE` em `api/_base.php` (hora de Fortaleza) liga a regra "só pelo ícone" para quem comprar dali em diante. Vazio = tudo como antes. Quem comprou antes, testador e amigo de quem comprou antes entram como sempre. Depois de ligar, não mudar a data.
+  - Para liberar no navegador alguém que não consegue pôr o ícone: `"navegador": true` no registro da pessoa em `csd-dados/compradores.json`.
+  - Quem tem treino guardado no aparelho nunca vê tela na frente. Nunca mudar a chave `csd_app_v1`, os cookies `csd` e `csdc` nem o `id` do manifesto (`/app/`).
+  - Cópia do progresso: arquivo que fica com a pessoa, nada vai ao servidor. Campo novo em `S`? Incluir em `lerCopia()`, senão ele se perde ao trazer a cópia.
+  - `/comecar/` (link da Cakto) só conta a visita e leva para `/app/`.
+  - Teste em https://corrersemdoer.com.br/app-teste/comecar/, com dados e nomes separados. Montar: `producao/entrada/pacote-teste.py`. Conferir: `producao/entrada/testar.mjs`. Cada envio para a main troca o site inteiro e tira `app-teste/` do ar.
 - **Ferramentas:** não há minificador de JS instalado.
 
 ### Estrutura
