@@ -1103,7 +1103,7 @@ function copiaDepois(v){ try{ if(v) localStorage.setItem(COPIA_DEPOIS,v); return
 function copiaCartao(){
   if(!S.hist.length || (S.copia && (diasDe(S.copia)<30 || S.hist[S.hist.length-1].ts<Date.parse(S.copia+'T00:00:00')))) return '';
   const a=copiaDepois(); if(a && diasDe(a)<5) return '';
-  return '<div class="card copia"><h3 class="h3">'+(S.copia?'Hora de uma cópia nova':'Guarde uma cópia do seu treino')+'</h3><p class="small">'+(noIcone()?'Apagar o ícone ou trocar de celular':'Limpar o navegador ou trocar de celular')+' apaga tudo. Com a cópia, você volta de onde parou.</p><button class="btn mt16" data-act="guardarCopia">Guardar cópia</button><button class="link" data-act="copiaNao">Agora não</button></div>';
+  return '<div class="card copia"><h3 class="h3">'+(S.copia?'Hora de uma cópia nova':'Guarde uma cópia do seu treino')+'</h3><p class="small">'+(noIcone()?'Apagar o ícone ou trocar de&nbsp;celular':'Limpar o navegador ou trocar de&nbsp;celular')+' apaga tudo. Com&nbsp;a&nbsp;cópia, você volta de&nbsp;onde&nbsp;parou.</p><button class="btn mt16" data-act="guardarCopia">Guardar cópia</button><button class="link" data-act="copiaNao">Agora não</button></div>';
 }
 function copiaTexto(){ return JSON.stringify({app:COPIA_APP, v:1, data:diaISO(), estado:Object.assign({},S,{copia:diaISO()})}); }
 /* Lê só os campos conhecidos: o arquivo pode ter vindo de qualquer lugar. */
