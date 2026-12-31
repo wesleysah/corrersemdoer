@@ -1,7 +1,8 @@
 {
  "name": "Correr Sem Doer",
  "short_name": "Correr Sem Doer",
- "start_url": "/app/",
+ "id": "/app/",
+ "start_url": "/app/?icone=1",
  "scope": "/app/",
  "display": "standalone",
  "background_color": "#FBF8F0",

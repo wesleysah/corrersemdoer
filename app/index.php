@@ -39,7 +39,7 @@ if (csd_convite_ok($conv) && !csd_demo_acabou()) {
   // Entrou também com e-mail? Mostra os extras de verdade desse e-mail.
   $kc = csd_cookie_ok() ? csd_cookie_chave() : '';
   if ($kc === '') $h = str_replace('</head>', '<script>window.CSD_DEMO=1;</script></head>', $h);
-  csd_entrega_app($kc, str_replace('<link rel="manifest" href="/app/manifest.webmanifest">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h));
+  csd_entrega_app($kc, str_replace('<link rel="manifest" href="/app/manifest.webmanifest?v=2">', '<link rel="manifest" href="/app/manifest.php?c=' . rawurlencode($conv) . '">', $h));
   exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -52,14 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csd_log(['em' => date('c'), 'len_bruto' => strlen($bruto), 'len' => strlen($email), 'hash' => substr(hash('sha256', $email), 0, 12), 'nao_ascii' => preg_match('/[^\x20-\x7E]/', $bruto) ? bin2hex(preg_replace('/[\x20-\x7E]/', '', $bruto)) : '', 'ua' => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 120)]);
   $erro = $email ? 'Não achei esse e-mail. Use o mesmo da compra. Comprou agora? Espere 1 minuto e tente de novo.' : 'Digite o seu e-mail.';
 }
-if (csd_cookie_ok()) { csd_entrega_app(csd_cookie_chave()); exit; }
+$ligada = CSD_ICONE_DESDE !== ''; // entrada pelo ícone no ar
+$novo = false; // comprou depois da mudança: só pelo ícone, sem a saída "Eu já usava o app antes"
+if (csd_cookie_ok()) {
+  $k = csd_cookie_chave();
+  $novo = !csd_livre_do_icone(csd_lista(), $k);
+  // ?entrada=1: o próprio app mandou de volta, porque foi aberto fora do ícone por quem é novo e ainda não tem treino guardado
+  if (!$novo || !isset($_GET['entrada'])) { csd_entrega_app($k, null, $novo); exit; }
+}
+$fora = $ligada && $_SERVER['REQUEST_METHOD'] !== 'POST';
 $v = htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES);
 ?><!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Correr Sem Doer</title><meta name="robots" content="noindex"><meta name="theme-color" content="#E24A15">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Correr Sem Doer">
-<link rel="manifest" href="/app/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/icones/icone-180.png">
+<link rel="manifest" href="/app/manifest.webmanifest?v=2"><link rel="apple-touch-icon" href="/app/icones/icone-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -76,9 +84,48 @@ button{margin-top:18px;width:100%;font:800 19px 'Sora',Arial,sans-serif;color:#2
 .erro{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE0DC;color:#B4261B;font-size:14px;font-weight:600;line-height:1.45}
 .mais{padding:0 24px 40px;text-align:center;font-size:14px;line-height:1.5;text-wrap:balance}
 .mais a{color:#2547B5;font-weight:800}
-</style></head><body>
+<?php if ($ligada): ?>
+html{background:#FBF8F0}
+.topo{padding-top:calc(36px + env(safe-area-inset-top));padding-bottom:32px}.topo p{margin-inline:auto;max-width:22em}
+.comj{padding-bottom:0;overflow:hidden}.comj svg:not(svg svg){display:block;width:min(272px,76%);margin:14px auto -4px}
+.wrap{padding:26px 28px calc(40px + env(safe-area-inset-bottom))}
+.nq{white-space:nowrap}
+.bt{display:block;width:100%;margin:0;text-align:center;text-decoration:none;font:800 18px/1.2 'Sora',Arial,sans-serif;letter-spacing:-.01em;color:#2547B5;padding:17px 18px;border-radius:999px;background:#F6DD2B;border:4px solid #2547B5;box-shadow:5px 5px 0 #2547B5;cursor:pointer}
+.bt:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #2547B5}.bt+.bt,.bt.esp{margin-top:20px}
+.bt.leve{background:#FFFDF8;font-size:16px;padding:14px 18px;border-width:3px;box-shadow:4px 4px 0 #2547B5}
+.nota{margin:22px 0;padding:14px 16px;border-radius:16px;background:#FFF4B8;font-size:14.5px;line-height:1.5;font-weight:400;text-wrap:balance}
+.ou{margin:22px 0 0;text-align:center;font-size:15px;line-height:1.45;font-weight:600}.ou+.ps{margin-top:16px}
+.ps{list-style:none;display:grid;gap:14px}
+.pp{display:flex;gap:12px;align-items:center;background:#FFFDF8;border:3px solid #2547B5;border-radius:20px;box-shadow:4px 4px 0 #2547B5;padding:14px}
+.pp .n{flex:none;width:32px;height:32px;border-radius:50%;background:#E24A15;color:#FBF8F0;display:grid;place-items:center;font-weight:800;font-size:16px}
+.pp .tx{flex:1;min-width:0}.pp b{display:block;font-size:16px;line-height:1.25;letter-spacing:-.015em;font-weight:800;text-wrap:balance}
+.pp b em{font-style:normal;color:#C93D0E}.pp small{display:block;margin-top:5px;font-size:14px;line-height:1.4;color:#34479A;text-wrap:pretty}
+.pp .ic{flex:none;min-width:44px;display:grid;place-items:center}.pp .ic svg{width:36px;height:36px}.pp .ic img{width:46px;height:46px;border-radius:11px;display:block}
+.pp .ic i{font-style:normal;font-size:13px;font-weight:800;color:#0A7AFF;border:2.5px solid #0A7AFF;border-radius:999px;padding:6px 10px}
+.pp.ok{background:#E3F6EA}.pp.ok .n{background:#1B7F43}
+.lk{display:block;width:100%;margin:20px 0 0;padding:12px 8px;background:none;border:0;box-shadow:none;border-radius:12px;font:700 15.5px/1.3 'Sora',Arial,sans-serif;color:#2547B5;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lk+.lk{margin-top:2px}.bt:focus-visible,.lk:focus-visible{outline:3px solid #E24A15;outline-offset:3px}
+.qr{display:block;width:200px;height:200px;margin:6px auto 28px}
+.fora #form{display:none}html:not(.fora) #tela{display:none}
+<?php endif; ?>
+</style>
+<?php if ($ligada): ?>
+<script src="/app/entrada.js?v=1"></script>
+<script>
+/* Fora do ícone, a pessoa vê primeiro como abrir no navegador e pôr o ícone. O e-mail só aparece no ícone,
+   para quem já tem treino neste aparelho, para quem toca em "Eu já usava" e depois de uma tentativa com erro. */
+{const E=CsdEntrada;
+ if(E.noIcone()&&E.q.has('entrada'))location.replace('/app/');
+ else if(<?= $fora ? 'true' : 'false' ?>&&!E.noIcone()&&!E.temDados())document.documentElement.classList.add('fora');}
+</script>
+<?php endif; ?>
+</head><body>
+<?php if ($ligada): ?><div id="tela"></div><?php endif; ?>
+<div id="form">
 <header class="topo"><div class="logo" role="img" aria-label="Correr Sem Doer"><b>correr</b><span>sem doer</span></div>
-<h1>Bem-vindo de volta!</h1><p>Digite o e-mail que você usou na compra. É só uma vez neste celular.</p></header>
+<?php if ($ligada): ?><h1>Agora é só<br>o seu e-mail</h1><p>O mesmo que você usou na compra.<br>É só uma vez neste celular.</p></header>
+<?php else: ?><h1>Bem-vindo de volta!</h1><p>Digite o e-mail que você usou na compra. É só uma vez neste celular.</p></header>
+<?php endif; ?>
 <form method="post" action="/app/">
 <label for="email">Seu e-mail da compra</label>
 <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required value="<?= $v ?>">
@@ -86,4 +133,12 @@ button{margin-top:18px;width:100%;font:800 19px 'Sora',Arial,sans-serif;color:#2
 <button type="submit">Entrar</button>
 </form>
 <p class="mais">Ainda não tem o app? <a href="/">Conheça o correr sem doer</a></p>
+</div>
+<?php if ($ligada): ?>
+<script>
+if(document.documentElement.classList.contains('fora'))CsdEntrada.telas.monta({el:document.getElementById('tela'),url:location.origin+'/app/',qr:'/app/qr-entrada.svg?v=1',
+ topo:document.querySelector('#form .logo').outerHTML,joelho:<?= json_encode((string)@file_get_contents(__DIR__ . '/joelho-oi.svg'), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
+ jaUsava:<?= $novo ? 'false' : 'true' ?>,aoForm(){document.documentElement.classList.remove('fora');scrollTo(0,0)}});
+</script>
+<?php endif; ?>
 </body></html>

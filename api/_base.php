@@ -19,6 +19,9 @@ function csd_robo_ia() {
   return (bool)preg_match('/GPTBot|ChatGPT|OAI-SearchBot|OpenAI|Claude|anthropic|Perplexity|Manus|Google-Extended|GoogleOther|Gemini|CCBot|Bytespider|meta-externalagent|FacebookBot|Applebot-Extended|cohere|Diffbot|YouBot|DuckAssistBot|MistralAI|PetalBot|Amazonbot|python-requests|python-httpx|aiohttp|axios|node-fetch|undici|Go-http-client|curl|Wget|HeadlessChrome|Playwright|Puppeteer|Scrapy/i', $ua);
 }
 function csd_convite_ok($c) { $c = (string)$c; return $c !== '' && strlen($c) < 80 && hash_equals(CSD_CONVITE_HASH, hash('sha256', $c)); }
+// App só pelo ícone na tela do celular: vale para quem comprou deste momento em diante (horário de Fortaleza), ex.: '2027-01-02 10:00:00'.
+// Quem comprou antes continua entrando como sempre, no navegador ou no ícone. '' = ainda não vale para ninguém.
+const CSD_ICONE_DESDE = '';
 if (!is_dir(CSD_DADOS)) { @mkdir(CSD_DADOS, 0700, true); }
 function csd_segredo() {
   $f = CSD_DADOS . '/segredo.txt';
@@ -64,6 +67,19 @@ function csd_ativo($l, $k) {
   $por = $l[$k]['por'] ?? '';
   if ($por !== '') return csd_tem_extra($l, $por, 'amigo') && csd_ativo($l, $por);
   return true;
+}
+// Quem pode usar o app também fora do ícone: comprou antes da mudança (ou não tem data guardada), é testador, ganhou o acesso
+// de quem comprou antes, ou foi liberado à mão ("navegador": true no registro, para quem não consegue mesmo pôr o ícone).
+function csd_livre_do_icone($l, $k) {
+  $desde = CSD_ICONE_DESDE === '' ? 0 : (int)strtotime(CSD_ICONE_DESDE . ' America/Fortaleza');
+  if (!$desde || in_array($k, CSD_TESTADORES, true) || !empty($l[$k]['navegador'])) return true;
+  $por = (string)($l[$k]['por'] ?? '');
+  foreach ($por === '' ? [$k] : [$k, $por] as $x) {
+    if ($x === $por && in_array($x, CSD_TESTADORES, true)) return true;
+    $em = strtotime((string)($l[$x]['em'] ?? ''));
+    if (!$em || $em < $desde) return true;
+  }
+  return false;
 }
 function csd_tem_extra($l, $k, $x) {
   if (in_array($k, CSD_TESTADORES, true)) return true;
@@ -112,8 +128,10 @@ function csd_mascara($email) {
   return mb_substr($u, 0, 2, 'UTF-8') . str_repeat('•', max(3, min(6, mb_strlen($u, 'UTF-8') - 2))) . '@' . $d;
 }
 // Entrega o app com os extras de quem está usando.
-function csd_entrega_app($k, $html = null) {
+// $novo: comprou depois de CSD_ICONE_DESDE. O app aberto fora do ícone, sem treino guardado no aparelho, volta para a tela de entrada.
+function csd_entrega_app($k, $html = null, $novo = false) {
   $h = $html ?? file_get_contents(dirname(__DIR__) . '/app/index.html');
+  if ($novo) $h = preg_replace('/<html /', '<html data-so-icone ', $h, 1);
   $js = '<script>window.CSD_EXTRAS=' . json_encode(csd_extras_app($k), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
   $i = strpos($h, '</head>');
   echo $i === false ? $js . $h : substr_replace($h, $js, $i, 0);

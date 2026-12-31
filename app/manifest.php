@@ -7,4 +7,5 @@ header('Content-Type: application/manifest+json; charset=utf-8');
 header('Cache-Control: private, no-store');
 $m = json_decode(file_get_contents(__DIR__ . '/manifest.webmanifest'), true);
 $m['start_url'] = '/app/?convite=' . rawurlencode($c);
+unset($m['id']); // o ícone do convite continua sendo o mesmo de antes
 echo json_encode($m, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

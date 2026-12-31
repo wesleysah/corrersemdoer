@@ -1,3 +1,4 @@
+# DESATUALIZADO desde a entrada pelo ícone: a página /comecar/ agora só leva para /app/. Não rode: ele traria de volta os passos antigos.
 """Gera comecar/index.html: página que o comprador recebe depois da compra (e-mail da Cakto e redirecionamento)."""
 import json, os
 CH = json.load(open('/home/claude/motion1/rm/src/chars.json'))
