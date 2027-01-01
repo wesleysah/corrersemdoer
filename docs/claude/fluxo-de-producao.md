@@ -47,10 +47,11 @@ Do pedido ao MP4, como foi feito nos 17 motions de dezembro de 2026. As fontes d
 
 ## 6. Kit para começar um motion novo
 
-- Copiar a pasta de fonte mais recente e completa: `producao/motions/inclina-mas-nao-deita/fonte/tools/` (diálogo com várias vozes, dereverb) ou `producao/motions/novela-42k/fonte/tools/`.
+- Copiar a pasta de fonte mais recente e completa: `producao/motions/respiracao-fortao/fonte/tools/` (Fortão e Sonhador em diálogo, desenhos do caminho do ar, dereverb), `producao/motions/inclina-mas-nao-deita/fonte/tools/` ou `producao/motions/novela-42k/fonte/tools/`.
 - Os scripts têm caminhos fixos do ambiente em que foram feitos (`/home/user/<pasta>/tools`, fontes em `/home/user/fonts`, repositório em `/home/claude/wesleysah/corrersemdoer`). Ajustar antes de rodar.
 - Recriar o `ART.json` a partir do objeto `ART` do `app/index.html` (é a arte oficial; não desenhar personagem novo sem pedido).
 - Dependências: Python 3 com numpy e `resvg_py`, ffmpeg, fontes Sora estáticas do Google Fonts.
+- Sem as Sora estáticas, dá para usar a Sora variável (`sora-var.ttf`): o resvg escolhe o peso sozinho, e o `lib.font()` do `respiracao-fortao` mede o texto com o PIL usando `set_variation_by_axes` no peso pedido.
 - Para refazer o "Inclinar o corpo", por exemplo: copiar `fonte/tools` para a pasta de trabalho, pôr os MP3 no lugar e rodar `python3 tl.py 52.5 && python3 som.py && python3 grava.py saida.mp4`.
 
 ## 7. Entrega
