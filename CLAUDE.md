@@ -78,7 +78,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
 - **Extra novo:** além de `CHK` e `CSD_EXTRAS_PROD`, inclua o produto no webhook "Acesso ao app Correr Sem Doer" da Cakto. Comida, tênis e playlist ficaram fora dele até 27/12/2026, e quem comprou não recebeu.
 - **Entrada pelo ícone e cópia do progresso (publicada em 31/12/2026, vale para compras a partir das 19h40):**
   - Existe porque o link da Cakto abre dentro do WhatsApp e o treino mora só no celular: uma cliente treinou uma semana no navegador e perdeu tudo.
-  - `app/entrada.js` tem as telas (abrir no navegador, pôr o ícone, ajuda, computador); `app/index.php` decide quem vê; o e-mail só é pedido no ícone. Nas telas, nunca citar Safari ou Chrome.
+  - `app/entrada.js` tem as telas (abrir no navegador, pôr o ícone, ajuda, computador); `app/index.php` decide quem vê; o e-mail só é pedido no ícone. Nas telas, nunca citar Safari ou Chrome. A saída "Eu já usava o app antes" saiu em 01/01/2027, a pedido do dono (`jaUsava:false`): não trazer de volta.
   - `CSD_ICONE_DESDE` em `api/_base.php` (hora de Fortaleza) liga a regra "só pelo ícone" para quem comprar dali em diante. Vazio = tudo como antes. Quem comprou antes, testador e amigo de quem comprou antes entram como sempre. Depois de ligar, não mudar a data.
   - Para liberar no navegador alguém que não consegue pôr o ícone: `"navegador": true` no registro da pessoa em `csd-dados/compradores.json`.
   - Quem tem treino guardado no aparelho nunca vê tela na frente. Nunca mudar a chave `csd_app_v1`, os cookies `csd` e `csdc` nem o `id` do manifesto (`/app/`).
@@ -174,7 +174,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - semáforo com celulares pulsando.
 - **Bônus:** técnica em destaque, com 6 comparações certo x errado.
 - **Oferta:**
-  - selo "Só até a virada do ano" em 2 linhas (desde 28/12/2026; antes era "Oferta por tempo limitado"). Trocar em 01/01/2027;
+  - selo "Por tempo limitado" em 2 linhas, sem data (desde 01/01/2027; de 28/12 a 31/12/2026 foi "Só até a virada do ano");
   - de R$ 79 por R$ 47;
   - "Pagamento único, sem mensalidade";
   - bloco de preço com bastante respiro e o 47 grande;
