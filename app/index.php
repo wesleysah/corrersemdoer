@@ -45,6 +45,8 @@ if (csd_convite_ok($conv) && !csd_demo_acabou()) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $email = csd_norm($_POST['email'] ?? '');
   if ($email && csd_tem($email)) {
+    // Só para saber onde a pessoa trava: quando digitou o e-mail certo e se foi pelo ícone. Sem o e-mail, só o código dele.
+    @file_put_contents(CSD_DADOS . '/entradas.log', json_encode(['em' => date('c'), 'hash' => substr(hash('sha256', $email), 0, 12), 'icone' => ($_POST['ic'] ?? '') === '1', 'ua' => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 120)], JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
     setcookie('csd', csd_cookie_valor($email), ['expires' => time() + 365 * 86400, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
     header('Location: /app/'); exit;
   }
@@ -110,7 +112,7 @@ html{background:#FBF8F0}
 <?php endif; ?>
 </style>
 <?php if ($ligada): ?>
-<script src="/app/entrada.js?v=1"></script>
+<script src="/app/entrada.js?v=2"></script>
 <script>
 /* Fora do ícone, a pessoa vê primeiro como abrir no navegador e pôr o ícone. O e-mail só aparece no ícone,
    para quem já tem treino neste aparelho, para quem toca em "Eu já usava" e depois de uma tentativa com erro. */
@@ -130,12 +132,14 @@ html{background:#FBF8F0}
 <label for="email">Seu e-mail da compra</label>
 <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required value="<?= $v ?>">
 <?php if ($erro): ?><p class="erro"><?= htmlspecialchars($erro) ?></p><?php endif; ?>
+<input type="hidden" name="ic" id="ic" value="0">
 <button type="submit">Entrar</button>
 </form>
 <p class="mais">Ainda não tem o app? <a href="/">Conheça o correr sem doer</a></p>
 </div>
 <?php if ($ligada): ?>
 <script>
+document.getElementById('ic').value=CsdEntrada.noIcone()?'1':'0';
 if(document.documentElement.classList.contains('fora'))CsdEntrada.telas.monta({el:document.getElementById('tela'),url:location.origin+'/app/',qr:'/app/qr-entrada.svg?v=1',
  topo:document.querySelector('#form .logo').outerHTML,joelho:<?= json_encode((string)@file_get_contents(__DIR__ . '/joelho-oi.svg'), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
  jaUsava:<?= $novo ? 'false' : 'true' ?>,aoForm(){document.documentElement.classList.remove('fora');scrollTo(0,0)}});

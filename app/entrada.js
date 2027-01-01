@@ -65,6 +65,9 @@ CsdEntrada.telas = (() => {
   const href = (u, qualquer) => E.externo(u, qualquer).replace(/&/g, '&amp;');
   const copiar = cls => '<button type="button" class="bt ' + (cls || '') + '" data-en="copiar">Copiar o link</button>';
 
+  /* jaUsava === false: comprou há pouco e já digitou o e-mail. Sem este aviso, voltar aos passos parece que o acesso falhou. */
+  const certo = o => o.jaUsava === false ? '<p class="nota" style="margin-top:0"><b>Seu e-mail está&nbsp;certo.</b> Falta só colocar o app na tela e abrir pelo&nbsp;ícone.</p>' : '';
+
   /* o = {el, topo (html da logo), joelho (html do desenho), url, jaUsava (mostrar a saída de quem já usava), qr, aoForm} */
   function monta(o) {
     let tela = o.tela || (!E.celular ? 'pc' : E.dentro ? 'dentro' : 'passos');
@@ -72,26 +75,31 @@ CsdEntrada.telas = (() => {
     const cab = (h, p, j) => '<header class="topo' + (j ? ' comj' : '') + '">' + o.topo + '<h1>' + h + '</h1><p>' + p + '</p>' + (j ? o.joelho : '') + '</header>';
     const T = {
       dentro: () => cab('Abra no navegador<br>do celular', 'Você está dentro ' + (E.zap ? 'do&nbsp;WhatsApp' : 'de&nbsp;outro&nbsp;app') + '.<br>Aqui, o seu treino pode se&nbsp;perder.', 1) +
-        '<div class="wrap"><a class="bt" data-en="abrir" href="' + href(o.url, E.marcado) + '">Abrir agora</a>' +
+        '<div class="wrap">' + certo(o) + '<a class="bt" data-en="abrir" href="' + href(o.url, E.marcado) + '">Abrir agora</a>' +
         '<p class="nota"><b>Não abriu?</b> Toque nos três pontinhos, no canto da tela, e escolha abrir no navegador. Ou&nbsp;copie o&nbsp;link.</p>' + copiar('leve') +
         lk('passos', 'Já estou no navegador') + saida + '</div>',
       passos: () => cab('Coloque o app<br>na tela do celular', 'Ele abre pelo ícone, e o seu treino<br>fica guardado lá.') +
-        '<div class="wrap">' + (E.podeInstalar() ? '<button type="button" class="bt" data-en="instalar">Colocar na tela agora</button><p class="ou">Se o botão não funcionar,<br>faça assim:</p>' : '') +
+        '<div class="wrap">' + certo(o) + (E.podeInstalar() ? '<button type="button" class="bt" data-en="instalar">Colocar na tela agora</button><p class="ou">Se o botão não funcionar,<br>faça assim:</p>' : '') +
         passos(PASSOS[E.iphone ? 'iphone' : 'android'].concat([['app', 'Abra pelo ícone&nbsp;laranja', 'É lá que você entra com o&nbsp;e-mail da&nbsp;compra.', 1]])) +
         lk('ajuda', 'Não consegui colocar') + saida + '</div>',
       ajuda: () => cab('Vamos resolver<br>isso juntos', 'Veja qual destes é o seu caso.') + '<div class="wrap">' +
         passos((E.iphone ? [
           ['Não aparece “Adicionar à Tela de&nbsp;Início”', 'Role a lista até o fim ou toque em “Ver&nbsp;Mais”.'],
           ['O ícone abre o navegador', 'Apague o ícone e refaça. No fim, deixe ligado “Abrir como App da&nbsp;Web”.'],
+          ['Não acho o ícone', 'Ele fica na última tela do celular. Ou arraste para baixo e busque “Correr&nbsp;Sem&nbsp;Doer”.'],
           ['Está dentro de outro app', 'Copie o link, abra o navegador do celular e cole&nbsp;lá.']]
           : [
           ['Não aparece “Adicionar à tela&nbsp;inicial”', 'Procure por “Instalar app” ou “Adicionar&nbsp;página&nbsp;a”.'],
           ['O ícone abre o navegador', 'Apague o ícone e refaça. Escolha “Instalar”, não “Criar&nbsp;atalho”.'],
+          ['Não acho o ícone', 'Abra a lista de aplicativos e busque “Correr&nbsp;Sem&nbsp;Doer”.'],
           ['Seu navegador não tem essa opção', 'Toque no botão abaixo pra abrir em&nbsp;outro.']]).map(x => ['', x[0], x[1]])) +
         (E.iphone ? copiar('esp') : '<a class="bt esp" data-en="abrir" href="' + href(o.url) + '">Abrir em outro navegador</a>' + copiar('leve')) +
         '<p class="nota"><b>Ainda não deu?</b> Chama a&nbsp;gente no&nbsp;Instagram: @correrSemDoer</p>' + lk('passos', 'Voltar aos passos') + '</div>',
       pronto: () => cab('Pronto! Agora<br>abra pelo ícone', 'Ele aparece na tela do celular<br>em alguns segundos.', 1) +
-        '<div class="wrap">' + passos([['app', 'Toque no ícone&nbsp;laranja', 'Entre com o e-mail da compra e&nbsp;comece o seu&nbsp;plano.', 1]]) + lk('passos', 'Não achei o ícone') + '</div>',
+        '<div class="wrap">' + passos([['app', 'Toque no ícone&nbsp;laranja', 'Entre com o e-mail da compra e&nbsp;comece o seu&nbsp;plano.', 1]]) + lk('sumiu', 'Não achei o ícone') + '</div>',
+      sumiu: () => cab('Vamos achar<br>o seu ícone', 'Às vezes ele vai direto para<br>a lista de aplicativos.') + '<div class="wrap">' +
+        passos([['', 'Abra a lista de&nbsp;aplicativos', 'Na tela inicial, arraste de baixo para&nbsp;cima.'], ['', 'Procure por <em>Correr&nbsp;Sem&nbsp;Doer</em>', 'Use a busca, no alto da&nbsp;lista.'], ['app', 'Toque no ícone&nbsp;laranja', 'Entre com o e-mail da&nbsp;compra.', 1]]) +
+        '<p class="nota"><b>Não está na&nbsp;lista?</b> Espere 1&nbsp;minuto e olhe de novo. Se não aparecer, refaça os&nbsp;passos.</p>' + lk('passos', 'Refazer os passos') + '</div>',
       pc: () => cab('Abra no<br>seu celular', o.qr ? 'Aponte a câmera do celular<br>para o código.' : 'Abra este mesmo link nele.') +
         '<div class="wrap">' + (o.qr ? '<img class="qr" src="' + o.qr + '" alt="Código para abrir o app no celular">' : '') + copiar('leve') + saida + '</div>' };
     const desenha = () => { o.el.innerHTML = T[tela]().replace(/e-mail/g, '<span class="nq">e-mail</span>'); };

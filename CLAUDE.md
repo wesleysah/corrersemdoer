@@ -84,6 +84,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele resume tudo o qu
   - Quem tem treino guardado no aparelho nunca vê tela na frente. Nunca mudar a chave `csd_app_v1`, os cookies `csd` e `csdc` nem o `id` do manifesto (`/app/`).
   - Cópia do progresso: arquivo que fica com a pessoa, nada vai ao servidor. Campo novo em `S`? Incluir em `lerCopia()`, senão ele se perde ao trazer a cópia.
   - `/comecar/` (link da Cakto) só conta a visita e leva para `/app/`.
+  - `csd-dados/entradas.log`: cada e-mail certo digitado (código do e-mail, hora, se foi pelo ícone). Serve para ver quem entrou e onde a pessoa parou.
   - Teste em https://corrersemdoer.com.br/app-teste/comecar/, com dados e nomes separados. Montar: `producao/entrada/pacote-teste.py`. Conferir: `producao/entrada/testar.mjs`. Cada envio para a main troca o site inteiro e tira `app-teste/` do ar.
 - **Ferramentas:** não há minificador de JS instalado.
 
