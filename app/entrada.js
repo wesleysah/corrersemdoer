@@ -65,9 +65,6 @@ CsdEntrada.telas = (() => {
   const href = (u, qualquer) => E.externo(u, qualquer).replace(/&/g, '&amp;');
   const copiar = cls => '<button type="button" class="bt ' + (cls || '') + '" data-en="copiar">Copiar o link</button>';
 
-  /* jaUsava === false: comprou há pouco e já digitou o e-mail. Sem este aviso, voltar aos passos parece que o acesso falhou. */
-  const certo = o => o.jaUsava === false ? '<p class="nota" style="margin-top:0"><b>Seu e-mail está&nbsp;certo.</b> Falta só colocar o app na tela e abrir pelo&nbsp;ícone.</p>' : '';
-
   /* o = {el, topo (html da logo), joelho (html do desenho), url, jaUsava (mostrar a saída de quem já usava), qr, aoForm} */
   function monta(o) {
     let tela = o.tela || (!E.celular ? 'pc' : E.dentro ? 'dentro' : 'passos');
@@ -75,11 +72,11 @@ CsdEntrada.telas = (() => {
     const cab = (h, p, j) => '<header class="topo' + (j ? ' comj' : '') + '">' + o.topo + '<h1>' + h + '</h1><p>' + p + '</p>' + (j ? o.joelho : '') + '</header>';
     const T = {
       dentro: () => cab('Abra no navegador<br>do celular', 'Você está dentro ' + (E.zap ? 'do&nbsp;WhatsApp' : 'de&nbsp;outro&nbsp;app') + '.<br>Aqui, o seu treino pode se&nbsp;perder.', 1) +
-        '<div class="wrap">' + certo(o) + '<a class="bt" data-en="abrir" href="' + href(o.url, E.marcado) + '">Abrir agora</a>' +
+        '<div class="wrap"><a class="bt" data-en="abrir" href="' + href(o.url, E.marcado) + '">Abrir agora</a>' +
         '<p class="nota"><b>Não abriu?</b> Toque nos três pontinhos, no canto da tela, e escolha abrir no navegador. Ou&nbsp;copie o&nbsp;link.</p>' + copiar('leve') +
         lk('passos', 'Já estou no navegador') + saida + '</div>',
       passos: () => cab('Coloque o app<br>na tela do celular', 'Ele abre pelo ícone, e o seu treino<br>fica guardado lá.') +
-        '<div class="wrap">' + certo(o) + (E.podeInstalar() ? '<button type="button" class="bt" data-en="instalar">Colocar na tela agora</button><p class="ou">Se o botão não funcionar,<br>faça assim:</p>' : '') +
+        '<div class="wrap">' + (E.podeInstalar() ? '<button type="button" class="bt" data-en="instalar">Colocar na tela agora</button><p class="ou">Se o botão não funcionar,<br>faça assim:</p>' : '') +
         passos(PASSOS[E.iphone ? 'iphone' : 'android'].concat([['app', 'Abra pelo ícone&nbsp;laranja', 'É lá que você entra com o&nbsp;e-mail da&nbsp;compra.', 1]])) +
         lk('ajuda', 'Não consegui colocar') + saida + '</div>',
       ajuda: () => cab('Vamos resolver<br>isso juntos', 'Veja qual destes é o seu caso.') + '<div class="wrap">' +

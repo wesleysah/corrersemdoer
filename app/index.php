@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $erro = $email ? 'Não achei esse e-mail. Use o mesmo da compra. Comprou agora? Espere 1 minuto e tente de novo.' : 'Digite o seu e-mail.';
 }
 $ligada = CSD_ICONE_DESDE !== ''; // entrada pelo ícone no ar
-$novo = false; // comprou depois da mudança: só pelo ícone, sem a saída "Eu já usava o app antes"
+$novo = false; // comprou depois da mudança: só pelo ícone
 if (csd_cookie_ok()) {
   $k = csd_cookie_chave();
   $novo = !csd_livre_do_icone(csd_lista(), $k);
@@ -115,7 +115,8 @@ html{background:#FBF8F0}
 <script src="/app/entrada.js?v=2"></script>
 <script>
 /* Fora do ícone, a pessoa vê primeiro como abrir no navegador e pôr o ícone. O e-mail só aparece no ícone,
-   para quem já tem treino neste aparelho, para quem toca em "Eu já usava" e depois de uma tentativa com erro. */
+   para quem já tem treino neste aparelho e depois de uma tentativa com erro. A saída "Eu já usava o app antes"
+   saiu em 01/01/2027, a pedido do dono: confundia quem tinha acabado de comprar. */
 {const E=CsdEntrada;
  if(E.noIcone()&&E.q.has('entrada'))location.replace('/app/');
  else if(<?= $fora ? 'true' : 'false' ?>&&!E.noIcone()&&!E.temDados())document.documentElement.classList.add('fora');}
@@ -142,7 +143,7 @@ html{background:#FBF8F0}
 document.getElementById('ic').value=CsdEntrada.noIcone()?'1':'0';
 if(document.documentElement.classList.contains('fora'))CsdEntrada.telas.monta({el:document.getElementById('tela'),url:location.origin+'/app/',qr:'/app/qr-entrada.svg?v=1',
  topo:document.querySelector('#form .logo').outerHTML,joelho:<?= json_encode((string)@file_get_contents(__DIR__ . '/joelho-oi.svg'), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
- jaUsava:<?= $novo ? 'false' : 'true' ?>,aoForm(){document.documentElement.classList.remove('fora');scrollTo(0,0)}});
+ jaUsava:false,aoForm(){document.documentElement.classList.remove('fora');scrollTo(0,0)}});
 </script>
 <?php endif; ?>
 </body></html>
